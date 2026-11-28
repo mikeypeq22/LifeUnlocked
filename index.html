@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F6F1E6">
-<title>Life, Unlocked • v0.17</title>
+<title>Life, Unlocked • v0.19</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -208,6 +208,7 @@ nav.tabs{flex:none;order:3;display:grid;grid-template-columns:repeat(6,minmax(0,
 .nodesheet .req{font-size:12px;font-weight:700;color:var(--muted)}
 
 /* ---------- careers ---------- */
+.seg3.five{grid-template-columns:repeat(5,minmax(0,1fr))}.seg3.five button{font-size:12.5px;padding-left:2px;padding-right:2px}
 .seg3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--sand);border-radius:14px;padding:4px;margin:10px 0 12px}
 .seg3 button{border-radius:10px;min-height:40px;font-weight:800;font-size:13px;color:var(--muted)}
 .seg3 button.on{background:#fff;color:var(--ink)}
@@ -287,6 +288,27 @@ details.card[open] summary{margin-bottom:8px}
 .trophy{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:70;width:min(380px,calc(100vw - 24px));background:#FFFDF8;border:2px solid #E9C46A;border-radius:24px;box-shadow:0 22px 60px #1F474455;padding:14px 16px 16px;display:flex;gap:14px;align-items:center;cursor:pointer;overflow:hidden;animation:trophyIn .55s cubic-bezier(.2,1.5,.4,1)}
 [hidden]{display:none!important}
 .trophy[hidden]{display:none}
+.trophy.fact{border-color:#8BC7BD;align-items:flex-start}.trophy.fact h3{font-size:17px}.trophy.fact p{font-weight:600;line-height:1.35}.trophy.fact .reward{background:#E3F1EE;color:#1F5C55}.trophy.fact .timer{background:#8BC7BD}
+.inh{display:grid;gap:1px;font-size:14px}.inh span{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.inh+.inh{border-top:1px solid var(--line);padding-top:6px}
+.famgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.famcard{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:#FFFDF8;border:2px solid var(--fc);text-align:left;cursor:pointer;position:relative;min-height:64px;font:inherit;color:inherit}
+.famcard.off{border-color:var(--line);background:#F6F1E7}.famcard.off .famemo{filter:grayscale(.7);opacity:.7}
+.famemo{font-size:26px;line-height:1}.famtxt{display:grid;gap:3px;flex:1;min-width:0}.famtxt b{font-size:14px}.famtxt small{font-size:11.5px;color:var(--muted);font-weight:700}
+.fambar{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.fambar i{display:block;height:100%;background:var(--fc,var(--teal))}
+.famhere{position:absolute;top:-7px;right:8px;background:var(--teal);color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px}
+.ftree{display:grid;gap:6px;margin-top:10px}.flabel{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.fcols{display:grid;gap:8px}.fbranch{display:grid;gap:3px}.frow{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:center;gap:2px}.farrow{display:grid;place-items:center;color:var(--fc)}
+.ftrait{font-size:11px;font-weight:800;color:var(--fc)}
+.fnode{display:flex;align-items:center;gap:5px;padding:7px 8px;border-radius:12px;border:1.5px solid var(--line);background:#FFFDF8;font:700 12px/1.2 var(--body);color:var(--ink2);text-align:left;cursor:pointer;min-height:40px}
+.fnode span{min-width:0;white-space:normal}.fnode{white-space:normal}.fnode.done{background:#E3F1EE;border-color:#8BC7BD;color:#1F5C55}.fnode.now{border-color:var(--fc);box-shadow:0 0 0 2px var(--fc) inset;color:var(--ink)}
+.fnode.open{border-color:var(--fc);color:var(--ink)}.fnode.lock{background:#F4EFE6;color:#8A8578}
+.diplomas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.diploma{display:grid;justify-items:center;gap:4px;padding:12px 8px;border-radius:14px;background:#FFFBF0;border:2px solid var(--fc);font:inherit;color:inherit;cursor:pointer;text-align:center}
+.diploma .demo{font-size:28px}.diploma b{font-size:14px}.diploma small{font-size:11.5px;color:var(--muted);font-weight:700}
+.dpill{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--gold-soft);color:#7A4B07}
+.diploma.off{border-style:dashed;border-color:var(--line);background:#F6F1E7}.diploma.off .demo{filter:grayscale(.8);opacity:.6}.diploma.off .dpill{background:var(--line);color:var(--muted)}
+.diploma.r4{background:#FFF3D6;box-shadow:0 0 0 3px #E9C46A inset}
+.factlist{display:grid;gap:8px;margin-top:8px;max-height:340px;overflow:auto}.factlist p{margin:0;font-size:13px;line-height:1.4}.factlist b{display:block;font-size:12px;color:var(--teal)}
 .dwarn{background:#FDECE6;color:#8E3B25;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;margin:4px 0 10px;text-align:left}.dwarn[hidden]{display:none}
 .ltile.locked{opacity:.75;border:2px dashed #CFC5B2;background:transparent;cursor:default}.lockcard{display:flex;gap:14px;align-items:center}.lockcard b{display:block}.lockcard small{display:block;font-size:13px;font-weight:700}.dwarn b{display:block;margin-bottom:4px}.dwarn .achmeter{display:block;margin:0 0 8px;background:#F6D3C6}
 .ready{display:grid;gap:4px;font-size:13px;font-weight:800;color:var(--ink2);width:100%}.ready small{font-weight:700;font-size:12px}
@@ -728,19 +750,6 @@ const TRAITS={
  enraged:['Enraged','Hits 3% harder every 5 s.','End it fast.'],
  draining:['Draining','Steals composure with each hit.','Resistance and healing.']};
 
-// --- job interviews: [question, [answers], best answer] ---
-const INTERVIEW=[
- ['Where do you see yourself in five years?',['In your chair, respectfully','Somewhere with better snacks','Honestly? Still in this interview'],0],
- ['What is your greatest weakness?',['I care too much about fonts','I am too punctual. It scares people','Stairs'],1],
- ['Why do you want this job?',['Money, and also money','I believe in the mission. What is the mission?','My plants need a better lifestyle'],2],
- ['How do you handle stress?',['Deep breaths and a spreadsheet','I become one with the stress','I make it a group project'],0],
- ['Describe yourself in one word.',['Adaptable','Snack-motivated','Word'],0],
- ['Tell me about a time you failed.',['I failed to fail once','I microwaved fish at work. Never again','I am failing right now, live'],1],
- ['How do you work in a team?',['Like a golden retriever: enthusiastic','I bring the snacks, they bring the skills','Silently, but supportively'],1],
- ['Any questions for us?',['Is there a nap room?','What does success look like here?','Can I bring my Support Rock?'],1],
- ['What would your last boss say about you?',['Who?','That I always reply-all responsibly','Nothing, legally'],1],
- ['Where did you hear about this job?',['A fortune cookie','The Life Grid','My mom'],1]];
-
 // --- home: four new rooms and three more pieces per old room ---
 rooms.push(['Garden',3,1200,'origin','#b9d99a'],['Garage',3,1500,byName['Repair'],'#c3c9cf'],['Game room',4,2600,byName['Imagination'],'#e7b7c9'],['Music room',4,3200,byName['Storytelling'],'#c9bde6']);
 // [name, room, price, craft parts, impact, composure, resistance, XP, income, art]
@@ -763,7 +772,7 @@ GEAR_SETS.forEach((st,si)=>st[2].forEach((nm,k)=>itemArt.push(['glasses','coat',
 achievements.forEach(a=>{ if(a[0]==='Legendary Find'){a[1]=s=>((s.stats||{}).legendary||0)>=1||s.collectedGear.some(i=>i>=16&&i<=20);a[4]=s=>Math.max((s.stats||{}).legendary||0,s.collectedGear.filter(i=>i>=16&&i<=20).length);} if(a[0]==='Upgrade Culture'){a[2]='Rank one item up to Rank V.';a[4]=s=>(s.stats||{}).maxRank||0;a[1]=s=>((s.stats||{}).maxRank||0)>=5;} });
 achievements.push(ach('Bookworm','Home & life','Finish 10 research levels in the Library.',s=>Object.values(s.research||{}).reduce((a,b)=>a+b,0),10),
  ach('Fashion Statement','You','Wear a full 4-piece set bonus.',s=>(s.stats||{}).set4||0,1),
- ach('Hired!','Careers','Ace a job interview.',s=>(s.stats||{}).aced||0,1));
+ ach('Hired!','Careers','Start a new job and learn its fun fact.',s=>(s.factsSeen||[]).length,1));
 // ---------------- v0.17: 26 more careers (92 total) ----------------
 [
 ['Math Teacher','📐',22,['Mathematics','Storytelling'],3,1,'The Show-Your-Work|The Word Problem Train|The Calculator Ban|The Fraction Rebellion|The Parent-Teacher Night|The Final Exam Curve','The Broken Protractor|The Smudged Equation|The Missing Remainder','Has explained when you will use algebra in real life 400 times.','Tutoring Academy'],
@@ -802,6 +811,280 @@ ach('Grudge Match','Careers','Win an Expert rematch.',stat_('experts'),1),
 ach('Old Pro','Careers','Reach Expert V in any career.',s=>Math.max(0,...Object.values(s.progress).map(p=>p.erank||0)),5),
 ach('Weekend Warrior','Battles','Finish a weekly challenge.',stat_('weeklies'),1),
 ach('Passing the Torch','You','Retire and start a new generation.',s=>s.legacy?s.legacy.gen-1:0,1));
+// ---------------- v0.18: 36 more careers (128 total), incl. the first Legend tier ----------------
+[
+['Quiz Show Contestant','🧠',18,['Trivia Night','Speed Reading'],3,1,'The Buzzer Delay|The Trick Question|The Category Nobody Picks|The Daily Double|The Lightning Round|The Final Wager','The Flashcard Pile|The Sticky Buzzer|The Blank Mind','Knows the capital of every country but not where they left their keys.','Trivia Pub Night'],
+['App Tester','📱',17,['Keyboard Shortcuts','Turning It Off and On'],3,1,'The Crash on Launch|The Infinite Spinner|The Tiny Tap Target|The Dark Mode Bug|The Update Loop|The Release Candidate','The Cracked Test Phone|The Lagging Emulator|The Locked Test Account','Has found a bug in a toaster.','QA Lab'],
+['Flea Market Vendor','🧺',15,['Haggling','Coupon Clipping'],2,1,'The Lowball Offer|The Rainy Market Day|The Mystery Box|The Wobbly Folding Table|The Early Bird Picker|The Hidden Treasure','The Price Sticker|The Cash Box Jam|The Tarp Flap','Will sell you a lamp, then sell you the light bulb.','Vintage Stall'],
+['Gardener','🌱',16,['Gardening','Knot Tying'],3,1,'The Weed Invasion|The Aphid Army|The Thirsty Tomato|The Hose Kink|The Surprise Frost|The Giant Pumpkin Contest','The Muddy Glove|The Bent Trowel|The Stubborn Root','Talks to the plants. The plants are doing great.','Garden Center'],
+['Bike Courier','🚲',16,['Stretching','Hydration'],3,1,'The Flat Tire|The Uphill Delivery|The Wrong Apartment Buzzer|The Rush Hour Traffic|The Rainstorm Run|The Cross-Town Express','The Slipped Chain|The Squeaky Brake|The Soggy Package','Has never once taken an elevator.','Courier Collective'],
+['School Nurse','🩹',17,['Bedside Manner','Snack Packing'],3,1,'The Fake Tummy Ache|The Scraped Knee Line|The Lice Check|The Permission Slip Pile|The Field Day Sunburn|The Flu Week','The Empty Ice Pack|The Tangled Bandage|The Missing Ear Thermometer','Can tell a real fever from a math-test fever at 20 paces.','Wellness Clinic'],
+['Jingle Writer','🎵',15,['Humming','Doodling'],2,1,'The Catchy Earworm|The Rhyme for Orange|The Client Revision|The Kazoo Solo|The Thirty-Second Limit|The Prime-Time Ad','The Off-Key Note|The Broken Pencil|The Missing Beat','Every grocery item has a theme song in their head.','Ad Music Studio'],
+['Tour Guide','🗺️',16,['Name Remembering','Group Chat'],3,1,'The Lost Tourist|The Selfie Stick Swarm|The Closed Landmark|The Umbrella Mix-Up|The Gift Shop Detour|The Grand City Tour','The Faded Map|The Dropped Flag|The Squeaky Megaphone','Walks backwards better than forwards.','Tour Company'],
+['Real Estate Agent','🏡',38,['Negotiation','Haggling'],5,2,'The Open House No-Show|The Bidding War|The Termite Report|The Lowball Buyer|The Closing Day Delay|The Dream Home Deal','The Stuck Lockbox|The Crooked Sign|The Expired Listing','Describes a closet as "cozy" and means it.','Realty Office'],
+['Auto Mechanic','🔧',34,['Duct Tape','Resourcefulness'],5,2,'The Check Engine Light|The Mystery Rattle|The Stripped Bolt|The Dead Car Battery|The Transmission Tantrum|The Classic Car Restoration','The Greasy Rag|The Missing Socket|The Slow Jack','Can diagnose your car from the noise you make imitating it.','Auto Shop'],
+['Firefighter','🚒',40,['Peak Form','First Aid'],6,2,'The Cat in the Tree|The Smoke Alarm Chirp|The Burnt Popcorn|The Kitchen Fire|The Ladder Drill|The Five-Alarm Blaze','The Tangled Hose|The Heavy Boots|The Fogged Mask','Makes a mean chili. The whole station agrees.','Fire Safety Academy'],
+['Social Worker','🤲',36,['Boundaries','Community Leadership'],5,2,'The Caseload Mountain|The Missed Home Visit|The Benefits Form|The Waiting List|The Funding Gap|The Community Turnaround','The Lost Case File|The Dead Phone Line|The Empty Coffee Pot','Knows every helpful resource in the city by heart.','Community Center'],
+['Radio DJ','📻',36,['Charisma','Group Chat'],5,2,'The Static Storm|The Prank Caller|The Morning Drive Show|The Wrong Song Cue|The Ratings Week|The Top 40 Countdown','The Scratched Record|The Loose Fader|The Coffee Ring on the Console','Talks in a smooth radio voice even when ordering tacos.','Radio Station'],
+['Pharmacist','💊',40,['First Aid','Bedside Manner'],6,2,'The Illegible Prescription|The Insurance Denial|The Pill Count|The Flu Shot Rush|The Interaction Check|The Midnight Refill','The Jammed Label Printer|The Lost Pill Bottle|The Sticky Counting Tray','Can read any doctor\'s handwriting. Any.','Neighborhood Pharmacy'],
+['Full-Stack Developer','🖥️',38,['Automation','Digital Mastery'],6,2,'The Centering Problem|The Cache That Will Not Clear|The Broken Link|The Browser Compatibility|The Database Migration|The Launch Night','The Unclosed Tag|The Typo in the URL|The Frozen Terminal','Has 47 browser tabs open, all of them important.','Web Agency'],
+['Stunt Performer','🤸',40,['Peak Form','Second Wind'],6,2,'The Wire Harness|The Breakaway Glass|The Car Jump|The Fall Off the Roof|The Fight Choreography|The Big Explosion Scene','The Crash Mat|The Torn Costume|The Late Action Call','Has fallen down more stairs than anyone, on purpose.','Stunt School'],
+['Memory Champion','🧠',74,['Memory Techniques','Accelerated Learning'],11,4,'The Shuffled Deck|The Thousand Digits of Pi|The Names and Faces Round|The Random Word List|The Speed Cards Final|The World Memory Championship','The Forgotten Grocery List|The Misplaced Glasses|The Where Did I Park','Remembers every birthday, so expects you to remember theirs.','Memory Academy'],
+['Ethical Hacker','🕵️',88,['Digital Forensics','Digital Security'],13,4,'The Phishing Bait|The Password123|The Open Port|The Zero-Day Rumor|The Social Engineer|The Bug Bounty','The Sticky Note Password|The Default Admin Login|The Unpatched Router','Changed their password while you read this.','Security Firm'],
+['Supply Chain Director','🚚',86,['Supply Chains','Business Analytics'],13,4,'The Port Backlog|The Container Shortage|The Stuck Freighter|The Warehouse Mix-Up|The December Shipping Crunch|The Global Logistics Puzzle','The Missing Pallet|The Smudged Barcode|The Jammed Forklift','Knows exactly where your package is, and why it is in Ohio.','Logistics Company'],
+['Master Furniture Maker','🪑',80,['Master Craftsmanship','Furniture Restoration'],12,4,'The Wobbly Leg|The Split Plank|The Dovetail Joint|The Varnish Drip|The Antique Commission|The Heirloom Dining Table','The Blunt Gouge|The Wood Shavings Pile|The Crooked Clamp','Owns zero furniture they did not make themselves.','Furniture Workshop'],
+['Sports Psychologist','🧘',84,['Sports Psychology','Sports Medicine'],12,4,'The Pre-Game Jitters|The Batting Slump|The Superstitious Ritual|The Big Game Nerves|The Penalty Kick Pressure|The Championship Mindset','The Shaky Hands|The Racing Thoughts|The Missing Lucky Socks','Can visualize winning a staring contest. Has never lost one.','Performance Clinic'],
+['Head Coach','📋',90,['Elite Coaching','Strength Training'],13,4,'The Playbook Leak|The Locker Room Drama|The Injured Star|The Rival Coach|The Halftime Comeback|The Title Game','The Lost Whistle|The Muddy Clipboard|The Flat Ball','Gives halftime speeches at family dinners.','Sports Camp'],
+['Zookeeper','🦒',78,['Animal Whisperer','Companion Training'],11,4,'The Escaped Penguin|The Picky Panda|The Grumpy Rhino|The Monkey Business|The Feeding Frenzy|The Baby Elephant Birthday','The Muddy Boots|The Leaky Bucket|The Stuck Gate','Gets along better with otters than with coworkers.','Animal Sanctuary'],
+['Composer','🎼',82,['Music Theory','Creative Enterprise'],12,4,'The Blank Score|The Out-of-Tune Piano|The Orchestra Rehearsal|The Film Deadline|The Missing Melody|The Premiere Night Symphony','The Broken Metronome|The Smudged Sheet Music|The Squeaky Piano Bench','Hums the soundtrack to their own life.','Music Studio'],
+['Interior Designer','🛋️',76,['Interior Decorating','Design Research'],11,4,'The Clashing Curtains|The Tiny Apartment|The Client Who Loves Beige|The Paint Swatch Wall|The Couch That Will Not Fit|The Magazine Cover Room','The Fabric Sample Pile|The Lopsided Lampshade|The Wrong Rug','Rearranges the furniture at other people\'s parties.','Design Studio'],
+['Talk Show Host','📺',88,['Social Insight','Active Communication'],13,4,'The Awkward Guest|The Monologue Flop|The Cue Card Mix-Up|The Live Studio Audience|The Celebrity No-Show|The Season Finale','The Dropped Cue Card|The Squeaky Desk Chair|The Mug Spill','Laughs at their own jokes so you know when to.','TV Studio'],
+['Patient Advocate','🫶',80,['Patient Advocacy','Healing Arts'],12,4,'The Billing Error|The Insurance Maze|The Second Opinion|The Discharge Rush|The Policy Change|The Patient Rights Hearing','The Lost Referral|The Fax Machine Jam|The Endless Hold Music','Has won arguments with insurance companies. Plural.','Advocacy Center'],
+['Fact Checker','🔎',72,['Information Literacy','Research Ethics'],11,4,'The Viral Rumor|The Doctored Photo|The Missing Source|The Out-of-Context Quote|The Deadline Retraction|The Election Night Claims','The Dead Link|The Typo in the Date|The Blurry Screenshot','Has corrected their own fortune cookie.','Fact-Checking Desk'],
+['Nobel Laureate','🏅',120,['Grand Unified Theory','Eureka Moment'],17,5,'The Impossible Equation|The Rival Theory|The Missing Data Point|The Peer Review Gauntlet|The Stockholm Phone Call|The Acceptance Speech','The Chalk Dust Cloud|The Cold Lab Coffee|The Lost Lab Notebook','Has a medal and still cannot work the office printer.','Institute for Big Ideas'],
+['Quantum Engineer','⚛️',130,['Quantum Computing','Neural Interfaces'],18,5,'The Superposition|The Qubit Collapse|The Entangled Cables|The Absolute Zero Fridge|The Uncertainty Principle|The Quantum Advantage','The Tangled Wire|The Flickering Readout|The Schrodinger Lunchbox','Is both at work and on vacation until observed.','Quantum Lab'],
+['Tycoon','🎩',140,['Global Markets','Empire Building'],19,5,'The Hostile Takeover|The Market Crash|The Antitrust Letter|The Shareholder Revolt|The Global Expansion|The Empire Gala','The Leaky Gold Pen|The Yacht Parking Fee|The Lost Cufflink','Owns a company that owns the company that makes paper clips.','Conglomerate'],
+['Rocket Engineer','🚀',130,['Rocket Science','Zero-G Assembly'],18,5,'The Fuel Leak|The Wobbly Fin|The Launch Scrub|The Heat Shield Test|The Countdown Hold|The Moon Launch','The Loose Rivet|The Foggy Visor|The Torque Wrench Slip','Says "it is not rocket science" ironically.','Launch Company'],
+['World Record Holder','🏆',124,['World Records','Iron Will'],17,5,'The Photo Finish|The Doubting Judge|The Headwind|The Record Witness|The Final Attempt|The Impossible Record','The Loose Spike Plate|The False Start|The Leg Cramp','Holds the record for most records. Unofficially.','Champion Academy'],
+['Chief of Surgery','🩺',136,['Miracle Medicine','Global Health'],18,5,'The Twelve-Hour Operation|The Rare Diagnosis|The Hospital Board|The Residents Gone Rogue|The Pandemic Plan|The Medical Breakthrough','The Steamed Glasses|The Dropped Scalpel|The Pager at 3 A.M.','Has scrubbed in so often their hands are permanently clean.','Teaching Hospital'],
+['Pop Icon','🌟',132,['Masterpiece','Cultural Icon'],18,5,'The Wardrobe Malfunction|The Paparazzi Swarm|The Leaked Single|The Stadium Soundcheck|The Comeback Tour|The Award Show Encore','The Broken Heel|The Lost Earpiece|The Hoarse Voice','Is known by one name. It is their first name.','Record Label'],
+['Peace Envoy','🕊️',134,['World Stage','Peacemaking'],18,5,'The Translation Slip|The Walkout Threat|The Border Dispute|The Midnight Summit|The Ceasefire Talks|The Peace Treaty Signing','The Wrong Flag|The Red-Eye Flight|The Cold Conference Coffee','Once negotiated a truce between two cats.','Peace Foundation']
+].forEach(([name,emoji,pay,reqs,power,tier,enc,prac,joke,biz])=>{const index=careers.length;careers.push([name,emoji,pay,reqs,power]);careerTierOf[index]=tier;tracks.push(enc.split('|'));PRACTICE_MORE.push(prac.split('|'));jokes.push(joke);businessNames.push(biz);});
+achievements[achievements.findIndex(a=>a[0]==='The Whole Résumé')]=ach('The Whole Résumé','Careers','Master every career.',mastered_(),careers.length-1);
+achievements.push(ach('Living Legend','Careers','Master a Legend career.',mastered_(5),1),ach('Century Club','Careers','Master 100 careers.',mastered_(),100));
+
+// ---------------- v0.18: one real fun fact per career, shown on your first day ----------------
+const FACTS={
+'Research Assistant':'The word "scientist" was first proposed in 1833 by William Whewell. Before that, people said "natural philosopher".',
+'Software Developer':'The first logged computer "bug" was a real moth, found stuck in a Harvard Mark II relay in 1947.',
+'Office Assistant':'The classic double-loop paper clip design, the Gem clip, was never patented.',
+'Project Manager':'The Gantt chart is named after Henry Gantt, who popularized it in the 1910s.',
+'Barista':'Espresso is not a type of bean or roast. It is a brewing method that pushes hot water through fine grounds under pressure.',
+'Chef':'The tall chef\'s hat is called a toque. Legend says its pleats once showed how many ways a chef could cook an egg.',
+'Fitness Coach':'Your heart beats roughly 100,000 times a day.',
+'Care Assistant':'Florence Nightingale used early data charts to convince officials that cleaner hospitals would save lives.',
+'Animal Caregiver':'Cats spend about two-thirds of their lives asleep.',
+'Illustrator':'Pencils never contained lead. The "lead" is graphite mixed with clay.',
+'Comedian':'The oldest recorded joke, from ancient Sumer around 1900 BC, is a fart joke.',
+'Game Developer':'Pac-Man\'s shape was partly inspired by a pizza with one slice missing.',
+'Technology Director':'A restored copy of the very first website, from 1991, is still online at CERN.',
+'Caffeinomancer':'Legend says coffee was discovered by an Ethiopian goat herder named Kaldi, whose goats got very bouncy after eating coffee cherries.',
+'Spreadsheet Sorcerer':'VisiCalc, the first spreadsheet for personal computers, launched in 1979 and helped turn home computers into business tools.',
+'Duct Tape Engineer':'Duct tape was developed during World War II to keep moisture out of ammunition cases.',
+'Professional Cheerleader':'Organized cheerleading began with a man: student Johnny Campbell led the first cheers at the University of Minnesota in 1898.',
+'Entrepreneur':'Hewlett-Packard started in a Palo Alto garage in 1939. The garage is now called the birthplace of Silicon Valley.',
+'Science Communicator':'A teaspoon of neutron star material would weigh billions of tons.',
+'Data Analyst':'"Data" is the plural of the Latin "datum", which means "something given".',
+'UX Designer':'The three-line "hamburger" menu icon was designed by Norm Cox for the Xerox Star computer in 1981.',
+'Culinary Scientist':'Searing meat does not "seal in the juices". The tasty browning comes from the Maillard reaction.',
+'Wellness Coach':'The "10,000 steps a day" goal began with a 1960s Japanese pedometer marketing campaign.',
+'Financial Automation Specialist':'The first cash machine (ATM) opened in 1967 at a bank branch in Enfield, London.',
+'Chaos Coordinator':'The "butterfly effect" got its name from a 1972 talk by meteorologist Edward Lorenz about a butterfly in Brazil and a tornado in Texas.',
+'Culinary Alchemist':'Honey almost never spoils. Archaeologists have found edible honey in ancient Egyptian tombs.',
+'Digital Magician':'Harry Houdini was born Erik Weisz in Budapest in 1874.',
+'Tutor':'Teaching something helps you learn it better yourself. Psychologists call it the protégé effect.',
+'IT Help Desk':'"Turn it off and on again" works because a restart clears stuck programs and temporary memory.',
+'Bookkeeper':'Double-entry bookkeeping was first described in print by Luca Pacioli in 1494.',
+'Handyperson':'"Righty-tighty, lefty-loosey" is not universal. The left pedal on a bicycle has a reverse thread.',
+'Dog Walker':'Every dog\'s nose print is unique, like a human fingerprint.',
+'Lifeguard':'Bondi Beach in Australia is home to what is widely called the world\'s first surf lifesaving club, founded in 1907.',
+'Librarian':'The Library of Congress holds more than 170 million items.',
+'Receptionist':'The first telephone operators were teenage boys. They were quickly replaced for being rude, starting with Emma Nutt in 1878.',
+'Street Performer':'Tracy Chapman played for tips in Harvard Square before her first album came out.',
+'Nanny':'Babies are born with about 300 bones. Many fuse together, leaving adults with 206.',
+'Lab Technician':'The petri dish is named after German bacteriologist Julius Richard Petri.',
+'Cybersecurity Analyst':'The Morris worm of 1988 infected roughly one in ten computers on the early internet.',
+'Financial Planner':'Albert Einstein is often credited with calling compound interest "the eighth wonder of the world", but there is no proof he said it.',
+'Operations Manager':'The standard shipping container, introduced by Malcom McLean in 1956, cut the cost of loading cargo by more than 90%.',
+'Carpenter':'Dovetail joints have been found in furniture from ancient Egyptian tombs.',
+'Physical Therapist':'The human body has about 600 muscles.',
+'Yoga Instructor':'"Yoga" comes from the Sanskrit root "yuj", meaning to join or unite.',
+'Paramedic':'Napoleon\'s surgeon Dominique-Jean Larrey created "flying ambulances" to reach wounded soldiers quickly.',
+'Family Counselor':'Researcher John Gottman found that stable couples have about five positive moments for every negative one.',
+'Graphic Designer':'The Helvetica typeface was created in Switzerland in 1957. Its name comes from the Latin word for Switzerland.',
+'Actor':'Actors say "break a leg" because of an old theater superstition that wishing "good luck" brings the opposite.',
+'PR Specialist':'Edward Bernays, often called the father of public relations, was Sigmund Freud\'s nephew.',
+'Product Manager':'Sticky notes began with a "failed" super-weak glue invented at 3M in 1968.',
+'E-commerce Founder':'One of the first secure online purchases, in 1994, was a Sting CD.',
+'Ergonomist':'The QWERTY keyboard layout dates back to typewriters of the 1870s.',
+'Biomechanist':'The femur, your thigh bone, is the longest and strongest bone in your body.',
+'Art Therapist':'In one study, people who doodled while listening to a boring phone message remembered more of it.',
+'Toy Designer':'The Slinky was invented by accident in 1943, when engineer Richard James knocked a spring off a shelf.',
+'Museum Curator':'The Mona Lisa became world-famous partly because it was stolen from the Louvre in 1911.',
+'Behavioral Economist':'Losing $10 feels worse than finding $10 feels good. Economists call this loss aversion.',
+'University Professor':'The University of Bologna, founded in 1088, is the oldest university in continuous operation in the Western world.',
+'Machine Learning Engineer':'The term "machine learning" was popularized in 1959 by Arthur Samuel, whose program learned to play checkers.',
+'Venture Capitalist':'Historians trace venture capital back to whaling voyages, which investors funded for a share of the risky profits.',
+'Industrial Designer':'The 1915 contour Coca-Cola bottle was designed to be recognizable by touch in the dark, or even when broken.',
+'Olympic Athlete':'Olympic gold medals are mostly silver. They only need at least 6 grams of gold plating.',
+'Veterinarian':'Dogs have around 300 million scent receptors. Humans have about 6 million.',
+'Film Director':'The clapperboard is there so editors can line up the picture with the sound later.',
+'Diplomat':'"Diplomat" comes from the Greek "diploma", a folded official document.',
+'Novelist':'Agatha Christie is the best-selling fiction writer of all time, according to Guinness World Records.',
+'Math Teacher':'Robert Recorde invented the equals sign in 1557, because nothing is more equal than two parallel lines.',
+'Personal Trainer':'Muscle cannot turn into fat. They are completely different kinds of tissue.',
+'Life Coach':'A large 2019 analysis found that smiling, even on purpose, gives a small but real boost to your mood.',
+'Customer Service Rep':'"The customer is always right" was popularized around 1909 by retailers such as Harry Gordon Selfridge.',
+'Mattress Tester':'People spend about a third of their lives asleep.',
+'Data Entry Clerk':'The average person types about 40 words per minute. Fast typists pass 100.',
+'Influencer':'"Selfie" was Oxford Dictionaries\' Word of the Year in 2013.',
+'Small Talk Consultant':'Anthropologist Kate Fox describes British weather talk as a greeting ritual, not a real question about the weather.',
+'Research Scientist':'Alexander Fleming discovered penicillin in 1928 after noticing mold killing bacteria in a dish he had left out.',
+'Business Analyst':'The SWOT analysis (strengths, weaknesses, opportunities, threats) dates back to the 1960s.',
+'Safety Inspector':'Building the Golden Gate Bridge, begun in 1933, was one of the first job sites to require hard hats.',
+'Marathon Coach':'The marathon\'s odd 42.195 km (26.2 miles) comes from the course of the 1908 London Olympics.',
+'Public Health Worker':'In the 1840s, Ignaz Semmelweis showed that doctors washing their hands saved lives. He was ridiculed at the time.',
+'HR Manager':'One of the first personnel departments was created by the National Cash Register company around 1900.',
+'Esports Coach':'One of the first video game tournaments was held at Stanford in 1972. The prize was a year\'s subscription to Rolling Stone.',
+'Podcast Host':'"Podcast", a mix of "iPod" and "broadcast", was coined in 2004 by journalist Ben Hammersley.',
+'Wedding Planner':'White wedding dresses became fashionable after Queen Victoria wore one in 1840.',
+'Chief Scientist':'Marie Curie is the only person to win Nobel Prizes in two different sciences: physics and chemistry.',
+'Cloud Architect':'"The cloud" is really giant buildings full of computers called data centers. Some are bigger than several football fields.',
+'Chief Financial Officer':'The Dutch East India Company, founded in 1602, was the first company to sell shares to the public on a stock exchange.',
+'Chief Executive Officer':'Kongo Gumi, a Japanese temple builder founded in 578, ran for over 1,400 years before it was absorbed in 2006.',
+'Master Watchmaker':'Watches in ads are usually set to about 10:10, because it frames the logo and looks like a smile.',
+'Emergency Physician':'The first 911 call in the United States was made in 1968 in Haleyville, Alabama.',
+'Animator':'Snow White and the Seven Dwarfs (1937) was the first full-length cel-animated feature film.',
+'Senator':'"Senate" comes from the Latin "senex", meaning old man.',
+'Activist':'The word "boycott" comes from Charles Boycott, an Irish land agent whose whole community refused to deal with him in 1880.',
+'Quiz Show Contestant':'Legend says a Dublin theater owner bet he could invent a word and spread it overnight, and "quiz" was the result. It is probably untrue, but a great story.',
+'App Tester':'Apple\'s App Store launched in 2008 with about 500 apps.',
+'Flea Market Vendor':'"Flea market" probably comes from Paris\'s Marché aux puces, named for the fleas in old secondhand goods.',
+'Gardener':'Tomatoes are botanically a fruit, but in 1893 the US Supreme Court ruled them a vegetable for tax purposes.',
+'Bike Courier':'The fastest bicycle speed ever recorded is about 296 km/h (184 mph), set by Denise Mueller-Korenek in 2018 behind a pace car.',
+'School Nurse':'The adhesive bandage was invented in 1920 by Earle Dickson for his wife, who kept cutting herself in the kitchen.',
+'Jingle Writer':'One of the first radio jingles was for Wheaties cereal, in 1926.',
+'Tour Guide':'The Eiffel Tower was meant to be temporary. It was saved from demolition partly because it was useful as a radio antenna.',
+'Real Estate Agent':'The streets on the classic Monopoly board are named after real streets in Atlantic City, New Jersey.',
+'Auto Mechanic':'The first speeding ticket was issued in England in 1896, to a driver going 8 mph in a 2 mph zone.',
+'Firefighter':'Dalmatians became firehouse dogs because they ran alongside horse-drawn fire wagons, calming the horses and clearing the way.',
+'Social Worker':'Jane Addams, a pioneer of social work, became the first American woman to win the Nobel Peace Prize, in 1931.',
+'Radio DJ':'The term "disc jockey" was popularized by radio commentator Walter Winchell in 1935.',
+'Pharmacist':'Aspirin is related to a compound in willow bark, which people used for pain relief for thousands of years.',
+'Full-Stack Developer':'Brendan Eich created the first version of JavaScript in about 10 days in 1995.',
+'Stunt Performer':'Buster Keaton did his own stunts, including standing still while a house front fell around him in Steamboat Bill, Jr. (1928).',
+'Memory Champion':'Memory champions use the "memory palace": picture items placed around a familiar building. The trick goes back to ancient Greece.',
+'Ethical Hacker':'Netscape ran one of the first bug bounty programs in 1995, paying people to find flaws in its browser.',
+'Supply Chain Director':'The first product scanned with a barcode was a pack of Wrigley\'s chewing gum, in Troy, Ohio, in 1974.',
+'Master Furniture Maker':'Wood keeps moving after it is cut, swelling and shrinking with humidity, so good furniture makers design for it.',
+'Sports Psychologist':'Mentally rehearsing a movement activates many of the same brain areas as actually doing it.',
+'Head Coach':'Basketball was invented in 1891 by physical education teacher James Naismith, using peach baskets as hoops.',
+'Zookeeper':'Sea otters often hold paws while they sleep so they do not drift apart.',
+'Composer':'Beethoven kept composing after he went almost completely deaf, including his Ninth Symphony.',
+'Interior Designer':'The blue pigment ultramarine, made from ground lapis lazuli, was once more expensive than gold.',
+'Talk Show Host':'The Tonight Show premiered in 1954, making it one of the longest-running talk shows on TV.',
+'Patient Advocate':'The Hippocratic Oath dates back roughly 2,400 years, to ancient Greece.',
+'Fact Checker':'A 2018 MIT study found that false stories spread faster and farther on Twitter than true ones.',
+'Nobel Laureate':'Alfred Nobel, who funded the Nobel Prizes, invented dynamite.',
+'Quantum Engineer':'Many quantum computers run colder than outer space, just a hair above absolute zero.',
+'Tycoon':'Adjusted for inflation, John D. Rockefeller is often ranked as the richest American who ever lived.',
+'Rocket Engineer':'The Saturn V rocket that carried astronauts to the Moon stood about 110 meters (363 feet) tall.',
+'World Record Holder':'The first Guinness World Records book came out in 1955, after an argument about Europe\'s fastest game bird.',
+'Chief of Surgery':'Surgeons wear green or blue scrubs partly because those colors rest the eyes after staring at red.',
+'Pop Icon':'"Fan" is short for "fanatic".',
+'Peace Envoy':'The olive branch has been a symbol of peace since ancient Greece.'};
+achievements.push(ach('Fun Fact Fanatic','Careers','Learn 50 career fun facts.',s=>(s.factsSeen||[]).length,50));
+// ---------------- v0.19: 32 careers that fill the 12 career families (160 total) ----------------
+[
+['Chemist','⚗️',38,[],6,2,'The Unbalanced Equation|The Fuming Beaker|The Stubborn Precipitate|The Titration Overshoot|The Fume Hood Failure|The Periodic Table Showdown','The Cracked Test Tube|The Smudged Goggles|The Mislabeled Reagent','Calls table salt "sodium chloride" at dinner parties.','Chemistry Lab'],
+['Biochemist','🧬',82,[],12,4,'The Misfolded Protein|The Runaway Enzyme|The Stubborn Gel|The Contaminated Culture|The Gene Sequence Typo|The Cure Candidate','The Bent Pipette|The Melted Agar|The Unlabeled Vial','Explains your breakfast in terms of enzymes.','Biotech Startup'],
+['Biologist','🦠',38,[],6,2,'The Escaped Fruit Fly|The Microscope Blur|The Mold Colony|The Field Sample Mix-Up|The Invasive Species|The New Species Discovery','The Cracked Slide|The Muddy Field Notes|The Missing Specimen Jar','Has named every bacterium in the office fridge.','Field Research Station'],
+['Marine Biologist','🐋',84,[],12,4,'The Seasick Morning|The Rogue Wave|The Tangled Fishing Net|The Shy Octopus|The Coral Reef Survey|The Blue Whale Sighting','The Leaky Wetsuit|The Foggy Dive Mask|The Lost Tagging Kit','Has strong opinions about dolphins. Mostly positive.','Ocean Institute'],
+['Physicist','🧲',40,[],6,2,'The Friction Problem|The Wobbly Pendulum|The Spilled Magnets|The Vacuum Chamber Leak|The Laser Alignment|The Particle Collision','The Dead Oscilloscope|The Loose Lab Cable|The Misplaced Decimal Point','Calculates the trajectory of every thrown paper ball.','Physics Lab'],
+['Astrophysicist','🔭',86,[],13,4,'The Cloudy Night|The Light Pollution|The Telescope Jam|The Mystery Signal|The Rogue Asteroid|The Distant Galaxy','The Smudged Lens|The Frozen Tripod|The Lost Star Chart','Says "astronomically" and means it literally.','Observatory'],
+['Kindergarten Teacher','🧸',36,[],5,2,'The Glue Stick Incident|The Nap Time Rebellion|The Show-and-Tell Snake|The Glitter Explosion|The Field Trip Headcount|The Holiday Pageant','The Snapped Crayon|The Lost Mitten|The Juice Box Spill','Can silence 25 five-year-olds with one clap.','Preschool'],
+['School Principal','🏫',80,[],12,4,'The Fire Drill Chaos|The Cafeteria Food Fight|The Budget Meeting|The Snow Day Decision|The Parent Petition|The Graduation Ceremony','The Jammed Intercom|The Lost Hall Pass|The Overflowing Inbox','Their "come to my office" still scares adults.','Charter School'],
+['University President','🎓',124,[],17,5,'The Board of Trustees|The Rankings Drop|The Donor Dinner|The Campus Protest|The Accreditation Visit|The Commencement Address','The Wrong Robe|The Tilted Mortarboard|The Lost Speech Notes','Has given 200 speeches about "the future".','University'],
+['Race Car Mechanic','🏎️',84,[],12,4,'The Pit Stop Countdown|The Blown Tire|The Overheating Engine|The Fuel Mix Guess|The Rain Tire Gamble|The Championship Race','The Stuck Lug Nut|The Greasy Gloves|The Lost Torque Spec','Can change a tire faster than you can find your keys.','Racing Team'],
+['Electrician','💡',38,[],6,2,'The Flickering Porch Light|The Tripped Breaker|The Mystery Wire|The Overloaded Outlet|The Ceiling Fan Wobble|The Whole-House Rewire','The Dead Voltage Tester|The Short Ladder|The Stripped Wire Nut','Has never once trusted a light switch.','Electric Company'],
+['Power Grid Engineer','⚡',88,[],13,4,'The Heat Wave Demand|The Downed Power Line|The Transformer Hum|The Solar Surplus|The Rolling Blackout|The City-Wide Restart','The Blown Fuse|The Static Shock|The Unlabeled Panel','Keeps a flashlight in every room, just in case.','Utility Company'],
+['Pastry Chef','🥐',36,[],5,2,'The Fallen Croissant|The Runny Custard|The Burnt Sugar|The Lopsided Layer Cake|The Macaron Feet|The Bakery Window Display','The Sticky Rolling Pin|The Lumpy Flour|The Cracked Egg','Measures emotions in cups of sugar.','Patisserie'],
+['Wedding Cake Artist','🎂',82,[],12,4,'The Sinking Tier|The Melting Fondant|The Frosting Color Mismatch|The Delivery Pothole|The Last-Minute Topper|The Seven-Tier Masterpiece','The Smudged Icing|The Bent Piping Tip|The Missing Sugar Flower','Has eaten more cake samples than any human should.','Cake Studio'],
+['Master Roaster','☕',80,[],12,4,'The Uneven Roast|The Smoky Batch|The Green Bean Shortage|The Cupping Panel|The Bitter Blend|The Award-Winning Roast','The Jammed Grinder|The Spilled Bean Sack|The Faded Roast Date','Can name a coffee farm by smell. Allegedly.','Roastery'],
+['Food Truck Owner','🚚',38,[],5,2,'The Dead Generator|The Parking Spot War|The Sold-Out Special|The Health Inspection|The Rainy Festival|The Viral Taco Review','The Flat Truck Tire|The Empty Propane Tank|The Lost Menu Board','Has parked in every legal spot in the city. And a few others.','Food Truck Fleet'],
+['Restaurant Owner','🍽️',86,[],13,4,'The No-Show Reservation|The Kitchen Walkout|The Critic at Table Six|The Walk-In Fridge Failure|The Grand Opening|The Fully Booked Season','The Wobbly Bistro Table|The Missing Corkscrew|The Smudged Menu','Knows every regular by name and by usual order.','Restaurant Group'],
+['World-Famous Chef','👨‍🍳',136,[],18,5,'The Cooking Show Taping|The Global Tasting Menu|The Rival Chef Challenge|The Royal Banquet|The Cookbook Deadline|The Perfect Plate','The Dull Chef Knife|The Wilted Garnish|The Burnt Sauce Pan','Has a signature dish named after them. It is toast.','Culinary Empire'],
+['Registered Nurse','🏥',40,[],6,2,'The Call Light Storm|The Med Pass Rush|The Grumpy Patient|The Missing IV Pole|The Night Shift Admission|The Code Blue Drill','The Tangled IV Line|The Dead Charting Pen|The Squeaky Supply Cart','Walks ten miles before lunch. Every day.','Nursing Agency'],
+['Nurse Practitioner','🩺',86,[],13,4,'The Packed Clinic Day|The Mystery Cough|The Prescription Puzzle|The Worried Parent|The Walk-In Rush|The Clinic of Their Own','The Cold Exam Room|The Lost Lab Result|The Broken Blood Pressure Cuff','Answers medical questions at every family gathering.','Family Clinic'],
+['Pharmacologist','🧫',84,[],12,4,'The Clinical Trial Delay|The Side Effect List|The Dosage Curve|The Placebo Puzzle|The Regulatory Review|The New Medicine Approval','The Spilled Capsules|The Cracked Culture Dish|The Missing Lab Mouse','Reads medicine leaflets for fun.','Drug Research Lab'],
+['Orthopedic Surgeon','🦴',90,[],13,4,'The Broken Leg|The Knee Replacement|The Stubborn Shoulder|The Ski Season Rush|The Spinal Fusion|The Marathon Runner Comeback','The Fogged Face Shield|The Missing X-Ray|The Squeaky Gurney','Says "it is just a sprain" and is usually right.','Sports Medicine Clinic'],
+['Vet Tech','🐕',36,[],5,2,'The Wiggly Puppy Shot|The Hissing Cat Carrier|The Nail Trim Standoff|The Escaped Gerbil|The Waiting Room Chaos|The Surgery Prep','The Chewed Leash Clip|The Empty Treat Jar|The Lost Collar Tag','Has been licked, scratched and sneezed on before 9 a.m.','Animal Hospital'],
+['Botanist','🌿',80,[],12,4,'The Rare Orchid|The Greenhouse Heat|The Seed Bank Inventory|The Pollinator Shortage|The Thorny Specimen|The New Plant Species','The Wilted Seedling|The Cracked Flower Pot|The Smudged Plant Label','Knows the Latin name of every weed in your yard.','Botanical Garden'],
+['Park Ranger','🏕️',38,[],6,2,'The Lost Hiker|The Bear-Proof Trash Can|The Campfire Ban|The Trail Washout|The Tourists Feeding Squirrels|The Wildfire Watch','The Muddy Trail Map|The Dead Ranger Radio|The Bent Tent Pole','Has given directions to the same waterfall 9,000 times.','Nature Tours'],
+['Wildlife Conservationist','🦏',130,[],18,5,'The Poacher Patrol|The Habitat Loss|The Migration Count|The Funding Drive|The Endangered Species List|The Rewilding Project','The Broken Camera Trap|The Leaky Canteen|The Lost GPS Collar','Has named every rhino in the reserve.','Conservation Trust'],
+['Copywriter','✍️',36,[],5,2,'The Blank Headline|The Word Count Limit|The Client Who Hates Commas|The Catchy Slogan|The Tone of Voice Guide|The Award-Winning Tagline','The Overused Exclamation|The Stuck Spacebar|The Rejected Pun','Rewrote this sentence four times. It is better now.','Ad Agency'],
+['Renaissance Artist','🖼️',128,[],18,5,'The Ceiling Fresco|The Patron Demands|The Marble Block|The Perspective Problem|The Rival Workshop|The Grand Commission','The Dried Paintbrush|The Cracked Plaster|The Spilled Pigment','Paints, sculpts and writes sonnets, yet forgets to eat lunch.','Art Academy'],
+['Community Volunteer','🙋',16,[],3,1,'The Bake Sale Shortage|The Park Cleanup|The Clipboard Signup|The Food Drive Sorting|The Charity Fun Run|The Neighborhood Festival','The Leaky Donation Box|The Lost Volunteer Badge|The Tangled Bunting','Has a reusable tote bag for every occasion.','Community Foundation'],
+['Fire Chief','🧑‍🚒',88,[],13,4,'The Shift Schedule|The Station Inspection|The Budget Hearing|The Warehouse Fire|The Disaster Drill|The City Award Ceremony','The Jammed Siren|The Faded Station Map|The Missing Helmet','Still slides down the pole, even when there are stairs.','Fire Academy'],
+['City Council Member','🏛️',38,[],6,2,'The Pothole Complaint|The Zoning Debate|The Late-Night Meeting|The Budget Vote|The Ribbon Cutting|The Reelection Campaign','The Broken Gavel|The Lost Meeting Agenda|The Microphone Feedback','Has an opinion about every pothole in the city.','Civic Consultancy'],
+['Translator','🌐',36,[],5,2,'The Untranslatable Pun|The Idiom Trap|The Speed Interpretation|The Legal Contract|The Accent Mix-Up|The Summit Interpretation','The Wrong Dictionary|The Static Headphones|The Missing Word','Dreams in four languages. Snores in one.','Translation Agency']
+].forEach(([name,emoji,pay,reqs,power,tier,enc,prac,joke,biz])=>{const index=careers.length;careers.push([name,emoji,pay,reqs,power]);careerTierOf[index]=tier;tracks.push(enc.split('|'));PRACTICE_MORE.push(prac.split('|'));jokes.push(joke);businessNames.push(biz);});
+Object.assign(FACTS,{
+'Chemist':'Helium was discovered on the Sun, by studying sunlight, before anyone found it on Earth.',
+'Biochemist':'The DNA in a single human cell would stretch about 2 meters if you uncoiled it.',
+'Biologist':'Tardigrades, tiny water animals, can survive being dried out for years and even the vacuum of space.',
+'Marine Biologist':'Octopuses have three hearts and blue blood.',
+'Physicist':'Sunlight takes about 8 minutes and 20 seconds to reach Earth.',
+'Astrophysicist':'A day on Venus lasts longer than a year on Venus.',
+'Kindergarten Teacher':'Friedrich Fröbel opened the first kindergarten in Germany in 1837. The name means "children\'s garden".',
+'School Principal':'"School" comes from the Greek "skholē", which originally meant leisure.',
+'University President':'Harvard, founded in 1636, is the oldest university in the United States.',
+'Race Car Mechanic':'Top Formula 1 pit crews can change all four tires in under two seconds.',
+'Electrician':'Thomas Edison\'s Pearl Street Station, opened in New York in 1882, was one of the first central power plants.',
+'Power Grid Engineer':'The North American power grid is often called the largest machine in the world.',
+'Pastry Chef':'Croissants are famously French, but they likely descend from the Austrian kipferl.',
+'Wedding Cake Artist':'Tiered wedding cakes are said to have been inspired by the spire of St Bride\'s Church in London.',
+'Master Roaster':'Coffee beans are the seeds of a fruit called the coffee cherry.',
+'Food Truck Owner':'The chuckwagon, invented by Texas rancher Charles Goodnight in 1866, is often called the first food truck.',
+'Restaurant Owner':'"Restaurant" comes from the French "restaurer", to restore, after the restoring broths sold in 1700s Paris.',
+'World-Famous Chef':'Julia Child published her first cookbook at 49.',
+'Registered Nurse':'Nurses are the largest group of health workers in the world.',
+'Nurse Practitioner':'The first nurse practitioner program started at the University of Colorado in 1965.',
+'Pharmacologist':'Many medicines come from plants. The heart drug digoxin comes from the foxglove flower.',
+'Orthopedic Surgeon':'Each human hand and wrist has 27 bones.',
+'Vet Tech':'Cats\' eyes shine in the dark because of a mirror-like layer called the tapetum lucidum.',
+'Botanist':'Some bamboo can grow about 90 cm (35 inches) in a single day.',
+'Park Ranger':'Yellowstone, established in 1872, is widely considered the world\'s first national park.',
+'Wildlife Conservationist':'Southern white rhinos dropped to fewer than 100 around 1900. Conservation brought them back to thousands.',
+'Copywriter':'One of the first printed ads in English, from around 1477, advertised a prayer book printed by William Caxton.',
+'Renaissance Artist':'Michelangelo painted the Sistine Chapel ceiling standing on scaffolding, not lying on his back.',
+'Community Volunteer':'Benjamin Franklin organized one of America\'s first volunteer fire companies, in Philadelphia in 1736.',
+'Fire Chief':'Ancient Rome had an organized firefighting force, the Vigiles, created by Emperor Augustus.',
+'City Council Member':'Robert\'s Rules of Order, still used to run many meetings, was first published in 1876.',
+'Translator':'The Bible is the most translated book in the world, with full translations in over 700 languages.'});
+
+// ---------------- v0.19: 12 career families: degree -> base -> specialties -> deep specialties -> capstone ----------------
+// branches: [specialty, deep specialty, signature obstacle trait]; capReqs: Legend skills the capstone also needs
+const FAMILIES=[
+{key:'science',name:'Science',emoji:'🔬',c:'#608bc4',degree:['Curiosity','Logic','Research'],base:'Research Assistant',branches:[['Chemist','Biochemist','burst'],['Biologist','Marine Biologist','regenerate'],['Physicist','Astrophysicist','armored'],['Research Scientist','Chief Scientist','shield']],cap:'Nobel Laureate',capReqs:['Grand Unified Theory','Eureka Moment']},
+{key:'education',name:'Education',emoji:'🍎',c:'#4f86a8',degree:['Curiosity','Mathematics','Communication'],base:'Tutor',branches:[['Math Teacher','University Professor','shield'],['Librarian','Museum Curator','evasive'],['Science Communicator','Fact Checker','draining'],['Kindergarten Teacher','School Principal','enraged']],cap:'University President',capReqs:['Polymath','Global Movement']},
+{key:'tech',name:'Technology',emoji:'💻',c:'#399f9c',degree:['Computing','Google It','Programming'],base:'IT Help Desk',branches:[['Software Developer','Machine Learning Engineer','regenerate'],['Cybersecurity Analyst','Ethical Hacker','armored'],['Full-Stack Developer','Cloud Architect','shield'],['Game Developer','Technology Director','burst']],cap:'Quantum Engineer',capReqs:['Quantum Computing','Neural Interfaces']},
+{key:'business',name:'Business',emoji:'💼',c:'#c99839',degree:['Budgeting','Organization','Planning'],base:'Office Assistant',branches:[['Project Manager','Chief Executive Officer','enraged'],['Bookkeeper','Chief Financial Officer','shield'],['Financial Planner','Venture Capitalist','draining'],['Entrepreneur','E-commerce Founder','burst']],cap:'Tycoon',capReqs:['Global Markets','Empire Building']},
+{key:'trades',name:'Trades',emoji:'🔧',c:'#b07a52',degree:['Common Sense','Repair','Craftsmanship'],base:'Handyperson',branches:[['Carpenter','Master Furniture Maker','armored'],['Auto Mechanic','Race Car Mechanic','burst'],['Electrician','Power Grid Engineer','shield']],cap:'Rocket Engineer',capReqs:['Rocket Science','Zero-G Assembly']},
+{key:'food',name:'Food',emoji:'🍳',c:'#d9774f',degree:['Cooking','Coffee Break','Snack Packing'],base:'Chef',branches:[['Pastry Chef','Wedding Cake Artist','regenerate'],['Barista','Master Roaster','burst'],['Food Truck Owner','Restaurant Owner','enraged']],cap:'World-Famous Chef',capReqs:['Timeless Art','Philanthropy']},
+{key:'sports',name:'Sports',emoji:'🏅',c:'#78a65f',degree:['Coordination','Walking','Endurance'],base:'Fitness Coach',branches:[['Personal Trainer','Head Coach','enraged'],['Marathon Coach','Olympic Athlete','draining'],['Yoga Instructor','Sports Psychologist','evasive']],cap:'World Record Holder',capReqs:['World Records','Iron Will']},
+{key:'health',name:'Health',emoji:'🩺',c:'#d86f8a',degree:['Empathy','Deep Breath','First Aid'],base:'Care Assistant',branches:[['Registered Nurse','Nurse Practitioner','regenerate'],['Paramedic','Emergency Physician','burst'],['Pharmacist','Pharmacologist','draining'],['Physical Therapist','Orthopedic Surgeon','armored']],cap:'Chief of Surgery',capReqs:['Miracle Medicine','Global Health']},
+{key:'nature',name:'Nature',emoji:'🐾',c:'#5f9a6a',degree:['Empathy','Animal Care','Gardening'],base:'Animal Caregiver',branches:[['Vet Tech','Veterinarian','regenerate'],['Gardener','Botanist','evasive'],['Park Ranger','Zookeeper','enraged']],cap:'Wildlife Conservationist',capReqs:['Healing Touch','Ageless Athlete']},
+{key:'arts',name:'Arts',emoji:'🎨',c:'#a184c4',degree:['Imagination','Drawing','Design'],base:'Illustrator',branches:[['Graphic Designer','Animator','shield'],['Jingle Writer','Composer','burst'],['Copywriter','Novelist','evasive']],cap:'Renaissance Artist',capReqs:['Masterpiece','Polymath']},
+{key:'entertain',name:'Entertainment',emoji:'🎤',c:'#c56fa3',degree:['Dad Joke','Confidence','Improvisation'],base:'Street Performer',branches:[['Comedian','Talk Show Host','evasive'],['Actor','Film Director','burst'],['Radio DJ','Podcast Host','regenerate']],cap:'Pop Icon',capReqs:['Masterpiece','Cultural Icon']},
+{key:'civic',name:'Public Service',emoji:'🏛️',c:'#6a7fb0',degree:['Communication','Listening','Compassion'],base:'Community Volunteer',branches:[['Firefighter','Fire Chief','burst'],['Social Worker','Activist','regenerate'],['City Council Member','Senator','shield'],['Translator','Diplomat','evasive']],cap:'Peace Envoy',capReqs:['World Stage','Peacemaking']}];
+const FAM_NODE={}, DEG_NAMES=['Certificate','Associate','Bachelor\'s','Master\'s','Doctorate'], DEG_BONUS=[.03,.06,.10,.15,.25], DEG_AT=[0,2,4,6];
+FAMILIES.forEach((F,f)=>{
+  const id=n=>{const i=careers.findIndex(c=>c[0]===n);if(i<1)throw new Error('family career missing: '+n);return i;};
+  F.baseI=id(F.base);F.specI=F.branches.map(b=>id(b[0]));F.deepI=F.branches.map(b=>id(b[1]));F.capI=id(F.cap);F.all=[F.baseI,...F.specI,...F.deepI,F.capI];
+  const put=(i,role,parents,trait,branch)=>{FAM_NODE[i]={f,role,parents,trait,branch};careerTierOf[i]={base:1,spec:2,deep:4,cap:5}[role];careers[i][3]=role==='cap'?[...F.degree,...F.capReqs]:[...F.degree];delete careerGates[i];};
+  put(F.baseI,'base',[],null,-1);
+  F.branches.forEach((b,k)=>{put(F.specI[k],'spec',[F.baseI],b[2],k);put(F.deepI[k],'deep',[F.specI[k]],b[2],k);});
+  put(F.capI,'cap',F.deepI.slice(),null,-1);
+});
+achievements[achievements.findIndex(a=>a[0]==='The Whole Résumé')]=ach('The Whole Résumé','Careers','Master every career.',mastered_(),careers.length-1);
+const degRanks_=s=>Object.values(s.degrees||{});
+achievements.push(
+ ach('Freshman','Careers','Earn your first degree.',s=>degRanks_(s).filter(r=>r>=0).length,1),
+ ach('Honor Roll','Careers','Earn three Bachelor\'s degrees.',s=>degRanks_(s).filter(r=>r>=2).length,3),
+ ach('Doctor Doctor','Careers','Earn your first Doctorate.',s=>degRanks_(s).filter(r=>r>=4).length,1),
+ ach('Dean\'s List','Careers','Earn a degree in all 12 families.',s=>degRanks_(s).filter(r=>r>=0).length,12),
+ ach('Eternal Student','Careers','Earn three Doctorates.',s=>degRanks_(s).filter(r=>r>=4).length,3));
 
 // ======================================================================
 //  v0.16 systems: gear 2.0, bonuses, research, grid variety, traits,
@@ -845,6 +1128,27 @@ const BONUS_TEXT = { speed: 'attack speed', crit: 'crit chance', ability: 'abili
     nodes.push({ id: 'sat-' + n.id, name: k[2](v), x: spot[0], y: spot[1], c: n.c, d: n.d, cost: 1, req: [n.id], ability: null, stat: k[0], value: v, desc: k[3](v) + '. A small booster next to ' + n.name + '.', sat: true });
   }
   function nodeById0(id) { return nodes.find(m => m.id === id); }
+})();
+
+// ---------- v0.18: name 16 inner boosters (they open new Entry careers) and add the Legend ring ----------
+const SAT_NAMES = [['Trivia Night', 'Speed Reading'], ['Keyboard Shortcuts', 'Turning It Off and On'], ['Haggling', 'Coupon Clipping'], ['Gardening', 'Knot Tying'], ['Stretching', 'Hydration'], ['Bedside Manner', 'Snack Packing'], ['Doodling', 'Humming'], ['Name Remembering', 'Group Chat']];
+(function nameSatellites() {
+  SAT_NAMES.forEach((names, d) => {
+    const sats = [1, 3, 5, 2, 4, 6, 0, 7].map(j => nodes.find(n => n.id === `sat-${d}-${j}`)).filter(Boolean);
+    names.forEach((nm, k) => { const n = sats[k]; if (!n) return; const stat = n.name; n.name = nm; n.named = true; n.desc = nm + ' · a small everyday skill. Permanent ' + stat.toLowerCase() + '.'; byName[nm] = n.id; });
+  });
+})();
+const LEGEND_NAMES = [['Grand Unified Theory', 'Eureka Moment', 'Polymath'], ['Quantum Computing', 'Neural Interfaces', 'Digital Legacy'], ['Global Markets', 'Empire Building', 'Philanthropy'], ['Rocket Science', 'Zero-G Assembly', 'Megastructures'], ['World Records', 'Iron Will', 'Ageless Athlete'], ['Miracle Medicine', 'Global Health', 'Healing Touch'], ['Masterpiece', 'Cultural Icon', 'Timeless Art'], ['World Stage', 'Peacemaking', 'Global Movement']];
+(function legendRing() {
+  groups.forEach(G => G.ds.forEach((d, lane) => {
+    let prev = `life9-${d}-15`; const side = lane ? 1 : -1;
+    for (let j = 0; j < 6; j++) {
+      const id = `legend-${d}-${j}`, r = 3060 + j * 130, off = side * (435 + (j % 2 ? 70 : 0)), named = j % 2 === 1, stat = ['power', 'hp', 'def'][Math.floor(j / 2)], value = stat === 'power' ? 12 : stat === 'hp' ? 90 : 6;
+      const sl = stat === 'power' ? 'impact' : stat === 'hp' ? 'composure' : 'resistance', name = named ? LEGEND_NAMES[d][(j - 1) / 2] : `+${value} ${sl[0].toUpperCase() + sl.slice(1)}`;
+      nodes.push({ id, name, x: G.dx * r - G.dy * off, y: G.dy * r + G.dx * off, c: G.c, d, cost: 3, req: [prev], stat, value, legend: true, desc: named ? `${name} · Legend skill of ${disciplines[d][0]}. Permanent +${value} ${sl}.` : `Legend booster. Permanent +${value} ${sl}.` });
+      if (named) byName[name] = id; prev = id;
+    }
+  }));
 })();
 let gridBonusCache = { key: '', v: {} };
 function gridBonus() {
@@ -929,6 +1233,7 @@ function bonus(k) {
     const sc = setCounts(); for (const si in sc) { const st = GEAR_SETS[si]; if (sc[si] >= 2) add(st[3][0][0], st[3][0][1]); if (sc[si] >= 4) add(st[3][1][0], st[3][1][1]); }
     for (const r of RESEARCH) add(r[2], researchLevel(r[0]) * r[3]);
     for (const h of HEIRLOOMS) if (h[2] !== 'startLP' && h[2] !== 'research') add(h[2], legacyRank(h[0]) * h[3]);
+    add('xp', familyFame()); add('money', familyFame());
     bonusMemo = { t: key, v };
   }
   return bonusMemo.v[k] || 0;
@@ -964,20 +1269,24 @@ const expertRank = t => (s.progress[t] && s.progress[t].erank) || 0;
 function rematchEnemy(t) { const E = trackEnemies(t), b = E[E.length - 1], r = expertRank(t) + 1; return ['Expert ' + b[0].replace(/^The /, '') + ' ' + RANK_NAMES[r], '', Math.round(b[2] * Math.pow(1.7, r)), Math.round(b[3] * Math.pow(1.25, r) * 10) / 10, Math.round(b[4] * (1 + r)), Math.round(b[5] * (1 + r)), careers[t][0], 'Expert rematch']; }
 
 // ---------- v0.17: The Next Generation (prestige) ----------
-const HEIRLOOMS = [ // [key, name, bonus key, per rank, max, joke]
-  ['spreadsheet', "Grandpa's Spreadsheet", 'money', .06, 10, 'Every cell is a life lesson.'],
-  ['peptalk', "Mom's Pep Talk", 'pPct', .05, 10, '"You can do anything. Also, wear a jacket."'],
-  ['recipe', 'The Family Recipe', 'hpPct', .05, 10, 'Comfort food, scientifically.'],
-  ['sock', 'The Lucky Sock', 'crit', .01, 10, 'Never washed. Never lost.'],
-  ['card', 'Old Library Card', 'research', .08, 10, 'Overdue since 1987.'],
-  ['toolbox', 'Inherited Toolbox', 'parts', .1, 10, 'Contains one of every screw, none matching.'],
-  ['diary', "Dad's Diary of Lessons", 'xp', .06, 10, 'Mostly about lawn care. Still useful.'],
+const HEIRLOOMS = [ // [key, name, bonus key, per rank, max, joke]  (v0.18: roughly 2.5x stronger)
+  ['diary', "Dad's Diary of Lessons", 'xp', .15, 10, 'Mostly about lawn care. Still useful.'],
+  ['spreadsheet', "Grandpa's Spreadsheet", 'money', .15, 10, 'Every cell is a life lesson.'],
+  ['peptalk', "Mom's Pep Talk", 'pPct', .06, 10, '"You can do anything. Also, wear a jacket."'],
+  ['recipe', 'The Family Recipe', 'hpPct', .06, 10, 'Comfort food, scientifically.'],
+  ['sock', 'The Lucky Sock', 'crit', .015, 10, 'Never washed. Never lost.'],
+  ['card', 'Old Library Card', 'research', .12, 10, 'Overdue since 1987.'],
+  ['toolbox', 'Inherited Toolbox', 'parts', .15, 10, 'Contains one of every screw, none matching.'],
   ['headstart', 'Head Start', 'startLP', 3, 10, '+3 skill points at the start of each generation.']];
 const legacyRank = k => (s.legacy && s.legacy.perks && s.legacy.perks[k]) || 0;
 const legacyBonus = key => HEIRLOOMS.reduce((v, h) => h[2] === key ? v + legacyRank(h[0]) * h[3] : v, 0);
 const heirloomCost = k => legacyRank(k) + 1;
 const RETIRE_AT = 45;
-function legacyEarned() { return Math.floor(masteredCount() / 3 + s.level / 60 + s.achievements.length / 6); }
+function legacyEarned() { return masteredCount() + Math.floor(s.level / 15) + Math.floor(s.achievements.length / 3) + 2 * Object.values(s.progress).reduce((a, p) => a + (p.erank || 0), 0); }
+// automatic, no shopping needed: every past generation makes the family name a little more famous
+const familyFame = () => s.legacy ? (s.legacy.gen - 1) * .2 : 0;
+// careers any ancestor mastered: obstacles have 30% less composure and the mastery boss opens at a 15% lower level
+const familyKnows = t => !!(t && s.legacy && s.legacy.known && s.legacy.known.includes(t));
 function lifeTitle() {
   const counts = {}; for (const i in s.progress) if (+i > 0 && s.progress[i].mastered) { const d = careerDiscipline(+i); counts[d] = (counts[d] || 0) + 1; }
   const d = +Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
@@ -985,10 +1294,21 @@ function lifeTitle() {
 }
 function retire() {
   if (masteredCount() < RETIRE_AT) return false;
-  const keep = { achievements: s.achievements, legacy: s.legacy || { points: 0, perks: {}, gen: 1, album: [] }, tipsSeen: s.tipsSeen, look: s.look, stats: s.stats, weekly: s.weekly, autoNext: s.autoNext };
-  const L = keep.legacy; L.points += legacyEarned(); L.album.push({ gen: L.gen, title: lifeTitle(), level: s.level, mastered: masteredCount(), career: careers[s.career][0], played: Math.round(s.playTime) }); L.gen++;
-  s = fresh(); Object.assign(s, keep); s.tut = -1; s.lifeSeen = []; s.prevCareer = 0; s.lp += legacyBonus('startLP'); s.legacyTotal = L.points;
+  const inherit = inheritance();
+  const keep = { achievements: s.achievements, legacy: s.legacy || { points: 0, perks: {}, gen: 1, album: [], known: [] }, tipsSeen: s.tipsSeen, look: s.look, stats: s.stats, weekly: s.weekly, autoNext: s.autoNext, factsSeen: s.factsSeen, discovered: s.discovered,
+    home: s.home, rooms: s.rooms, furniture: s.furniture, decor: s.decor, collectedFurniture: s.collectedFurniture, collectedGear: s.collectedGear, pets: s.pets, activePet: s.activePet, businesses: inherit.businesses };
+  const L = keep.legacy; L.known ||= []; L.points += legacyEarned(); L.album.push({ gen: L.gen, title: lifeTitle(), level: s.level, mastered: masteredCount(), career: careers[s.career][0], played: Math.round(s.playTime) }); L.gen++;
+  for (const i in s.progress) if (+i && s.progress[i].mastered && !L.known.includes(+i)) L.known.push(+i);
+  const trade = FAMILIES.map((F, f) => [famMastered(f) * 10 + degreeRank(f), f]).sort((a, b) => b[0] - a[0])[0];
+  if (trade && trade[0] > 0) L.trade = trade[1];
+  s = fresh(); Object.assign(s, keep); s.degrees = {}; s.tut = -1; s.lifeSeen = []; s.prevCareer = 0; s.lp += legacyBonus('startLP') + s.achievements.length; s.legacyTotal = L.points;
   setTrack(0); resetBattle(); return true;
+}
+// what the kid inherits (shown on the retire sheet before you commit)
+function inheritance() {
+  const businesses = {}; for (const [i, l] of Object.entries(s.businesses || {})) businesses[i] = Math.ceil(l / 2);
+  const tr = FAMILIES.map((F, f) => [famMastered(f) * 10 + degreeRank(f), f]).sort((a, b) => b[0] - a[0])[0];
+  return { trade: tr && tr[0] > 0 ? FAMILIES[tr[1]].name : null, businesses, nBiz: Object.keys(businesses).length, home: s.home || 0, furniture: Object.values(s.furniture || {}).reduce((a, b) => a + b, 0), pets: Object.keys(s.pets || {}).length, known: new Set([...(s.legacy?.known || []), ...Object.keys(s.progress).filter(i => +i && s.progress[i].mastered).map(Number)]).size, lp: legacyBonus('startLP') + s.achievements.length };
 }
 function buyHeirloom(k) { const h = HEIRLOOMS.find(x => x[0] === k); if (!h || !s.legacy || legacyRank(k) >= h[4] || s.legacy.points < heirloomCost(k)) return false; s.legacy.points -= heirloomCost(k); s.legacy.perks[k] = legacyRank(k) + 1; gearVer++; return true; }
 
@@ -1005,6 +1325,42 @@ function weeklyState() {
   return { w, prog, target: w[2], done: s.weekly.done };
 }
 function weeklyCheck() { const st = weeklyState(); if (!st.done && st.prog >= st.target) { s.weekly.done = true; s.lp += 5; s.stats.weeklies = (s.stats.weeklies || 0) + 1; log('Weekly challenge complete! +5 skill points.'); if (typeof notice === 'function') notice('Weekly challenge complete! +5 skill points'); dirty = true; } }
+
+// ---------- v0.19: career families (degrees, specialties, capstones) ----------
+const famOf = i => FAM_NODE[i] ? FAM_NODE[i].f : -1;
+const degreeEarned = f => !!(s.legacy && s.legacy.trade === f) || FAMILIES[f].degree.every(n => owned(byName[n]));
+const famMastered = f => FAMILIES[f].all.filter(i => s.progress[i]?.mastered).length;
+function degreeRank(f) {
+  if (!degreeEarned(f)) return -1; const F = FAMILIES[f];
+  if (s.progress[F.capI]?.mastered) return 4;
+  const m = famMastered(f); return m >= DEG_AT[3] ? 3 : m >= DEG_AT[2] ? 2 : m >= DEG_AT[1] ? 1 : 0;
+}
+// a family career opens when you hold the degree and have mastered the career(s) above it (capstones also need two Legend skills)
+function famOpen(i) {
+  const N = FAM_NODE[i], F = FAMILIES[N.f], p = s.progress[i];
+  if (p && (p.mastered || (p.unlocked || 0) > 0)) return true;
+  if (!degreeEarned(N.f)) return false;
+  if (N.role === 'cap' && !F.capReqs.every(n => owned(byName[n]))) return false;
+  return N.parents.every(q => s.progress[q]?.mastered);
+}
+function famNeeds(i) {
+  const N = FAM_NODE[i], F = FAMILIES[N.f];
+  if (!degreeEarned(N.f)) return 'Needs a ' + F.name + ' degree: learn ' + F.degree.filter(n => !owned(byName[n])).join(', ');
+  const miss = N.parents.filter(q => !s.progress[q]?.mastered).map(q => careers[q][0]);
+  if (miss.length) return 'Master ' + miss.join(', ') + ' first';
+  if (N.role === 'cap') return 'Needs Legend skills: ' + F.capReqs.filter(n => !owned(byName[n])).join(', ');
+  return '';
+}
+const famBonus = t => { const f = famOf(t); return f < 0 ? 0 : (DEG_BONUS[degreeRank(f)] || 0); };
+const famRoleName = r => ({ base: 'Base career', spec: 'Specialty', deep: 'Deep specialty', cap: 'Capstone' })[r];
+// degrees and rank-ups get a popup; on load the current ranks are recorded silently
+function checkDegrees(silent) {
+  s.degrees ||= {};
+  FAMILIES.forEach((F, f) => {
+    const r = degreeRank(f), prev = s.degrees[f] ?? -1;
+    if (r > prev) { s.degrees[f] = r; if (!silent) { log((r ? DEG_NAMES[r] + ' in ' : 'Degree earned: Certificate in ') + F.name + '!'); if (typeof celebrate === 'function') celebrate({ degree: f, rank: r }); dirty = true; } }
+  });
+}
 
 // ======================================================================
 //  v0.10 core: lookups, balance, state, combat
@@ -1031,21 +1387,22 @@ function careerDiscipline(i) { if (!i) return 9; const n = nodeOf(byName[careers
 const BAL = {
   // per career tier: obstacle hp/attack/xp/money at stage 1, and the mastery-boss gate (level, skills)
   tiers: [null,
-    { h: 450, hg: 1.75, a: 12, x: 10, m: 6, lv: 10, lv2: 40, sk: 10, sk2: 30 },
-    { h: 5000, a: 38, x: 20, m: 20, lv: 35, lv2: 120, sk: 40, sk2: 110 },
-    { h: 18000, a: 56, x: 50, m: 55, lv: 130, lv2: 260, sk: 100, sk2: 200 },
-    { h: 34000, a: 85, x: 95, m: 120, lv: 220, lv2: 540, sk: 150, sk2: 280 }],
+    { h: 450, hg: 1.75, a: 12, x: 10, m: 6, lv: 10, lv2: 70, sk: 10, sk2: 60 },
+    { h: 5000, a: 38, x: 20, m: 20, lv: 50, lv2: 330, sk: 60, sk2: 170 },
+    { h: 18000, a: 56, x: 50, m: 55, lv: 300, lv2: 430, sk: 160, sk2: 250 },
+    { h: 34000, a: 85, x: 95, m: 120, lv: 420, lv2: 900, sk: 240, sk2: 380 },
+    { h: 90000, a: 130, x: 170, m: 230, lv: 900, lv2: 1150, sk: 380, sk2: 460 }],
   hpG: 1.7, atkG: 1.29, xpG: 1.3, mG: 1.35, ladderTop: .65, ladderStart: .5, ladderLast: 1.3,
   xpBase: 24, xpLin: 6, xpQuad: .25, lifeXP: .4,
   mitK: 4, mitCap: .75,
   masteryLP: 2, lifeMasteryLP: 2,
-  stageLP: [1, 1, 1, 1, 1], clearLP: [1, 0, 1, 0, 0], spPerLevel: 1, lpEveryLevels: 3, maxFight: 180, autoTtk: 60,
+  stageLP: [1, 1, 1, 1, 1, 1], clearLP: [1, 0, 1, 0, 0], spPerLevel: 1, lpEveryLevels: 3, maxFight: 180, autoTtk: 60,
   armorK: .5, armorCap: .6, critBase: .05, critPerLuck: .004, critCap: .6, critMult: 1.75, foeCrit: .05, spread: .15,
   trainBase: 150, trainGrowth: 1.2, offlineBase: 2, gearLvl: .6, rankStep: .08, bagMax: 30, attrSoft: 250, resCost: 150, resCostG: 1.7, resTime: 240, resTimeG: 1.4, speedCap: 1,
 };
 // every career you can unlock with core skills alone is Entry tier, so nothing you can discover early starts at Specialist difficulty
 function careerTier(i) { if (!i) return 0; if (careerTierOf[i]) return careerTierOf[i]; if (i >= 20) return 4; if (i >= 13 && i <= 17) return 3; return 1; }
-const tierNames = ['Everyday', 'Entry', 'Specialist', 'Hybrid', 'Expert'];
+const tierNames = ['Everyday', 'Entry', 'Specialist', 'Hybrid', 'Expert', 'Legend'];
 // unique mastery perk, by the career's discipline
 const PERKS = [['xp', .03, '+3% XP'], ['power', .03, '+3% impact'], ['income', .05, '+5% career income'], ['loot', .02, '+2% equipment drops'], ['hp', .04, '+4% composure'], ['heal', .06, '+6% healing'], ['ability', .04, '+4% ability impact'], ['business', .05, '+5% business income'], ['all', .02, '+2% impact and composure'], ['xp', .02, '+2% XP']];
 const careerPerk = i => PERKS[careerDiscipline(i)];
@@ -1060,17 +1417,17 @@ const lifeOpen = k => LIFE_UNLOCKS[k][2](s);
 const offlineCap = () => (BAL.offlineBase + s.owned.filter(id => nodeById[id]?.offline).length + bonus('away')) * 3600;
 
 // ---------------- state ----------------
-const SAVE_KEY = 'lifeUnlocked-v17';
-const fresh = () => ({ xp: 0, level: 1, lp: 3, money: 0, owned: ['origin'], equipped: [], career: 0, stage: 0, unlocked: 0, auto: true, autoNext: true, paused: false, gear: [], home: 0, inventory: {}, parts: 0, wins: 0, track: 0, progress: {}, retry: 0, last: Date.now(), discovered: [], rooms: [], furniture: {}, decor: {}, furnitureFinds: 0, pets: {}, activePet: null, businesses: {}, collectedGear: [], collectedFurniture: [], achievements: [], presets: [null, null, null], gearLv: {}, goalCareer: 0, training: { p: 0, h: 0, d: 0 }, retryTarget: null, lossStreak: 0, patience: 24, look: { skin: 1, hair: 0, hairColor: 0, outfit: -1 }, sp: 0, attr: { drive: 0, resil: 0, grit: 0, luck: 0 }, practice: null, practiceEnemy: null, stats: { crits: 0, bigHit: 0, bosses: 0, clutch: 0, practice: 0, defeats: 0, earned: 0, look: 0, awayStages: 0 }, playTime: 0, history: [], lifeSeen: null, tut: 0, tipsSeen: [], bag: [], equip: {}, research: {}, rActive: [], lifeClock: 0, abilRank: {}, interviewed: [], uid: 0, autoEquip: true, courses: 0, rematch: null, legacy: null, weekly: null, version: 17 });
+const SAVE_KEY = 'lifeUnlocked-v19';
+const fresh = () => ({ xp: 0, level: 1, lp: 4, money: 0, owned: ['origin'], equipped: [], career: 0, stage: 0, unlocked: 0, auto: true, autoNext: true, paused: false, gear: [], home: 0, inventory: {}, parts: 0, wins: 0, track: 0, progress: {}, retry: 0, last: Date.now(), discovered: [], rooms: [], furniture: {}, decor: {}, furnitureFinds: 0, pets: {}, activePet: null, businesses: {}, collectedGear: [], collectedFurniture: [], achievements: [], presets: [null, null, null], gearLv: {}, goalCareer: 0, training: { p: 0, h: 0, d: 0 }, retryTarget: null, lossStreak: 0, patience: 24, look: { skin: 1, hair: 0, hairColor: 0, outfit: -1 }, sp: 0, attr: { drive: 0, resil: 0, grit: 0, luck: 0 }, practice: null, practiceEnemy: null, stats: { crits: 0, bigHit: 0, bosses: 0, clutch: 0, practice: 0, defeats: 0, earned: 0, look: 0, awayStages: 0 }, playTime: 0, history: [], lifeSeen: null, tut: 0, tipsSeen: [], bag: [], equip: {}, research: {}, rActive: [], lifeClock: 0, abilRank: {}, interviewed: [], uid: 0, autoEquip: true, courses: 0, factsSeen: [], rematch: null, legacy: null, weekly: null, version: 19 });
 let s = fresh();
 try {
-  const keys = [SAVE_KEY, 'lifeUnlocked-v16', 'lifeUnlocked-v15', 'lifeUnlocked-v13', 'lifeUnlocked-v12', 'lifeUnlocked-v11', 'lifeUnlocked-v10', 'lifeUnlocked-v09', 'lifeUnlocked-v08', 'lifeUnlocked-v07', 'lifeUnlocked-v06', 'lifeUnlocked-v05', 'lifeUnlocked-v04', 'lifeUnlocked-v03'];
+  const keys = [SAVE_KEY, 'lifeUnlocked-v18', 'lifeUnlocked-v17', 'lifeUnlocked-v16', 'lifeUnlocked-v15', 'lifeUnlocked-v13', 'lifeUnlocked-v12', 'lifeUnlocked-v11', 'lifeUnlocked-v10', 'lifeUnlocked-v09', 'lifeUnlocked-v08', 'lifeUnlocked-v07', 'lifeUnlocked-v06', 'lifeUnlocked-v05', 'lifeUnlocked-v04', 'lifeUnlocked-v03'];
   let raw = null; for (const k of keys) { const v = localStorage.getItem(k); if (v) { raw = JSON.parse(v); break; } }
   if (raw && Array.isArray(raw.owned) && Array.isArray(raw.equipped) && Array.isArray(raw.gear)) { s = { ...fresh(), ...raw }; migrateStatPoints(raw); }
 } catch { }
 // saves from before v0.12 get a stat point for every level already reached
 function migrateStatPoints(raw) { if (raw && !raw.attr) s.sp = Math.max(0, (raw.level || 1) - 1); }
-function sanitize() { s.version = 17;
+function sanitize() { if (!Number.isFinite(s.lp)) s.lp = 0; if (s.legacy && !s.legacy.v18) { s.legacy.v18 = true; s.legacy.known ||= []; s.legacy.points += s.legacy.album.reduce((a, g) => a + Math.round(g.mastered * 2 / 3 + g.level / 30), 0); } s.version = 19;
   s.owned = s.owned.filter(id => nodeById[id]); if (!s.owned.includes('origin')) s.owned.unshift('origin');
   s.equipped = s.equipped.filter(n => abilities[n]);
   s.gear = s.gear.filter(i => items[i]);
@@ -1085,7 +1442,7 @@ function sanitize() { s.version = 17;
   if (s.prevCareer == null) s.prevCareer = 0;
   s.stats = { crits: 0, bigHit: 0, bosses: 0, clutch: 0, practice: 0, defeats: 0, earned: Math.floor(s.money || 0), look: 0, awayStages: 0, ...(s.stats || {}) };
   if (s.tut === undefined || s.tut === null) s.tut = s.owned.length > 1 || s.level > 1 ? -1 : 0; if (!Array.isArray(s.tipsSeen)) s.tipsSeen = [];
-  migrateGear(); s.research ||= {}; s.rActive ||= []; s.lifeClock ||= s.playTime || 0; s.abilRank ||= {}; s.interviewed ||= []; s.equip ||= {};
+  migrateGear(); s.research ||= {}; s.rActive ||= []; s.lifeClock ||= s.playTime || 0; s.abilRank ||= {}; s.interviewed ||= []; s.factsSeen ||= []; s.equip ||= {};
   for (const r in s.decor) if (!Array.isArray(s.decor[r])) s.decor[r] = s.decor[r] == null ? [] : [s.decor[r]];
   s.playTime ||= 0; if (!Array.isArray(s.history)) s.history = []; if (!Array.isArray(s.lifeSeen)) s.lifeSeen = Object.keys(LIFE_UNLOCKS).filter(k => LIFE_UNLOCKS[k][2](s));
   s.achievements = s.achievements.filter(n => achievements.some(a => a[0] === n));
@@ -1094,7 +1451,8 @@ function sanitize() { s.version = 17;
 sanitize();
 const owned = id => s.owned.includes(id);
 const skillCount = () => s.owned.length - 1;
-const qualifies = c => c[3].every(n => owned(byName[n]));
+const CAREER_IX = new Map(), careerIndexOf = c => { if (!CAREER_IX.size) careers.forEach((x, i) => CAREER_IX.set(x, i)); return CAREER_IX.get(c); };
+const qualifies = c => { const i = careerIndexOf(c); if (FAM_NODE[i]) return famOpen(i); return c[3].every(n => owned(byName[n])); };
 const slots = () => Math.min(5, 2 + Math.floor((s.level - 1) / 7)) + Math.round(bonus('slots'));
 const available = n => !owned(n.id) && (!n.master || s.progress[n.master]?.mastered) && (n.all ? n.req.every(owned) : n.req.some(owned));
 const masteredCount = () => Object.keys(s.progress).filter(i => +i > 0 && s.progress[i].mastered).length;
@@ -1106,7 +1464,7 @@ const generalBase = generalEnemies.map(e => e.slice());
 // level (so you can begin it), but its later stages climb toward the next tier's first boss. Masteries then
 // arrive one at a time instead of 24 at once, and the jump between tiers disappears.
 function tierPos(t) {
-  if (!tierPos.cache) { tierPos.cache = {}; for (let k = 1; k <= 4; k++) { const list = careers.map((c, i) => i).filter(i => i && careerTier(i) === k).sort((a, b) => careers[a][2] - careers[b][2] || a - b); list.forEach((i, n) => tierPos.cache[i] = list.length > 1 ? n / (list.length - 1) : 0); } }
+  if (!tierPos.cache) { tierPos.cache = {}; for (let k = 1; k <= 5; k++) { const list = careers.map((c, i) => i).filter(i => i && careerTier(i) === k).sort((a, b) => careers[a][2] - careers[b][2] || a - b); list.forEach((i, n) => tierPos.cache[i] = list.length > 1 ? n / (list.length - 1) : 0); } }
   return tierPos.cache[t] || 0;
 }
 function tierBoss(k) { const T = BAL.tiers[k]; return T ? { h: T.h * Math.pow(T.hg ?? BAL.hpG, 5), a: T.a * Math.pow(BAL.atkG, 5) } : null; }
@@ -1114,9 +1472,10 @@ function trackEnemies(t) {
   if (!t) { generalEnemies.forEach((e, j) => { e[4] = Math.max(1, Math.round(generalBase[j][4] * BAL.lifeXP)); }); return generalEnemies; }
   const k = careerTier(t), T = BAL.tiers[k], r = tierPos(t), lo = tierBoss(k), nx = tierBoss(k + 1);
   const hiH = nx ? nx.h * BAL.ladderTop : lo.h * BAL.ladderLast, hiA = nx ? nx.a * BAL.ladderTop : lo.a * Math.sqrt(BAL.ladderLast);
+  const kh = familyKnows(t) ? .7 : 1;
   const bossH = lo.h * Math.pow(hiH / lo.h, r), bossA = lo.a * Math.pow(hiA / lo.a, r);
   const h1 = T.h * (1 + BAL.ladderStart * r), a1 = T.a * (1 + .2 * r), gh = Math.pow(bossH / h1, 1 / 5), ga = Math.pow(bossA / a1, 1 / 5), pay = Math.sqrt(bossH / lo.h);
-  return tracks[t].map((name, j) => [name, '', Math.round(h1 * Math.pow(gh, j)), Math.round(a1 * Math.pow(ga, j) * 10) / 10, Math.round(T.x * Math.pow(BAL.xpG, j) * pay), Math.round(T.m * Math.pow(BAL.mG, j) * pay), careers[t][0], j === 5 ? 'Mastery boss' : tierNames[k] + ' challenge']);
+  return tracks[t].map((name, j) => [name, '', Math.round(h1 * Math.pow(gh, j) * kh), Math.round(a1 * Math.pow(ga, j) * 10) / 10, Math.round(T.x * Math.pow(BAL.xpG, j) * pay), Math.round(T.m * Math.pow(BAL.mG, j) * pay), careers[t][0], j === 5 ? 'Mastery boss' : tierNames[k] + ' challenge']);
 }
 let enemies = generalEnemies;
 function setTrack(i) { s.track = i; const p = progress(); enemies = trackEnemies(i); s.stage = clamp(p.stage, 0, enemies.length - 1); s.unlocked = clamp(p.unlocked, 0, enemies.length - 1); }
@@ -1124,11 +1483,13 @@ function setTrack(i) { s.track = i; const p = progress(); enemies = trackEnemies
 function bossGate(t) {
   const T = BAL.tiers[careerTier(t)]; if (!T) return null;
   const r = tierPos(t);
-  return { lv: Math.round(T.lv + r * ((T.lv2 ?? T.lv) - T.lv)), sk: Math.round(T.sk + r * ((T.sk2 ?? T.sk) - T.sk)) };
+  return { lv: Math.round((T.lv + r * ((T.lv2 ?? T.lv) - T.lv)) * (familyKnows(t) ? .85 : 1)), sk: Math.round(T.sk + r * ((T.sk2 ?? T.sk) - T.sk)) };
 }
 function isGated(t, j) { if (!t) return false; const E = trackEnemies(t); if (j !== E.length - 1) return false; const g = bossGate(t); return s.level < g.lv || skillCount() < g.sk; }
+const CAREER_BY_NAME = {};
 function mechanic(e, j = s.stage) {
   const n = e[0].toLowerCase();
+  if (e[6]) { if (!(e[6] in CAREER_BY_NAME)) CAREER_BY_NAME[e[6]] = careers.findIndex(c => c[0] === e[6]); const FN = FAM_NODE[CAREER_BY_NAME[e[6]]]; if (FN && FN.trait && j % 2 === 1) return FN.trait; }
   if (/scroll|email|inbox|meeting|hydra|subscription/.test(n)) return 'regenerate';
   if (/paper|exam|code|bug|tax|requirement|scope/.test(n)) return 'shield';
   if (/alarm|deadline|outage|crisis|monday/.test(n)) return 'burst';
@@ -1170,7 +1531,7 @@ function stats() {
   const P = statParts(); let p = 0, h = 0, d = 0;
   for (const [k] of STAT_SOURCES) { p += P[k].p; h += P[k].h; d += P[k].d; }
   const luck = attrEff(s.attr.luck);
-  return { p: Math.round(p * P.mult.p), h: Math.round(h * P.mult.h), d: Math.round(d * P.mult.d), luck, crit: Math.min(BAL.critCap, BAL.critBase + luck * BAL.critPerLuck + bonus('crit')), critMult: BAL.critMult, speed: Math.min(BAL.speedCap, bonus('speed')) };
+  return { p: Math.round(p * P.mult.p * (1 + famBonus(s.track))), h: Math.round(h * P.mult.h), d: Math.round(d * P.mult.d), luck, crit: Math.min(BAL.critCap, BAL.critBase + luck * BAL.critPerLuck + bonus('crit')), critMult: BAL.critMult, speed: Math.min(BAL.speedCap, bonus('speed')) };
 }
 function abilityDamage(a, st = stats()) { return a.damage ? Math.round(a.damage * (.6 + st.p / 20) * (1 + masteryPerks().ability + bonus('ability')) * (1 + .2 * abilityRank(a.name))) : 0; }
 function abilityHeal(a, st = stats()) { return a.heal ? Math.round(a.heal * (.5 + st.h / 200) * (1 + masteryPerks().heal + bonus('heal')) * (1 + .2 * abilityRank(a.name))) : 0; }
@@ -1188,7 +1549,7 @@ function income() { return (careerPay(s.career) * (1 + homeBonus().income + perk
 function xpNeed() { const L = s.level - 1; return Math.round(BAL.xpBase + BAL.xpLin * L + BAL.xpQuad * L * L); }
 function gainXP(n) { s.xp += Math.round(n * (1 + homeBonus().xp + perkValue('xp') + masteryPerks().xp + bonus('xp') + interviewXP())); while (s.xp >= xpNeed()) { s.xp -= xpNeed(); s.level++; s.sp += BAL.spPerLevel; const bonus = s.level % BAL.lpEveryLevels === 0; if (bonus) s.lp++; log('Level ' + s.level + '! +' + BAL.spPerLevel + ' stat point' + (bonus ? ' and +1 skill point.' : '.')); fx('level'); dirty = true; } }
 // Everyday Life pays a skill point per stage; careers pay on their 1st and 3rd first clears (66 careers would otherwise flood the grid)
-const stageLP = (t, j) => t ? BAL.stageLP[careerTier(t)] * (BAL.clearLP[j] ?? 0) : BAL.stageLP[0];
+const stageLP = (t, j) => t ? (BAL.stageLP[careerTier(t)] ?? 1) * (BAL.clearLP[j] ?? 0) : BAL.stageLP[0];
 
 // ---------------- forecasts & guidance ----------------
 function battleForecast(e, j, over) {
@@ -1251,6 +1612,12 @@ function dijkstra() {
   return { own, dist, prev };
 }
 let goalCache = { key: '', val: null };
+// skill points to learn every skill in a list, counting shared path nodes once
+function unionCost(names, d) {
+  const { own, dist, prev } = d, seen = new Set(); let cost = 0;
+  const walk = id => { const n = nodeById[id]; if (!n || own.has(id) || seen.has(id)) return; if (n.all) { seen.add(id); cost += n.cost; n.req.forEach(walk); return; } if (dist[id] === undefined) { cost = Infinity; return; } let cur = id; while (cur !== undefined && !own.has(cur) && !seen.has(cur)) { seen.add(cur); cost += nodeById[cur].cost; cur = prev[cur]; } };
+  names.forEach(nm => walk(byName[nm])); return cost;
+}
 function nextGoal() {
   const key = s.owned.length + '|' + masteredCount() + '|' + s.goalCareer;
   if (goalCache.key === key) return goalCache.val;
@@ -1258,10 +1625,10 @@ function nextGoal() {
   const expand = id => { const n = nodeById[id]; if (own.has(id)) return []; if (n.all) return [id, ...n.req.filter(r => !own.has(r)).flatMap(expand)]; return [id]; };
   const reach = id => { const n = nodeById[id]; if (own.has(id)) return 0; if (n.all) return n.cost + n.req.reduce((a, r) => a + reach(r), 0); return dist[id] ?? Infinity; };
   const pathTo = id => { const out = []; let cur = id; while (cur !== undefined && !own.has(cur)) { out.push(cur); cur = prev[cur]; } return out.reverse(); };
-  const planFor = i => { const targets = careers[i][3].flatMap(nm => expand(byName[nm])); const cost = careers[i][3].reduce((a, nm) => a + reach(byName[nm]), 0); return { career: i, cost, targets }; };
+  const planFor = i => { const targets = careers[i][3].flatMap(nm => expand(byName[nm])); return { career: i, cost: unionCost(careers[i][3], { own, dist, prev }), targets }; };
   let plan = null;
-  if (s.goalCareer && careers[s.goalCareer] && !qualifies(careers[s.goalCareer])) { const p = planFor(s.goalCareer); if (p.cost < Infinity) plan = p; }
-  if (!plan) careers.forEach((c, i) => { if (!i || qualifies(c)) return; const p = planFor(i); if (p.cost < Infinity && (!plan || p.cost < plan.cost)) plan = p; });
+  if (s.goalCareer && careers[s.goalCareer] && !qualifies(careers[s.goalCareer]) && !(FAM_NODE[s.goalCareer] && FAM_NODE[s.goalCareer].role !== 'base')) { const p = planFor(s.goalCareer); if (p.cost < Infinity) plan = p; }
+  if (!plan) careers.forEach((c, i) => { if (!i || qualifies(c) || (FAM_NODE[i] && (FAM_NODE[i].role !== 'base' || degreeEarned(FAM_NODE[i].f)))) return; const p = planFor(i); if (p.cost < Infinity && (!plan || p.cost < plan.cost)) plan = p; });
   let val = null;
   if (plan) {
     const path = new Set();
@@ -1477,6 +1844,7 @@ function logHistory(kind) { s.history.push({ t: Math.round(s.playTime), k: kind,
 // ---------------- discoveries & journal ----------------
 function checkDiscoveries() { careers.forEach((c, i) => { if (i && qualifies(c) && !s.discovered.includes(i)) { s.discovered.push(i); discoveryQueue.push(i); } }); showDiscovery(); }
 function recordJournal() {
+  checkDegrees(!s.degrees);
   weeklyCheck();
   for (const k in LIFE_UNLOCKS) if (!s.lifeSeen.includes(k) && lifeOpen(k)) { s.lifeSeen.push(k); dirty = true; if (typeof notice === 'function') notice(LIFE_UNLOCKS[k][0] + ' unlocked! Find it on the Life tab.'); }
   for (const i of Object.keys(s.inventory)) if (s.inventory[i] > 0 && !s.collectedGear.includes(+i)) s.collectedGear.push(+i);
@@ -1574,7 +1942,7 @@ const FOE_RULES = [
   ['tool', /screw|pipe|shelf|tool|fix|unfixable|duct|machine|treadmill|leaky|wobbly|supplies|physics/],
   ['chart', /chart|budget|market|supply|shipping|business|statistic|plateau|routine|meeting|committee|project|creep|scope|feature|plan|executive|boardroom|cut|shop|squeeze|maze|color|wrong|to-do|shift|coordination|puzzle/],
 ];
-function foeShape(name) { const n = name.toLowerCase(); for (const [k, re] of FOE_RULES) if (re.test(n)) return k; if (/hydra|kraken|leviathan|colossus|behemoth|monster|singularity|apocalypse|vortex|dimension|swamp|avalanche|tsunami|black hole/.test(n)) return 'blob'; return ['blob', 'cloud', 'box', 'critter'][hashStr(n) % 4]; }
+function foeShapeV17(name) { const n = name.toLowerCase(); for (const [k, re] of FOE_RULES) if (re.test(n)) return k; if (/hydra|kraken|leviathan|colossus|behemoth|monster|singularity|apocalypse|vortex|dimension|swamp|avalanche|tsunami|black hole/.test(n)) return 'blob'; return ['blob', 'cloud', 'box', 'critter'][hashStr(n) % 4]; }
 function enemySVG(name, j, boss, size = 124) {
   const C = FOE_COLORS[hashStr(name) % 8], ink = '#1F4744', sw = 3;
   const shape = foeShape(name);
@@ -1590,7 +1958,7 @@ function enemySVG(name, j, boss, size = 124) {
     tool: [`<path d="M60 20l10 12h16l2 16 12 10-8 14 4 16-16 6-8 14-12-8-12 8-8-14-16-6 4-16-8-14 12-10 2-16h16z" fill="${C}"/><circle cx="60" cy="64" r="9" fill="#FFFDF8"/>`, 48, 52],
     chart: [`<rect x="20" y="22" width="80" height="84" rx="12" fill="${C}"/><path d="M36 96V80M52 96V70M68 96V76M84 96V60" stroke-width="6"/>`, 46, 44],
   };
-  const [body, ex, ey] = bodies[shape], ex2 = 120 - ex;
+  const [body, ex, ey, ex2r] = bodies[shape] || FOE_EXTRA[shape](C), ex2 = ex2r ?? 120 - ex;
   const anger = Math.min(3, j);
   const brow = anger ? `<path d="M${ex - 7} ${ey - 10 - anger}l12 ${3 + anger}M${ex2 + 7} ${ey - 10 - anger}l-12 ${3 + anger}" fill="none"/>` : '';
   const mouth = anger >= 2 ? `<path d="M${ex + 2} ${ey + 18}q${(ex2 - ex - 4) / 2} -9 ${ex2 - ex - 4} 0" fill="none"/>` : `<path d="M${ex + 4} ${ey + 14}q${(ex2 - ex - 8) / 2} ${anger ? 0 : 6} ${ex2 - ex - 8} 0" fill="none"/>`;
@@ -1617,6 +1985,184 @@ function backdropSVG(d) {
   <path d="M140 64q10 50 4 92h14q-6-40 0-92z" fill="#E8A9C4" opacity=".55"/><path d="M260 64q-10 50-4 92h-14q6-40 0-92z" fill="#E8A9C4" opacity=".55"/><path d="M136 64h128" stroke="#1F474455" stroke-width="4" stroke-linecap="round"/>
   <g opacity=".85">${props[d] || props[9]}</g></svg>`;
 }
+
+// ---------------- v0.18: obstacle art that matches the name ----------------
+// Each shape: C (pastel) -> [body svg, left eye x, eye y, right eye x (optional, defaults to mirror)]
+const FOE_EXTRA = {
+  phone: C => [`<rect x="32" y="8" width="56" height="102" rx="11" fill="#4A5568"/><rect x="38" y="18" width="44" height="80" rx="4" fill="${C}"/><path d="M54 104h12" fill="none"/>`, 50, 52],
+  envelope: C => [`<rect x="12" y="26" width="96" height="80" rx="7" fill="#FFFDF2"/><path d="M12 33l48 32 48-32V33a7 7 0 0 0-7-7H19a7 7 0 0 0-7 7z" fill="${C}"/>`, 44, 80],
+  book: C => [`<rect x="22" y="10" width="78" height="100" rx="6" fill="${C}"/><path d="M34 10v100" fill="none"/><rect x="46" y="22" width="42" height="14" rx="3" fill="#FFFDF2"/>`, 52, 62, 78],
+  calendar: C => [`<rect x="16" y="20" width="88" height="88" rx="10" fill="#FFFDF8"/><path d="M16 30a10 10 0 0 1 10-10h68a10 10 0 0 1 10 10v12H16z" fill="${C}"/><path d="M38 12v16M82 12v16" fill="none"/>`, 44, 66],
+  pot: C => [`<path d="M48 30q-6-8 0-16M70 30q-6-8 0-16" fill="none" opacity=".5"/><path d="M20 50h80v34q0 22-22 22H42q-22 0-22-22z" fill="${C}"/><path d="M20 58H8M100 58h12M14 50h92" fill="none"/><path d="M44 50q16-14 32 0z" fill="#C3C8D1"/>`, 46, 72],
+  cake: C => [`<path d="M60 40V24" fill="none"/><path d="M60 24q-6-6 0-13 6 7 0 13z" fill="#F3B54A"/><rect x="28" y="40" width="64" height="22" rx="6" fill="#F8E7D4"/><rect x="16" y="58" width="88" height="48" rx="8" fill="${C}"/><path d="M16 68q11 8 22 0t22 0 22 0 22 0" fill="none"/>`, 46, 84],
+  plant: C => [`<path d="M38 80h44l-6 28H44z" fill="#C8735A"/><path d="M30 74q-20-4-14-24 6-16 22-12 4-22 24-20 18 0 22 18 18-4 22 14 4 22-16 24z" fill="#9FD0A5"/>`, 46, 50],
+  bug: C => [`<path d="M30 60l-16-8M30 76H12M32 92l-16 10M90 60l16-8M90 76h18M88 92l16 10M50 30q-6-14-16-16M70 30q6-14 16-16" fill="none"/><ellipse cx="60" cy="72" rx="34" ry="40" fill="${C}"/><circle cx="44" cy="92" r="5" fill="#1F474433" stroke="none"/><circle cx="78" cy="88" r="4" fill="#1F474433" stroke="none"/>`, 46, 60],
+  plug: C => [`<path d="M44 10v22M76 10v22" fill="none" stroke-width="7"/><rect x="24" y="28" width="72" height="56" rx="14" fill="${C}"/><path d="M60 84v12q0 12 14 12h30" fill="none" stroke-width="5"/>`, 46, 52],
+  battery: C => [`<rect x="48" y="8" width="24" height="10" rx="3" fill="#C3C8D1"/><rect x="28" y="16" width="64" height="94" rx="10" fill="#FFFDF8"/><rect x="34" y="78" width="52" height="26" rx="5" fill="#E07A5F"/>`, 48, 46],
+  toolbox: C => [`<path d="M44 32V20h32v12" fill="none"/><rect x="12" y="32" width="96" height="72" rx="8" fill="${C}"/><path d="M12 52h96" fill="none"/><rect x="52" y="45" width="16" height="13" rx="3" fill="#E9C46A"/>`, 42, 74],
+  dumbbell: C => [`<rect x="6" y="32" width="22" height="60" rx="6" fill="#4A5568"/><rect x="92" y="32" width="22" height="60" rx="6" fill="#4A5568"/><rect x="26" y="42" width="68" height="40" rx="12" fill="${C}"/>`, 46, 57],
+  shoe: C => [`<path d="M14 92V44q0-8 8-8h22q8 0 10 8l4 14q4 10 16 12l24 6q14 4 14 16v0z" fill="${C}"/><path d="M14 92h94v8q0 8-8 8H22q-8 0-8-8z" fill="#FFFDF8"/><path d="M50 52l12-4M54 62l12-4" fill="none"/>`, 24, 66, 44],
+  ball: C => [`<circle cx="60" cy="62" r="46" fill="${C}"/><path d="M18 46q42 16 84 0M20 84q40-14 80 0" fill="none" opacity=".35"/>`, 44, 60],
+  palette: C => [`<path d="M60 16c30 0 50 18 50 42 0 14-10 20-22 18-8-2-12 4-10 10 4 12-6 24-18 24-30 0-48-24-48-50 0-26 22-44 48-44z" fill="#F3D9A8"/><circle cx="32" cy="50" r="7" fill="#E07A5F"/><circle cx="48" cy="30" r="7" fill="#4C78B4"/><circle cx="72" cy="28" r="7" fill="#78A65F"/><circle cx="92" cy="42" r="7" fill="#E9A23B"/>`, 40, 66, 64],
+  mic: C => [`<path d="M60 84v16M42 108h36" fill="none"/><path d="M34 52q0 32 26 32t26-32" fill="none"/><rect x="38" y="8" width="44" height="68" rx="22" fill="${C}"/>`, 50, 42],
+  camera: C => [`<path d="M38 34l8-12h28l8 12z" fill="#4A5568"/><rect x="10" y="32" width="100" height="70" rx="10" fill="#4A5568"/><circle cx="60" cy="67" r="27" fill="${C}"/><rect x="86" y="40" width="14" height="8" rx="2" fill="#F2C14E"/>`, 51, 62],
+  megaphone: C => [`<path d="M98 42q8 20 0 40M106 34q12 28 0 56" fill="none"/><path d="M34 78l6 24h12l-4-24z" fill="${C}"/><path d="M16 48h18l54-28v84L34 78H16z" fill="${C}"/>`, 46, 54, 68],
+  bubble: C => [`<path d="M18 18h84a10 10 0 0 1 10 10v52a10 10 0 0 1-10 10H52l-22 20V90H18A10 10 0 0 1 8 80V28a10 10 0 0 1 10-10z" fill="${C}"/>`, 44, 48],
+  moneybag: C => [`<path d="M46 28L36 12h48L74 28z" fill="#9FD0A5"/><path d="M46 28q-36 30-32 58 2 22 46 22t46-22q4-28-32-58z" fill="#9FD0A5"/><path d="M46 28h28" fill="none"/><circle cx="92" cy="40" r="11" fill="#F2C14E"/>`, 46, 64],
+  piggy: C => [`<path d="M30 98v12M48 100v10M72 100v10M90 98v12M32 44l-4-16 14 8M88 44l4-16-14 8" fill="#F4B6C2"/><ellipse cx="60" cy="70" rx="46" ry="36" fill="#F4B6C2"/><rect x="50" y="34" width="20" height="5" rx="2" fill="#1F4744" stroke="none"/>`, 44, 62],
+  sheet: C => [`<rect x="14" y="16" width="92" height="92" rx="6" fill="#FFFDF8"/><path d="M14 56h92M14 82h92M44 36v72M76 36v72" fill="none" opacity=".25"/><path d="M14 22a6 6 0 0 1 6-6h80a6 6 0 0 1 6 6v14H14z" fill="${C}"/>`, 46, 62],
+  calc: C => [`<rect x="24" y="8" width="72" height="102" rx="10" fill="${C}"/><rect x="32" y="16" width="56" height="20" rx="3" fill="#E6F0E4"/><g fill="#FFFDF8" stroke-width="2"><rect x="34" y="82" width="14" height="9" rx="2"/><rect x="53" y="82" width="14" height="9" rx="2"/><rect x="72" y="82" width="14" height="9" rx="2"/><rect x="34" y="96" width="14" height="9" rx="2"/><rect x="53" y="96" width="14" height="9" rx="2"/><rect x="72" y="96" width="14" height="9" rx="2"/></g>`, 48, 52],
+  flask: C => [`<path d="M48 10h24M52 10v32L20 98q-4 10 8 10h64q12 0 8-10L68 42V10z" fill="#EEF7F7"/><path d="M36 72h48l16 26q4 10-8 10H28q-12 0-8-10z" fill="${C}"/><circle cx="56" cy="60" r="3" fill="${C}"/><circle cx="64" cy="50" r="2.5" fill="${C}"/>`, 48, 84],
+  magnifier: C => [`<path d="M86 86l22 22" stroke-width="12" fill="none"/><circle cx="54" cy="54" r="40" fill="#EEF7F7"/><circle cx="54" cy="54" r="40" fill="${C}" opacity=".45"/><path d="M30 40q6-14 20-18" stroke="#FFFDF8" fill="none"/>`, 42, 54, 66],
+  bulb: C => [`<path d="M60 8a36 36 0 0 0-22 64c4 4 6 8 6 14h32c0-6 2-10 6-14A36 36 0 0 0 60 8z" fill="#F9D86B"/><rect x="44" y="86" width="32" height="20" rx="4" fill="#C3C8D1"/><path d="M46 93h28M46 99h28" fill="none" opacity=".5"/>`, 48, 42],
+  storm: C => [`<path d="M28 76q-22 0-20-20 2-16 20-16 0-24 26-26 18-2 26 14 26-4 30 18 18 6 12 22-4 8-14 8z" fill="#A7B3C4"/><path d="M58 78l-10 18h12l-6 16 18-24H60l8-10z" fill="#F2C14E"/><path d="M30 92l-4 10M88 90l-4 10" fill="none"/>`, 46, 52],
+  ghost: C => [`<path d="M24 108V52q0-40 36-40t36 40v56l-12-10-12 10-12-10-12 10-12-10z" fill="#F4F1FA"/><path d="M24 108V52q0-40 36-40t36 40v56l-12-10-12 10-12-10-12 10-12-10z" fill="${C}" opacity=".3"/>`, 46, 52],
+  flame: C => [`<path d="M60 6q10 22 26 36 18 18 12 42-6 24-38 24t-38-24q-6-22 10-40 4 14 14 16-6-30 14-54z" fill="#F29A5B"/><path d="M60 70q12 12 10 24-2 10-10 10t-10-10q-2-12 10-24z" fill="#F9D86B"/>`, 46, 64],
+  drop: C => [`<path d="M60 6q38 46 38 72a38 38 0 0 1-76 0q0-26 38-72z" fill="#8EC5E8"/><path d="M38 80q0 14 12 20" fill="none" stroke="#FFFDF8" opacity=".8"/>`, 46, 70],
+  ice: C => [`<rect x="18" y="22" width="84" height="84" rx="16" fill="#CFE8F5"/><path d="M28 36q10-8 22-2" stroke="#FFFDF8" fill="none"/><path d="M92 14l4 8M100 22l-8 4M14 96l8 4" fill="none" opacity=".6"/>`, 44, 62],
+  pillow: C => [`<path d="M14 46q-6-24 18-22 28 4 56 0 24-2 18 22 6 16 0 32 6 24-18 22-28-4-56 0-24 2-18-22-6-16 0-32z" fill="${C}"/><path d="M86 6h12l-12 12h12" fill="none"/>`, 44, 58],
+  sock: C => [`<path d="M42 8h36v58q0 8 6 14l12 12q10 12-2 20-10 6-20-4L46 84q-6-6-6-14V8z" fill="${C}"/><path d="M42 20h36" fill="none"/>`, 52, 46, 70],
+  cart: C => [`<path d="M6 24h16l10 58h62" fill="none"/><path d="M28 40h80l-12 42H36z" fill="${C}"/><circle cx="44" cy="100" r="8" fill="#4A5568"/><circle cx="88" cy="100" r="8" fill="#4A5568"/>`, 56, 58, 82],
+  car: C => [`<path d="M8 84V68q0-8 8-10l16-4 12-18q4-6 12-6h24q8 0 12 6l12 18 10 4q8 2 8 10v16z" fill="${C}"/><path d="M48 54l8-12h22l8 12z" fill="#EEF7F7"/><circle cx="34" cy="88" r="12" fill="#4A5568"/><circle cx="88" cy="88" r="12" fill="#4A5568"/>`, 46, 66, 76],
+  bike: C => [`<circle cx="60" cy="62" r="46" fill="#4A5568"/><circle cx="60" cy="62" r="32" fill="${C}"/>`, 48, 58],
+  medkit: C => [`<path d="M44 34V22h32v12" fill="none"/><rect x="12" y="34" width="96" height="72" rx="10" fill="#FFFDF8"/><path d="M56 40h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#E07A5F"/>`, 42, 82],
+  pill: C => [`<rect x="12" y="38" width="96" height="46" rx="23" fill="#FFFDF8"/><path d="M60 38h25a23 23 0 0 1 0 46H60z" fill="${C}"/>`, 44, 56],
+  lock: C => [`<path d="M38 50V36a22 22 0 0 1 44 0v14" fill="none" stroke-width="9"/><rect x="20" y="48" width="80" height="62" rx="10" fill="${C}"/>`, 44, 72],
+  controller: C => [`<path d="M30 38h60q22 0 24 30 2 30-16 32-10 0-18-14H40q-8 14-18 14-18-2-16-32 2-30 24-30z" fill="${C}"/><path d="M24 62h16M32 54v16" fill="none"/><circle cx="88" cy="56" r="4" fill="#FFFDF8"/><circle cx="96" cy="66" r="4" fill="#FFFDF8"/>`, 52, 58, 68],
+  keyboard: C => [`<rect x="6" y="38" width="108" height="56" rx="8" fill="${C}"/><g fill="#FFFDF8" stroke-width="2"><rect x="16" y="78" width="12" height="8" rx="2"/><rect x="32" y="78" width="56" height="8" rx="2"/><rect x="92" y="78" width="12" height="8" rx="2"/></g>`, 44, 56],
+  headset: C => [`<path d="M22 64V56a38 38 0 0 1 76 0v8" fill="none" stroke-width="7"/><circle cx="60" cy="70" r="28" fill="#F3D9A8"/><rect x="10" y="56" width="22" height="36" rx="8" fill="${C}"/><rect x="88" y="56" width="22" height="36" rx="8" fill="${C}"/><path d="M99 92q0 16-24 16" fill="none"/>`, 50, 66, 70],
+  trophy: C => [`<path d="M34 22H18q0 24 20 26M86 22h16q0 24-20 26" fill="none"/><path d="M34 12h52v32a26 26 0 0 1-52 0z" fill="#F2C14E"/><path d="M52 70h16l4 18H48z" fill="#E9A23B"/><rect x="32" y="88" width="56" height="18" rx="4" fill="#B47B2C"/>`, 50, 32],
+  globe: C => [`<path d="M36 108h48M60 102v6" fill="none"/><circle cx="60" cy="56" r="46" fill="#8EC5E8"/><path d="M36 26q16 6 12 18-4 10 6 16 8 6 2 20M82 20q-6 14 8 18 12 4 14 14M24 74q12-4 18 6" fill="none" stroke="#78A65F" stroke-width="7" opacity=".7"/>`, 46, 54],
+  server: C => [`<rect x="24" y="8" width="72" height="102" rx="8" fill="#4A5568"/><rect x="30" y="16" width="60" height="18" rx="3" fill="${C}"/><rect x="30" y="40" width="60" height="18" rx="3" fill="${C}"/><rect x="30" y="64" width="60" height="40" rx="3" fill="${C}"/><circle cx="82" cy="25" r="3" fill="#9FD0A5" stroke="none"/><circle cx="82" cy="49" r="3" fill="#F29A5B" stroke="none"/>`, 48, 78],
+  briefcase: C => [`<path d="M44 32V22q0-6 6-6h20q6 0 6 6v10" fill="none"/><rect x="10" y="32" width="100" height="74" rx="10" fill="#9C7656"/><path d="M10 56h100" fill="none" opacity=".4"/><rect x="54" y="49" width="12" height="13" rx="2" fill="#E9C46A"/>`, 40, 78],
+  cone: C => [`<rect x="14" y="94" width="92" height="12" rx="4" fill="#F29A5B"/><path d="M50 12h20l24 84H26z" fill="#F29A5B"/><path d="M45 34h30M38 58h44" fill="none" stroke="#FFFDF8" stroke-width="8"/>`, 51, 76, 69],
+  heart: C => [`<path d="M60 108S12 80 12 46a24 24 0 0 1 48-10 24 24 0 0 1 48 10c0 34-48 62-48 62z" fill="#F4A6B4"/>`, 44, 54],
+  pencil: C => [`<path d="M40 22h40v62L60 112 40 84z" fill="#F2C14E"/><path d="M40 8h40v14H40z" fill="#F4A6B4"/><path d="M40 84h40L60 112z" fill="#F3D9A8"/><path d="M55 105l5 7 5-7z" fill="#1F4744"/>`, 50, 46, 70],
+  hourglass: C => [`<path d="M32 16h56q0 30-24 44 24 14 24 44H32q0-30 24-44-24-14-24-44z" fill="#EEF7F7"/><path d="M42 96q18-14 36 0v8H42z" fill="${C}"/><rect x="22" y="6" width="76" height="10" rx="3" fill="#9C7656"/><rect x="22" y="104" width="76" height="10" rx="3" fill="#9C7656"/>`, 48, 30, 72],
+  slide: C => [`<path d="M60 86v20M44 110l16-6 16 6" fill="none"/><rect x="10" y="12" width="100" height="74" rx="6" fill="#FFFDF8"/><path d="M10 18a6 6 0 0 1 6-6h88a6 6 0 0 1 6 6v8H10z" fill="${C}"/><path d="M84 72l8-10 8 4" fill="none" opacity=".5"/>`, 44, 50],
+  sticky: C => [`<path d="M16 14h88v68l-24 24H16z" fill="#F9E27B"/><path d="M104 82H80v24z" fill="#E9CB55"/>`, 44, 52],
+  trash: C => [`<path d="M50 22v-6h20v6" fill="none"/><path d="M24 32h72l-8 76H32z" fill="${C}"/><rect x="16" y="22" width="88" height="12" rx="4" fill="${C}"/>`, 46, 60],
+  tv: C => [`<path d="M44 10l16 14 16-14" fill="none"/><path d="M26 98l-6 12M94 98l6 12" fill="none"/><rect x="8" y="24" width="104" height="74" rx="12" fill="#9C7656"/><rect x="18" y="32" width="70" height="58" rx="8" fill="${C}"/><circle cx="100" cy="46" r="4" fill="#FFFDF8"/><circle cx="100" cy="60" r="4" fill="#FFFDF8"/>`, 42, 56, 64],
+  note: C => [`<path d="M80 84V8q16 4 24 20" fill="none" stroke-width="7"/><ellipse cx="56" cy="84" rx="32" ry="25" fill="${C}"/>`, 44, 80, 66],
+  rocket: C => [`<path d="M48 90q12 26 24 0z" fill="#F29A5B"/><path d="M36 70l-16 22v12l16-8M84 70l16 22v12l-16-8" fill="${C}"/><path d="M60 6q24 20 24 56v28H36V62q0-36 24-56z" fill="#EEF2F7"/><circle cx="60" cy="40" r="10" fill="${C}"/>`, 50, 64, 70],
+  house: C => [`<path d="M24 50v58h72V50" fill="#FFFDF2"/><path d="M10 56L60 14l50 42z" fill="${C}"/><rect x="74" y="78" width="14" height="30" rx="2" fill="#C8735A"/>`, 38, 70, 60],
+  receipt: C => [`<path d="M28 8h64v100l-8-6-8 6-8-6-8 6-8-6-8 6-8-6-8 6z" fill="#FFFDF2"/><path d="M38 24h44M38 34h30" fill="none" opacity=".4"/>`, 48, 60],
+  clipboard: C => [`<rect x="20" y="16" width="80" height="94" rx="8" fill="#C8A27A"/><rect x="28" y="26" width="64" height="78" rx="3" fill="#FFFDF2"/><rect x="44" y="8" width="32" height="16" rx="4" fill="#C3C8D1"/>`, 48, 62],
+  umbrella: C => [`<path d="M60 58v40q0 10-10 10t-10-8" fill="none"/><path d="M10 58a50 50 0 0 1 100 0q-8-8-16 0-9-8-17 0-9-8-17 0-9-8-17 0-9-8-17 0-8-8-16 0z" fill="${C}"/>`, 46, 34],
+  star: C => [`<path d="M60 6l15 30 33 5-24 23 6 33-30-16-30 16 6-33-24-23 33-5z" fill="#F2C14E"/>`, 50, 52],
+  person: C => [`<path d="M20 112q0-42 40-42t40 42z" fill="${C}"/><path d="M52 70l8 10 8-10z" fill="#FFFDF8"/><path d="M60 80l-5 8 5 22 5-22z" fill="#E07A5F"/><circle cx="60" cy="42" r="28" fill="#F3D9A8"/><path d="M32 38q2-26 28-26t28 26q-10-12-28-12T32 38z" fill="#6B4A3A"/>`, 50, 44, 70],
+  couch: C => [`<path d="M22 94v12M98 94v12" fill="none"/><rect x="22" y="28" width="76" height="46" rx="12" fill="${C}"/><rect x="8" y="50" width="22" height="46" rx="8" fill="${C}"/><rect x="90" y="50" width="22" height="46" rx="8" fill="${C}"/><rect x="26" y="66" width="68" height="30" rx="6" fill="${C}"/>`, 46, 46],
+};
+// first match wins; most specific words first
+const FOE_RULES2 = [
+  ['star', /\bstage\b|opening night|diva|celebrit|paparazzi|\bfame|famous|\bstar\b|viral|influenc|\bicon\b|spotlight|stage fright|award show|comeback tour|stadium|\bfans?\b|red carpet|autograph/],
+  ['critter', /panda|penguin|rhino|monkey|elephant|\bcats?\b|\bdogs?\b|otter|hamster|\bgoats?\b|paw|leash|kennel|\bpets?\b|gremlin|squirrel|pigeon|horse|pupp|kitten|parrot|\bbird|sniff|bark|fetch|litter|grooming|\bzoo|ferret/],
+  ['bug', /\bbugs?\b|aphid|termite|\blice\b|\bpest|\bmoths?\b|\bants?\b|worm|glitch|virus|swarm(?! of)/],
+  ['person', /guest|caller|\bcoach\b|client|customer|buyer|tourist|player|critic|\bjudge\b|reviewer|rival|stakeholder|parent|groomsman|shareholder|investor|intern|coworker|neighbor|toddler|student|\bboss\b|heckler|picker|residents|witness|hater|audience|crowd|no-show|interviewer|manager request|engineer|holdout|spreader|rambles|talker|teen|kid\b|kids\b|board revolt|family reunion|social engineer|homeowner|\bmom\b|\bdad\b|recruiter|bully|know-it-all|seatmate/],
+  ['umbrella', /umbrella|rainy (market )?day|drizzle/],
+  ['storm', /storm|thunder|lightning|rainy|rainstorm|tornado|hurricane|static|blizzard|windy|weather/],
+  ['ice', /frost|freeze|\bcold\b|\bice\b|chill|winter|snow|absolute zero/],
+  ['flame', /fire|burn|blaze|smoke|\bhot\b|heat|spicy|explosion|overheat|tantrum|rage\b|scorch|meltdown/],
+  ['drop', /spill|leak|drip|flood|soggy|\bwet\b|sweat|tears|rip current|hose|water|hydrat|\btide|puddle|splash|swim|pool\b|ocean|surf/],
+  ['rocket', /rocket|launch(?! night)|space|\bmoon\b|orbit|\bfins?\b|fuel|countdown hold|zero-g|satellite|astronaut|heat shield|visor|rivet/],
+  ['phone', /(?<!micro)phone|\bcall\b|calls|text message|selfie|\bapp\b|apps\b|notification|ringtone|tap target|infinite spinner|update loop|crash on launch|pager|group chat|dark mode|emulator|low battery/],
+  ['headset', /headset|help desk|support ticket|hotline|call center|dropped call|hold queue|on hold|hold music|\bticket queue/],
+  ['envelope', /email|inbox|\bmail|letter|invit|memo\b|newsletter|reply-all|spam|message|postcard|abstract/],
+  ['lock', /ransomware|password|security|\block|\bkeys?\b|firewall|hack|breach|phish|vault|encrypt|token|login|\bport\b|certificate|zero-day|admin|lockbox|safe\b|alarm code|bounty/],
+  ['keyboard', /keyboard|typo|typing|shift key|sticky key|caps lock|macro|data entry|hotkey|shortcut/],
+  ['controller', /\bgames?\b|gaming|controller|\blag\b|\bping|\bpatch|\bmeta\b|respawn|speedrun|esports|tilt|joystick|arcade|final round|level design|boss fight/],
+  ['server', /server|database|\bbucket|region|data center|backup|migration|deploy|uptime|latency|runaway bill|outage|cloud\b|infinite scale/],
+  ['sheet', /spreadsheet|pivot|\bcells?\b|\brows?\b|column|formula|csv|workbook|lookup|duplicate|sort\b/],
+  ['calc', /calculat|\bmath|fraction|equation|digits|\bpi\b|decimal|rounding|percent|numbers|word problem|show-your-work|penny|accounting|remainder|curve\b|statistic|ledger/],
+  ['note', /melody|music|symphony|orchestra|piano|metronome|kazoo|earworm|jingle|\btune|\bbeat\b|chord|rhyme|tempo|off-key|record player|vinyl|scratched record|song|lip-sync|hum\b/],
+  ['mic', /\bmic\b|microphone|podcast|karaoke|\bsing|singer|vocal|voice|hoarse|soundcheck|encore|audio|\bsound\b|stand-up|punchline|joke|heckl|monologue|interview|radio|\bdj\b|dead air|echo|sponsor read|guest who|open mic|mispronounc|tongue twister|callback/],
+  ['camera', /camera|photo|film|\btake\b|scene|\bshot\b|lens|lighting|ring light|screenshot|blurry|footage|premiere reel|reel\b|frame drop|director notes|render|keyframe|selfie stick/],
+  ['tv', /\btv\b|television|\bshow\b|episode|binge|stream|channel|broadcast|finale|cue card|studio|ratings|commercial|\bads?\b|prime-time|algorithm|\bratio\b|content|sponsored/],
+  ['megaphone', /rally|protest|\bmarch|megaphone|announcement|campaign|speech|petition|\bvote|town hall|filibuster|movement|strike|chant|cheer|pep\b|permit|counter|walkout|hot mic|talking points|polling/],
+  ['slide', /\bcharts?\b|graph|\bkpi|metric|projector|roadmap|bottleneck|handoff|slide|presentation|agenda|whiteboard|meeting|all-hands|board presentation|keynote|webinar|briefing|conference|lecture|gap analysis|requirements|pitch|wrong filter/],
+  ['trophy', /trophy|award|prize|medal|winner|champion|\brecords?\b|nobel|contest|competition|title game|\bgold\b|victory|shortlist|stockholm|acceptance|hall of fame|grand slam|world cup|final wager|daily double|lightning round|buzzer/],
+  ['ball', /\bballs?\b|\bmatch\b|\bteam\b|\bscore\b|\bgoal|\bsport|tournament|penalty|halftime|playoff|kick|\bserve\b|batting|\bnet\b|\bcourt\b|whistle|locker room|playbook|injured star|fight choreography|trust fall/],
+  ['bike', /unicycle|\bbike|bicycle|\btire|wheel|(?<!supply )chain\b|pedal|brake|cycling|spoke|courier|cross-town/],
+  ['car', /\bcars?\b|traffic|commute|parking|\broad|\bdrive|driving|truck|\bbus\b|taxi|check engine|transmission|\broute|detour|rush hour|car jump|speeding|engine|dead car battery|garage/],
+  ['shoe', /shoelace|shoes?\b|sneaker|\blace|blister|\brun\b|runner|marathon|\bmiles?\b|sprint|\bjog|\bstep|\bwalk|hike|spike|\brace\b|false start|finish|headwind|uphill|lap\b|hill repeat|leg cramp|side stitch/],
+  ['dumbbell', /foam roller|\bmat\b|warmup|\bsessions?\b|routine|dumbbell|weight|\bgym|\breps?\b|squat|leg day|workout|muscle|protein|\bbench\b|\blift|trainer|plateau|fitness|exercise|stretch|yoga|\bpose|\bcore\b|january rush|beach season|jump rope|wire harness|crash mat|breakaway|fall off/],
+  ['medkit', /spine|ankle|wrist|shoulder|hamstring|stride|landing|sugar rush|first aid|bandage|ice pack|injur|scraped|\bknee|sprain|wound|ambulance|paramedic|emergency|triage|surgery|operation|scalpel|stethoscope|\brash|fever|\bflu\b|sick|cough|sneeze|clinic|hospital|patient|diagnos|symptom|outbreak|vaccine|cramp|stitch|tummy|sunburn|thermometer|discharge|miracle save|residents gone|scrubs|steamed glasses|\bmask\b/],
+  ['pill', /\bpills?\b|prescription|refill|\bdose|medicine|pharmac|vitamin|interaction check|tablet|capsule|insurance|counting tray|label printer/],
+  ['flask', /\blab\b|sample|experiment|hypothes|chemistry|variable|beaker|pipette|test tube|potion|reaction|petri|freezer|null result|reproducib|peer review|grant|qubit|superposition|entangle|uncertainty|quantum|readout|equation|theory|data point|chalk|emulsion|souffl|molecul/],
+  ['magnifier', /research|search|investig|evidence|clue|mystery(?! box| meal)|inspect|detective|\bfacts?\b|source|context|doctored|second opinion|rare diagnosis|fine print|loophole|due diligence|audit|missing jewel|lost jewel/],
+  ['bulb', /\bidea|insight|inspiration|brainstorm|creative|eureka|genius|epiphany|breakthrough|concept|\bmind\b|mindset|blank mind|thought|visualiz|vision board|five-year plan|plan\b|strategy|big leap|growth/],
+  ['moneybag', /money|\bcash|price|budget|\btax|debt|loan|invest|stock|market|\bbills?\b|payment|invoice|funding|\bfunds?\b|\bsale\b|\bbank|financ|lowball|\boffer|bidding|wager|expense|\bcost|salary|paycheck|\bfees?\b|antitrust|takeover|\bipo\b|gala|market crash|dollar|profit|revenue|valuation|deal\b|cash box|coin|rich|tycoon|currency|forecast|quarterly|annual report|billing|empire/],
+  ['piggy', /saving|retirement|pension|nest egg|emergency fund|piggy|allowance/],
+  ['receipt', /receipt|ticket|coupon|expense report|refund|return without|price sticker|price tag|discrepancy|rounding error/],
+  ['clipboard', /clipboard|checklist|caseload|case file|\bforms?\b|permission slip|survey|inspection|triage board|waiting list|seating chart|sign-up|roster|application|referral|policy change|safety|guard rail|wet floor|extinguisher|blocked exit|ladder/],
+  ['calendar', /calendar|schedul|booking|appointment|monday|weekend|holiday|january|deadline|\bweeks?\b|weekly|overtime|double-booked|overbooked|\bseason|sunday|\bdate\b|year-end|quarter|annual|day\b|birthday|anniversary/],
+  ['clock', /bent hand|alarm|\btime|clock|\blate\b|\bhours?\b|minute|countdown|snooze|midnight|\bshift\b|3 a\.m\.|watch|\bspring\b|hairspring|complication|red-eye|jet lag/],
+  ['hourglass', /\bwait|patience|slow|delay|backlog|queue|\bline\b|procrastinat|\bstuck\b|loading|spinner|forever|endless|long pause|infinite/],
+  ['cup', /coffee|espresso|decaf|latte|\bmilk|brew|\bcups?\b|\bmugs?\b|\btea\b|\bbean|frother|water bottle|smoothie|\bshake|caffein|barista|cold lab coffee/],
+  ['cake', /\bcake|cupcake|dessert|cookie|\bpie\b|candy|sprinkles|frosting/],
+  ['pot', /knife|pasta|cream|curdled|eater|\bpots?\b|\bpan\b|soup|stew|dinner|meal|recipe|sauce|kitchen|\bcook|chili|banquet|feast|batter|flavor|ingredient|lunch|food|snack|spice|oven|microwave|leftover|popcorn|toast|feeding|jar\b|allergy|grill|bake|tasting|mise/],
+  ['plant', /plant|garden|weed|\bseeds?\b|flower|sprout|leaf|leaves|\btree|bouquet|florist|boutonniere|wilted|\broot|tomato|pumpkin|trowel|bloom|cactus|\bvine|olive|grow|harvest/],
+  ['house', /\bhouse|\bhomes?\b|apartment|\broom\b|closet|realty|listing|landmark|museum|building|tower|open house|termite report|dream home|move-in|renovat|neighborhood|city tour/],
+  ['globe', /\bworld|global|international|travel|time zone|\bmap\b|\btours?\b|border|summit|translation|flight|expansion|planet|earth|logistics|port backlog|container|freighter|shipping|supply chain|import/],
+  ['box', /package|\bbox\b|parcel|deliver|shipment|inventory|storage|moving|cardboard|pallet|warehouse|\border\b|supply|crate|mystery box|forklift|barcode|unboxing/],
+  ['cart', /\bcart|shopping|grocery|checkout|black friday|\breturn\b|aisle|bargain|flea|thrift|mall|store\b/],
+  ['toolbox', /toilet|doorknob|staircase|picture hang|screw|bolt|wrench|\bpipe|repair|\bfix|\btools?\b|socket|chisel|gouge|clamp|\bdrill\b|hammer|\bnail|torque|\bjack\b|duct|supplies|\bkit\b|rattle|grease|greasy|rag\b|wire|knot|tarp|ladder drill|crooked sign|stuck gate|hinge/],
+  ['tool', /machine|treadmill|\bgears?\b|mechanism|motor|factory|assembly|production|manufactur|robot|conveyor|physics|unfixable|cog/],
+  ['plug', /cable|\bcord\b|plug|charger|\bpower\b|electric|fader|mixer|console|\bamp\b|socket|wiring|tangled/],
+  ['battery', /flashlight|battery|energy|tired|fatigue|exhaust|drain|recharge|second wind|stamina|nap\b|power nap/],
+  ['device', /code|\bbug|software|\bmerge\b|printer|cursor|\bmodel\b|dataset|\bgpu|sensor|back button|extension|menu|\bbutton|dependency|semicolon|legacy|pixel|update|sprite|save file|system|integration|dashboard|\bdata\b|computer|laptop|monitor|screen|terminal|browser|website|\burl\b|\btag\b|\blinks?\b|cache|algorithm|\bai\b|automation|compile|\bcommit|\brepo\b|crashed file|release candidate|centering|tabs?\b|scroll|frozen terminal|404|wifi|wi-fi|router|digital|virtual|online|internet|feed\b|refresh/],
+  ['pillow', /pillow|\bbed\b|sleep|mattress|snore|insomnia|blanket|dream(?! home)|yawn|bedtime|cold side|lumpy|spring\b|nap/],
+  ['sock', /\bsocks?\b|laundry|shirt|stain|wardrobe|outfit|\btie\b|\bsuit\b|costume|\bheel|dress|fabric|curtain|cufflink|glove|\bboots?\b|\bhats?\b|wardrobe malfunction|uniform|zipper/],
+  ['couch', /couch|sofa|chair|table|\bdesk|furniture|lamp|\brug\b|\bframe\b|\blegs?\b|plank|varnish|dovetail|\bwood|shavings|sawdust|dining|cabinet|shelf|bench/],
+  ['briefcase', /badge|merger|executive|\bceo|office|promotion|corporate|boardroom|\bhr\b|policy|contract|\bjob\b|career|resume|\bboard\b|headhunt|negotiat|lawsuit|legal|compliance|bureaucra|red tape|paperwork|regulation|committee/],
+  ['cone', /hazard|\bcones?\b|construction|hard hat|scaffold|caution|danger|ladder/],
+  ['sticky', /sticky note|post-it|to-do|\blists?\b|reminder|\blabel|sticker|\bnotes?\b|checkbox/],
+  ['trash', /trash|garbage|clutter|\bmess|junk|\bdust|dirty|dishes|chaos|recycl|crumb|smudge|lint|cobweb/],
+  ['heart', /heart|\blove|feelings|\bcare\b|\bhug|kindness|empathy|lonely|compassion|wedding|\brings?\b|romance|crush|family|friend|bond|trust|feud|drama/],
+  ['bubble', /\bchat|rumor|gossip|\btalk|conversation|question|argument|debate|comment|review|feedback|misquote|\bquote\b|name you forgot|hello|goodbye|excuse|greeting|jargon|buzzword|elevator|weather again|reply|\bwords?\b|slang|pun\b|small talk|wave at|double goodbye|awkward|translation slip|prank|answer/],
+  ['paper', /treaty|folder|licen[cs]e|paper|exam|\bform\b|requirement|review|citation|literature|\bbrief\b|headline|report|stapler|filing|revision|blank canvas|document|essay|thesis|manuscript|draft|script|contract|proposal|certificate/],
+  ['book', /\bbooks?\b|journal|novel|chapter|textbook|manual|notebook|library|bookmark|dictionary|diary|story|plot|sheet music|\bscore\b|flashcard|glossary|syllabus|catalog|archive/],
+  ['pencil', /marker|highlighter|pencil|eraser|homework|\bquiz|\btest\b|grade|doodle|sketch|drawing|protractor|ruler|crayon|\bink\b|\bpen\b|signature|homework/],
+  ['palette', /logo|kerning|comic sans|\bfont|rebrand|make-it-pop|\bpaint|canvas|\bcolou?r|\bart\b|artist|brush|palette|swatch|sculpt|clay|gallery|mural|portrait|masterpiece|easel|commission|design|beige|clashing|aesthetic/],
+  ['cloud', /mood|silence|motivation|morale|\bjoy|block|drought|vacuum|habit|nerves|jitters|anxiety|dread|doubt|stress|panic|overthinking|scaries|comfort zone|blues|grumpy|bad day|midlife|slump|crossed arms|eye roll|grudge|pressure|boredom|blah|meh|glazed|stare|funk|sulk|vibe|rut\b|guilt|ego|imposter|fog/],
+  ['ghost', /ghost|phantom|missing|forgotten|\blost\b|vanish|invisible|nobody|empty|silent|blank|unread|unanswered|mystery|haunt|disappear|where did|misplaced|unknown|abandoned/],
+  ['blob', /hydra|kraken|leviathan|colossus|behemoth|monster|singularity|apocalypse|vortex|dimension|swamp|avalanche|tsunami|black hole|chaos|blob|giant|mountain|ultimate/],
+];
+// a name with no keyword gets a shape from its career's world instead of a random one
+const FOE_DISC = [['book', 'bulb', 'flask'], ['device', 'phone', 'server'], ['moneybag', 'slide', 'briefcase'], ['toolbox', 'tool', 'pot'], ['dumbbell', 'shoe', 'ball'], ['heart', 'medkit', 'critter'], ['palette', 'camera', 'star'], ['bubble', 'mic', 'person'], ['bulb', 'tool', 'box'], ['cloud', 'blob', 'box']];
+let FOE_CAREER = null;
+function foeCareer(name) {
+  if (!FOE_CAREER) { FOE_CAREER = {}; const put = (n, i) => { const k = n.toLowerCase().replace(/^the /, ''); if (!(k in FOE_CAREER)) FOE_CAREER[k] = i; }; tracks.forEach((t, i) => (t || []).forEach(n => put(n, i))); if (typeof PRACTICE !== 'undefined') PRACTICE.forEach((t, i) => (t || []).forEach(n => put(n, i))); generalEnemies.forEach(e => put(e[0], 0)); }
+  return FOE_CAREER[name.toLowerCase().replace(/^the /, '')];
+}
+const FOE_OVERRIDE = { 'leaked single': 'note', 'flu shot rush': 'medkit', 'roadmap reshuffle': 'slide', 'crash on launch': 'phone', 'playbook leak': 'clipboard', 'stuck freighter': 'globe', 'port backlog': 'globe', 'title game': 'ball', 'catchy earworm': 'note', 'pandemic plan': 'medkit', 'all-staff outage': 'server', 'front desk frenzy': 'bubble', 'shuffled deck': 'receipt', 'speed cards final': 'receipt', 'hidden treasure': 'box', 'launch night': 'rocket', 'peace treaty signing': 'paper', 'thirty-second limit': 'clock', 'election night claims': 'magnifier', 'names and faces round': 'person', 'opening night': 'star', 'festival main stage': 'star', 'noise complaint': 'megaphone', 'trending hashtag': 'phone', 'circular reference': 'sheet', '#value! error': 'sheet', 'temperature trap': 'flame', 'culinary catastrophe': 'pot', 'impulse purchase': 'cart', 'shiny discount': 'cart', 'expired card': 'receipt', 'down round': 'moneybag', 'hockey-stick graph': 'slide', 'too-firm prototype': 'pillow', 'saggy middle': 'pillow', 'uncalibrated scale': 'calc', 'dead clapperboard': 'camera', 'wrong flag': 'globe', 'dropped flag': 'globe', 'ribbon tangle': 'heart', 'group project': 'slide', 'failed replication': 'flask', 'centrifuge wobble': 'flask', 'unlabeled tube': 'flask', 'dissertation defense': 'book', 'final_final_v7': 'palette', 'scribbled frown': 'pencil', 'unpainted figure': 'palette', 'must-have toy of the year': 'box', 'packaging puzzle': 'box', 'clunky handle': 'tool', 'cloud nine deluxe': 'pillow', 'fabric sample pile': 'sock', 'pillow fort audit': 'pillow', 'black friday line': 'cart', 'wet floor sign': 'cone' };
+function foeShape(name) {
+  const base = name.replace(/^Expert /, '').replace(/ [IVX]+$/, ''), n = base.toLowerCase();
+  const o = FOE_OVERRIDE[n.replace(/^the /, '')]; if (o) return o;
+  for (const [k, re] of FOE_RULES2) if (re.test(n)) return k;
+  const i = foeCareer(base), d = i == null ? 9 : careerDiscipline(i), opts = FOE_DISC[d] || FOE_DISC[9];
+  return opts[hashStr(n) % opts.length];
+}
+// v0.19: words from the new family careers (checked first)
+FOE_RULES2.unshift(
+  ['cake', /croissant|custard|macaron|fondant|icing|frosting|\btiers?\b|topper|bakery|flour|\begg\b|rolling pin|piping|cake/],
+  ['cup', /\broast|grinder|cupping|blend\b|bean sack/],
+  ['flask', /protein|enzyme|\bgel\b|contaminated culture|culture dish|specimen|precipitate|titration|periodic|agar|vial|reagent|pipette|oscilloscope|lab cable|lab mouse|lab result|fume|placebo|dosage|clinical trial/],
+  ['rocket', /telescope|asteroid|galaxy|star chart|tripod|mystery signal|cloudy night|light pollution/],
+  ['plug', /\bwire|breaker|outlet|blackout|power line|transformer|\bfuse|panel\b|voltage|generator|intercom|bunting|restart/],
+  ['critter', /fruit fly|species|octopus|whale|snake|gerbil|poacher|migration|puppy|squirrels/],
+  ['medkit', /\bleg\b|knee|spinal|x-ray|gurney|blood pressure|face shield|dive mask|seasick|iv pole|iv line|code blue|exam room|patient|nail trim/],
+  ['plant', /orchid|pollinator|thorny|seed bank|habitat|rewilding|\btrail\b|seedling|garnish|tent pole/],
+  ['palette', /fresco|marble|perspective|pigment|plaster|commission|patron|seven-tier/],
+  ['pencil', /headline|slogan|tagline|\bpun\b|word count|commas|exclamation|speech notes/],
+  ['keyboard', /spacebar/],
+  ['trophy', /ceremony|commencement|graduation|\brobe\b|mortarboard|grand opening|perfect plate/],
+  ['briefcase', /gavel|zoning|trustees|accreditation|rankings/],
+  ['cone', /siren|helmet|fire drill|disaster drill|ladder/],
+  ['drop', /canteen|wetsuit|juice box/],
+  ['car', /\btires?\b|pothole|lug nut|torque|fuel mix|pit stop|food drive|funding drive/],
+  ['magnifier', /inspection|survey|headcount/],
+);
 
 // ======================================================================
 //  Home: illustrated house that grows with the property
@@ -1813,18 +2359,18 @@ function playStatsText() {
   const hrs = x => (x / 3600).toFixed(2) + ' h';
   const ms = s.history.filter(x => x.k.startsWith('mastery')).map(x => `${hrs(x.t)}  lv ${x.lv}  ${x.mc} mastered  (${careers[+x.k.split(':')[1]]?.[0] || 'Everyday Life'})`);
   const tl = s.history.filter(x => x.k === 'tick').filter((x, i, a) => i % Math.max(1, Math.ceil(a.length / 24)) === 0).map(x => `${hrs(x.t)}  lv ${x.lv}  ${x.mc} mastered  ${x.disc} discovered  ${x.sk} skills`);
-  return [`Life, Unlocked v0.17 play stats`, `Played: ${hrs(s.playTime)} (plus time away)`, `Level ${s.level} · ${masteredCount()} of ${careers.length - 1} careers mastered · ${s.discovered.filter(i => i > 0).length} discovered · ${skillCount()} skills · ${s.achievements.length} achievements`, `Wins ${fmt(s.wins)} · defeats ${s.stats.defeats} · stages cleared while away ${s.stats.awayStages}`, `Current job: ${careers[s.career][0]}`, '', 'Masteries:', ...(ms.length ? ms : ['(none yet)']), '', 'Timeline:', ...(tl.length ? tl : ['(play 10 minutes for a timeline)'])].join('\n');
+  return [`Life, Unlocked v0.19 play stats`, `Played: ${hrs(s.playTime)} (plus time away)`, `Level ${s.level} · ${masteredCount()} of ${careers.length - 1} careers mastered · ${s.discovered.filter(i => i > 0).length} discovered · ${skillCount()} skills · ${s.achievements.length} achievements`, `Wins ${fmt(s.wins)} · defeats ${s.stats.defeats} · stages cleared while away ${s.stats.awayStages}`, `Current job: ${careers[s.career][0]}`, '', 'Masteries:', ...(ms.length ? ms : ['(none yet)']), '', 'Timeline:', ...(tl.length ? tl : ['(play 10 minutes for a timeline)'])].join('\n');
 }
 let awayReport = null, showPath = false, youView = 'points', ngArmed = false, ngTimer = null;
 function copyOut(text, ok, fallbackId) { const done = () => notice(ok), fail = () => { const t = $(fallbackId); if (t) { t.value = text; t.select(); } notice('Copy was blocked. The text is selected: press Ctrl+C or Cmd+C.'); }; try { navigator.clipboard ? navigator.clipboard.writeText(text).then(done, fail) : fail(); } catch { fail(); } }
 function resetGame() {
   s = fresh(); s.prevCareer = 0; s.lifeSeen = []; discoveryQueue = []; currentDiscovery = null; trophyQueue = []; clearTimeout(trophyTimer); trophyTimer = null; $('trophy').hidden = true;
-  showPath = false; youView = 'points'; lifeView = 'home'; careerFilter = 'all'; hideTip();
+  showPath = false; youView = 'points'; lifeView = 'home'; careerFilter = 'families'; hideTip();
   setTrack(0); selected = 'origin'; resetBattle(); logs = []; closeSheet();
   for (const k in sig) delete sig[k]; goalCache.key = ''; if (MAP.nodes) Object.values(MAP.nodes).forEach(r => r.cls = ''); MAP.edges.forEach(e => e.cls = '');
   log('Congratulations, you exist.'); notice('New game started. Welcome to the world!'); setScreen('battle'); renderAll(); save();
 }
-let screen = 'battle', lifeView = 'home', careerFilter = 'all', sheetKind = null, sheetArg = null;
+let screen = 'battle', lifeView = 'home', careerFilter = 'families', sheetKind = null, sheetArg = null;
 const homeNames = ['Borrowed couch', 'Starter apartment', 'Cozy home', 'Dream home', 'Dream estate'], homePrices = [120, 450, 1500, 9000];
 const visibleScreens = () => desktopMQ.matches ? ['battle', screen === 'battle' ? 'grid' : screen] : [screen];
 const isVisible = name => visibleScreens().includes(name);
@@ -1842,10 +2388,11 @@ function notice(t) { const el = $('toast'); if (!el) return; el.textContent = t;
 const TIPS = {
   battle: ['Battle', ['Fights run by themselves. Your abilities fire whenever they are ready.', 'Tap a stage dot to replay an earlier obstacle, for example to farm XP.', '"Switch job" changes which career\'s obstacles you face.']],
   grid: ['Life Grid', ['Every skill costs skill points (the gold diamonds). You can learn skills next to ones you already have.', 'Symbols: ★ ability · ◆ gateway · % bonus (speed, crits, XP…) · + stat boost · ⬢ keystone (extra ability or research slot).', 'Tap the Next career bar to light up a path, or use search to find any skill.']],
-  careers: ['Careers', ['Each career needs certain skills. It has 6 stages, and the last one is a boss.', 'Beat the boss to master it: bonus skill points plus a permanent perk.', 'Mastered careers offer Expert rematches (I to V): a tougher boss for double loot and +2 skill points.', '"Not ready yet" cards tell you exactly what you\'re missing.']],
+  careers: ['Careers', ['Careers come in 12 families. Learn a family\'s three degree skills on the Life Grid to earn its degree and open its base career.', 'Master a career to open the next ones in its family tree. The capstone needs every branch.', 'More one-off careers hide on the Life Grid. Each career has 6 stages, and the last one is a boss.', 'Beat the boss to master it: bonus skill points plus a permanent perk.', 'Mastered careers offer Expert rematches (I to V): a tougher boss for double loot and +2 skill points.', '"Not ready yet" cards tell you exactly what you\'re missing.']],
   you: ['You', ['You get a stat point every level. Drive adds impact, Resilience composure, Grit resistance and Luck critical hits.', 'Resetting your stat points is free, so experiment.', 'Sources shows where every stat comes from. Gear and Look are here too.']],
   'you:sources': ['Where your stats come from', ['Every row adds to your three core stats.', 'Perks and training multiply the total, so they get better as you grow.']],
   'you:gear': ['Gear', ['Gear drops at your level, so new drops keep up with you. Rare items roll bonus stats.', 'Tap any item for details. Rank it up with parts OR money: +8% per rank, up to Rank X.', 'Colors show rarity (green Uncommon, blue Rare, gold Legendary); the corner numeral is the rank and ▲ marks an upgrade.', 'Wear 2 or 4 pieces of a set for set bonuses. Salvage spares for parts.']],
+  'you:degrees': ['Degrees', ['Each family has a degree: Certificate, Associate, Bachelor\'s, Master\'s, then Doctorate.', 'Higher degrees add more impact while you work in that family.']],
   'you:look': ['Your look', ['Purely cosmetic, purely fabulous.', '"Match career" makes your outfit follow your job.']],
   life: ['Your life', ['Your home, companions, businesses and training unlock as you grow.', 'Rooms and furniture give permanent stats. Tap a room, then tap a piece to see it, place it, buy it or craft it.', 'Spare cash? This is where it goes.']],
   'life:shop': ['Shop', ['Buy gear with money, or craft it with parts from salvaged items.', 'Rarer gear has bigger stats. Legendary items drop from bosses.']],
@@ -1853,7 +2400,7 @@ const TIPS = {
   'life:business': ['Businesses', ['Master a career to open its business.', 'Businesses earn money every minute, even while you are away.']],
   'life:research': ['Library', ['Start a project and it runs on its own, even while you are away.', 'Each level is a permanent bonus. Later levels take longer.', 'Library furniture and study skills speed research up. Keystones on the Grid add research slots.', 'Night classes sell skill points for money. The price rises 20% each time.']],
   'life:training': ['Training', ['Each course is a permanent percentage boost.', 'Prices rise 20% per course, so this is where late-game money goes.']],
-  journal: ['Journal', ['Achievements give +1 skill point each, and locked ones show your progress.', 'A new weekly challenge starts every Monday and is worth +5 skill points.', 'Master ' + RETIRE_AT + ' careers to retire: your kid starts over with heirlooms that make every generation stronger.', 'Settings has save, export, feedback, play stats, Replay tutorial and Start over.', '"How to play" has all the rules in one place.']]};
+  journal: ['Journal', ['Achievements give +1 skill point each, and locked ones show your progress.', 'A new weekly challenge starts every Monday and is worth +5 skill points.', 'Master ' + RETIRE_AT + ' careers to retire: your kid inherits the house, pets and businesses, plus heirlooms that make every generation stronger.', 'Settings has save, export, feedback, play stats, Replay tutorial and Start over.', '"How to play" has all the rules in one place.']]};
 let tipKeyShown = null;
 const tipKey = () => screen === 'life' ? (lifeView === 'home' ? 'life' : 'life:' + lifeView) : screen === 'you' ? (youView === 'points' ? 'you' : 'you:' + youView) : screen;
 function showTip(key) {
@@ -1902,7 +2449,7 @@ function placeCoach() {
 addEventListener('resize', placeCoach);
 
 
-// ---------------- v0.16: Lucky Breaks (tap the bubble) and job interviews ----------------
+// ---------------- v0.16: Lucky Breaks (tap the bubble) ----------------
 let nextLucky = 120 + Math.random() * 120, luckyTimer = null;
 function luckyCheck() {
   if (luckyTimer || tutActive() || !isVisible('battle') || document.hidden || s.lifeClock < nextLucky) return;
@@ -1918,21 +2465,10 @@ function claimLucky() {
   else { const p = Math.round(5 + s.level / 4); s.parts += p; notice('Lucky Break: +' + p + ' parts from a yard sale!'); }
   fx('win'); dirty = true;
 }
-let interview = null;
-function maybeInterview(i) {
-  if (!i || tutActive() || s.interviewed.includes(i) || interview) return;
-  const pool = INTERVIEW.map((q, k) => k).sort(() => Math.random() - .5).slice(0, 3);
-  interview = { career: i, qs: pool, step: 0, score: 0, last: null }; openSheet('interview');
-}
-function interviewAnswer(k) {
-  if (!interview) return; const q = INTERVIEW[interview.qs[interview.step]], good = k === q[2];
-  if (good) interview.score++; interview.last = good ? ['Nailed it.', 'The interviewer nods slowly. Impressive.', 'They wrote something down. Probably good.'][interview.step] : ['Bold choice.', 'The interviewer blinks twice.', 'They are smiling. Politely.'][interview.step];
-  interview.step++;
-  if (interview.step >= interview.qs.length) {
-    const sc = interview.score; s.interviewed.push(interview.career); s.ivBuff = { career: interview.career, until: s.lifeClock + 600, xp: .1 * sc + (sc === 3 ? .1 : 0) };
-    if (sc === 3) s.stats.aced = (s.stats.aced || 0) + 1;
-  }
-  renderSheet();
+// v0.18: no more interviews. Your first day in a career shows a real fun fact (once) and a small XP boost.
+function firstDay(i) {
+  if (!i || tutActive() || !FACTS[careers[i][0]] || (s.factsSeen || []).includes(i)) return;
+  s.factsSeen.push(i); s.ivBuff = { career: i, until: s.lifeClock + 600, xp: .1 }; celebrate({ fact: i });
 }
 
 // ---------------- trophy popup: one celebration per achievement, queued; bursts collapse into one card ----------------
@@ -1944,14 +2480,32 @@ function celebrate(a) { trophyQueue.push(a); if (!trophyTimer && !trophyKick && 
 function nextTrophy() {
   const el = $('trophy'); if (!trophyQueue.length) { el.hidden = true; return; }
   if ($('discovery').open) { trophyKick = setTimeout(() => { trophyKick = null; nextTrophy(); }, 700); return; } // wait for the career dialog to close
-  const batch = trophyQueue.length > 3 ? trophyQueue.splice(0) : [trophyQueue.shift()], a = batch[0], extra = batch.length - 1;
+  if (trophyQueue[0].fact) { const i = trophyQueue.shift().fact; showFact(el, i); return; }
+  if (trophyQueue[0].degree !== undefined) { showDegree(el, trophyQueue.shift()); return; }
+  const firstFact = trophyQueue.findIndex(x => x.fact || x.degree !== undefined), avail = firstFact < 0 ? trophyQueue.length : firstFact;
+  const batch = avail > 3 ? trophyQueue.splice(0, avail) : [trophyQueue.shift()], a = batch[0], extra = batch.length - 1;
   const colors = ['#E07A5F', '#2F6F68', '#E9A23B', '#B9A7DB', '#8BC7BD'];
   const confetti = reduceMotion.matches ? '' : Array.from({ length: 14 }, (_, i) => `<i class="cf" style="left:${4 + i * 7}%;background:${colors[i % 5]};animation-delay:${(i % 5) * .08}s"></i>`).join('');
   const dur = extra ? 6.5 : 4.8;
   el.innerHTML = `${confetti}<div class="cup">${reduceMotion.matches ? '' : RAYS_SVG}${TROPHY_SVG}</div><div class="txt"><span class="eyebrow">Congratulations!</span><h3>${esc(a[0])}</h3><p>${extra ? (extra + 1) + ' achievements unlocked' : 'Achievement unlocked'} · ${esc(a[2] || '')}</p><span class="reward">+${batch.length} ${lpIcon(13)} skill point${batch.length > 1 ? 's' : ''}</span>${extra ? `<span class="more">Also: ${esc(batch.slice(1, 4).map(x => x[0]).join(', '))}${extra > 3 ? ' and ' + (extra - 3) + ' more' : ''}</span>` : ''}</div><div class="timer" style="--t:${dur}s"></div>`;
-  el.setAttribute('aria-label', 'Achievement unlocked: ' + batch.map(x => x[0]).join(', '));
+  el.setAttribute('aria-label', 'Achievement unlocked: ' + batch.map(x => x[0]).join(', ')); el.classList.remove('fact');
   el.classList.remove('out'); el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
   clearTimeout(trophyTimer); trophyTimer = setTimeout(dismissTrophy, dur * 1000);
+}
+const BULB_SVG = `<svg class="c" viewBox="0 0 80 80" aria-hidden="true"><g stroke="#1F4744" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M40 10a20 20 0 0 0-12 36c3 3 4 6 4 10h16c0-4 1-7 4-10a20 20 0 0 0-12-36z" fill="#F9D86B"/><path d="M32 62h16M34 69h12" fill="none"/><path d="M34 40l6-8 6 8" fill="none" stroke="#C98A12"/></g><path d="M30 22q4-6 10-6" stroke="#FFFDF8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+function showFact(el, i) {
+  el.innerHTML = `<div class="cup">${reduceMotion.matches ? '' : RAYS_SVG}${BULB_SVG}</div><div class="txt"><span class="eyebrow">First day · ${esc(careers[i][0])}</span><h3>Fun fact</h3><p>${esc(FACTS[careers[i][0]])}</p><span class="reward">+10% XP for your first 10 minutes</span></div><i class="timer" style="--t:11s"></i>`;
+  el.setAttribute('aria-label', 'Fun fact: ' + FACTS[careers[i][0]]); el.classList.add('fact');
+  el.classList.remove('out'); el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  clearTimeout(trophyTimer); trophyTimer = setTimeout(dismissTrophy, 11000);
+}
+const DIPLOMA_SVG = `<svg class="c" viewBox="0 0 80 80" aria-hidden="true"><g stroke="#1F4744" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="18" width="60" height="40" rx="4" fill="#FFF8E6"/><path d="M20 30h40M20 38h28" fill="none" opacity=".5"/><circle cx="54" cy="52" r="9" fill="#E07A5F"/><path d="M50 60l-3 12 7-4 7 4-3-12" fill="#E07A5F"/></g></svg>`;
+function showDegree(el, d) {
+  const F = FAMILIES[d.degree], r = d.rank;
+  el.innerHTML = `<div class="cup">${reduceMotion.matches ? '' : RAYS_SVG}${DIPLOMA_SVG}</div><div class="txt"><span class="eyebrow">${r ? 'You graduated!' : 'Degree earned!'}</span><h3>${DEG_NAMES[r]} in ${esc(F.name)}</h3><p>${r ? '' : esc(F.base) + ' is open. '}+${pct(DEG_BONUS[r])} impact while you work in ${esc(F.name)}.</p><span class="reward">${r === 4 ? 'Doctorate!' : r ? 'Next: ' + DEG_NAMES[r + 1] : 'Find it under Careers · Families'}</span></div><i class="timer" style="--t:7s"></i>`;
+  el.setAttribute('aria-label', DEG_NAMES[r] + ' in ' + F.name); el.classList.remove('fact');
+  el.classList.remove('out'); el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  clearTimeout(trophyTimer); trophyTimer = setTimeout(dismissTrophy, 7000);
 }
 function dismissTrophy() {
   const el = $('trophy'); clearTimeout(trophyTimer); trophyTimer = null; if (el.hidden) return;
@@ -2113,13 +2667,13 @@ function buildMap() {
   }
   for (const n of nodes) {
     const c = discColor(nodeDiscipline(n)), g = sv('g', { class: 'nd', 'data-id': n.id, style: `--c:${n.id === 'origin' ? '#C79A3F' : c}`, role: 'button', tabindex: '-1' }, gN);
-    const r = n.id === 'origin' ? 28 : n.all || n.master ? 24 : n.sat ? 14 : 21;
+    const r = n.id === 'origin' ? 28 : n.all || n.master ? 24 : n.sat ? (n.named ? 16 : 14) : 21;
     sv('circle', { cx: n.x, cy: n.y, r: r + 12, class: 'halo' }, g);
     sv('circle', { cx: n.x, cy: n.y, r: n.sat ? 24 : 34, class: 'hitc' }, g);
     sv('circle', { cx: n.x, cy: n.y, r, class: 'b' }, g);
     sv('circle', { cx: n.x + r * .72, cy: n.y - r * .72, r: 7, class: 'ck' }, g);
     const mk = sv('text', { x: n.x, y: n.y + 5, class: 'mk' }, g);
-    if (!n.sat) { const lp = labelPos(n, r), lab = sv('text', { x: lp.x, y: lp.y, class: 'lab', 'text-anchor': lp.a }, g); lab.textContent = n.name.length > 22 ? n.name.slice(0, 20) + '…' : n.name; }
+    if (!n.sat || n.named) { const lp = labelPos(n, r), lab = sv('text', { x: lp.x, y: lp.y, class: 'lab', 'text-anchor': lp.a }, g); lab.textContent = n.name.length > 22 ? n.name.slice(0, 20) + '…' : n.name; }
     const title = sv('title', {}, g); title.textContent = n.name;
     MAP.nodes[n.id] = { g, mk, cls: '' };
   }
@@ -2227,7 +2781,7 @@ function nodeDesc(n) {
 function renderNodeSheet() {
   const n = nodeById[selected] || nodes[0], o = owned(n.id), av = available(n), g = showPath ? nextGoal() : null;
   const kind = n.keystone ? 'Keystone' : n.bonus ? 'Bonus' : n.ability ? 'Active ability' : n.id === 'origin' ? 'Start' : n.master ? 'Gateway' : n.perk ? 'Perk' : n.id.startsWith('attr') ? 'Attribute' : 'Passive';
-  const unlocks = careers.map((c, i) => i && !qualifies(c) && c[3].some(nm => byName[nm] === n.id) ? c[0] : null).filter(Boolean);
+  const unlocks = careers.map((c, i) => { if (!i || qualifies(c) || !c[3].some(nm => byName[nm] === n.id)) return null; const N = FAM_NODE[i]; if (!N) return c[0]; if (N.role === 'base') return 'the ' + FAMILIES[N.f].name + ' degree'; if (N.role === 'cap' && FAMILIES[N.f].capReqs.some(nm => byName[nm] === n.id)) return c[0]; return null; }).filter(Boolean);
   const h = `<div class="handle"></div><div class="spread"><h2 style="font-size:20px;color:${shade(discColor(nodeDiscipline(n)))}">${esc(n.name)}${o ? ' ' + icon('check', 18, '#2F6F68', 3).replace('<svg', '<svg style="display:inline;vertical-align:-2px"') : ''}</h2><span class="chip small">${kind}${n.value && n.stat ? ' · +' + n.value + ' ' + ({ power: 'Impact', hp: 'Composure', def: 'Resistance' })[n.stat] : ''}</span></div>
   <p>${esc(nodeDesc(n))}${unlocks.length ? ` Helps unlock <b>${esc(unlocks.join(', '))}</b>.` : ''}${g && g.path.includes(n.id) ? ' On the path to <b>' + esc(careers[g.career][0]) + '</b>.' : ''}</p>
   <div class="req">${esc(reqText(n))}</div>
@@ -2252,15 +2806,15 @@ function careerDistance(i) {
   if (distCache.key !== key) distCache = { key, d: dijkstra() };
   const { own, dist } = distCache.d;
   const reach = id => { const n = nodeById[id]; if (own.has(id)) return 0; if (n.all) return n.cost + n.req.reduce((a, r) => a + reach(r), 0); return dist[id] ?? Infinity; };
-  return careers[i][3].reduce((a, nm) => a + reach(byName[nm]), 0);
+  return unionCost(careers[i][3], distCache.d);
 }
 function careerCard(i) {
   const c = careers[i], q = i === 0 || qualifies(c), p = s.progress[i] || {}, E = trackEnemies(i), last = E.length - 1;
   const name = i ? c[0] : 'Everyday Life';
   if (!q) {
     const gate = careerGates[i], cost = careerDistance(i);
-    const needs = gate && !s.progress[gate]?.mastered ? 'Master ' + careers[gate][0] + ' first' : 'Needs ' + c[3].filter(n => !owned(byName[n])).join(' + ') + (cost < Infinity ? ' · ' + cost + ' LP away' : '');
-    return `<article class="ccard locked"><span class="tile" style="background:var(--sand)">${icon('lock', 22, '#8A7F6C')}</span><div class="body"><div class="t"><b style="color:var(--muted)">${esc(name)}</b><span class="chip small">${tierNames[careerTier(i)]}</span></div><div class="meta">${esc(needs)}</div>${cost < Infinity ? `<div class="acts"><button class="btn small" data-act="showPath" data-arg="${i}">${icon('target', 16)}Show path</button></div>` : ''}</div></article>`;
+    const needs = FAM_NODE[i] ? famNeeds(i) : gate && !s.progress[gate]?.mastered ? 'Master ' + careers[gate][0] + ' first' : 'Needs ' + c[3].filter(n => !owned(byName[n])).join(' + ') + (cost < Infinity ? ' · ' + cost + ' LP away' : '');
+    return `<article class="ccard locked"><span class="tile" style="background:var(--sand)">${icon('lock', 22, '#8A7F6C')}</span><div class="body"><div class="t"><b style="color:var(--muted)">${esc(name)}</b><span class="chip small">${tierNames[careerTier(i)]}</span></div><div class="meta">${esc(needs)}</div>${cost < Infinity ? `<div class="acts">${FAM_NODE[i] && degreeEarned(FAM_NODE[i].f) ? `<button class="btn small" data-act="famSheet" data-arg="${FAM_NODE[i].f}">${icon('careers', 16)}See the ${esc(FAMILIES[FAM_NODE[i].f].name)} family</button>` : `<button class="btn small" data-act="showPath" data-arg="${i}">${icon('target', 16)}Show path</button>`}</div>` : ''}</div></article>`;
   }
   const pills = [];
   if (s.career === i) pills.push('<span class="chip small" style="background:var(--teal);color:#fff">Your job</span>');
@@ -2269,7 +2823,7 @@ function careerCard(i) {
   if (locked) pills.push('<span class="chip small">Not ready yet</span>');
   else if ((p.unlocked || 0) === last && i) pills.push(`<span class="chip small ${isGated(i, last) ? '' : 'coral'}">${isGated(i, last) ? 'Boss locked' : 'Boss ready'}</span>`);
   const segs = E.map((e, j) => `<i class="${p.mastered || j < (p.unlocked || 0) ? (j === last ? 'boss' : 'on') : ''}"></i>`).join('');
-  const meta = i ? `${rankNames[careerRank(i)]} · $${careerPay(i).toFixed(1)}/min · +${c[4]} impact · ${tierNames[careerTier(i)]}` : `Job: Figuring It Out · ${p.mastered ? 'mastered' : (p.unlocked || 0) + '/' + E.length + ' stages'}`;
+  const meta = i ? `${FAM_NODE[i] ? FAMILIES[FAM_NODE[i].f].name + ' ' + famRoleName(FAM_NODE[i].role).toLowerCase() + ' · ' : ''}${rankNames[careerRank(i)]} · $${careerPay(i).toFixed(1)}/min · +${c[4]} impact · ${tierNames[careerTier(i)]}` : `Job: Figuring It Out · ${p.mastered ? 'mastered' : (p.unlocked || 0) + '/' + E.length + ' stages'}`;
   const acts = [];
   if (locked) acts.push(`<div class="ready"><span>${Math.floor(rd * 100)}% ready for ${esc(E[0][0])}</span><div class="achmeter"><i style="width:${(rd * 100).toFixed(1)}%"></i></div><small class="muted">You need ${readinessHint(i)}. ${careerTier(i) >= 2 ? tierNames[careerTier(i)] + ' jobs build on Entry careers, so master a few of those first.' : 'Level up, put stat points into Drive or upgrade gear.'}</small></div>`);
   else if (s.career !== i) acts.push(`<button class="btn small primary" data-act="work" data-arg="${i}">${icon('battle', 16)}Work here</button>`);
@@ -2278,16 +2832,45 @@ function careerCard(i) {
 }
 function renderCareers() {
   const disc = s.discovered.filter(i => i > 0).length, mc = masteredCount(), sg = suggestNext();
-  const key = [careerFilter, s.career, s.track, s.owned.length, disc, mc, JSON.stringify(Object.entries(s.progress).map(([i, p]) => [i, p.unlocked, p.mastered])), sg && [sg.t, sg.j, Math.round(sg.ttk / 5)], s.level];
+  const key = [JSON.stringify(s.degrees), careerFilter, s.career, s.track, s.owned.length, disc, mc, JSON.stringify(Object.entries(s.progress).map(([i, p]) => [i, p.unlocked, p.mastered])), sg && [sg.t, sg.j, Math.round(sg.ttk / 5)], s.level];
   if (!changed('careers', key)) return;
-  const filt = i => { const q = i === 0 || qualifies(careers[i]), m = s.progress[i]?.mastered; return careerFilter === 'all' || careerFilter === 'open' && q && !m || careerFilter === 'mastered' && m || careerFilter === 'locked' && !q; };
+  const filt = i => { if (careerFilter === 'families') return false; const q = i === 0 || qualifies(careers[i]), m = s.progress[i]?.mastered; return careerFilter === 'all' || careerFilter === 'open' && q && !m || careerFilter === 'mastered' && m || careerFilter === 'locked' && !q; };
   const order = i => { const q = i === 0 || qualifies(careers[i]), m = s.progress[i]?.mastered; return (i === s.career || i === s.track ? 0 : q && !m ? 1 : !q ? 2 : 3) * 1000 + (!q ? Math.min(999, careerDistance(i)) : i); };
   const list = careers.map((c, i) => i).filter(filt).sort((a, b) => order(a) - order(b));
   const sgCard = sg ? `<section class="hero-card"><span class="eyebrow">Suggested next</span><h2>${sg.boss ? esc(sg.t ? careers[sg.t][0] : 'Everyday Life') + ' is ready for its boss' : 'Push ' + esc(sg.t ? careers[sg.t][0] : 'Everyday Life') + ' to stage ' + (sg.j + 1)}</h2><p>Your build clears ${esc(trackEnemies(sg.t)[sg.j][0])} in about ${secs(sg.ttk)}.${sg.t ? ' Mastery: +' + BAL.masteryLP + ' skill points and ' + careerPerk(sg.t)[2] + '.' : ''}</p>${sg.t === s.track ? '<p><b>This is your current job.</b></p>' : `<button class="btn gold" data-act="work" data-arg="${sg.t}">Switch to this job</button>`}</section>` : '';
   const el = $('scr-careers');
   keepScroll(el, () => el.innerHTML = `<div class="gridhead"><h1>Careers</h1></div><div class="muted" style="font-size:13px;font-weight:700;margin-top:-6px">${disc} of ${careers.length - 1} discovered · ${mc} mastered</div>
-  <div class="seg3" role="tablist">${[['all', 'All'], ['open', 'Unlocked'], ['mastered', 'Mastered'], ['locked', 'Locked']].map(([k, l]) => `<button role="tab" aria-selected="${careerFilter === k}" class="${careerFilter === k ? 'on' : ''}" data-act="careerFilter" data-arg="${k}">${l}</button>`).join('')}</div>
-  ${(careerFilter === 'all' || careerFilter === 'open') && sg && (sg.t !== s.track || sg.boss) ? sgCard : ''}<div class="list">${list.map(careerCard).join('') || '<p class="muted">Nothing here yet.</p>'}</div>`);
+  <div class="seg3" role="tablist">${[['families', 'Families'], ['all', 'All'], ['open', 'Unlocked'], ['mastered', 'Mastered']].map(([k, l]) => `<button role="tab" aria-selected="${careerFilter === k}" class="${careerFilter === k ? 'on' : ''}" data-act="careerFilter" data-arg="${k}">${l}</button>`).join('')}</div>
+  ${(careerFilter !== 'mastered') && sg && (sg.t !== s.track || sg.boss) ? sgCard : ''}${careerFilter === 'families' ? familiesHtml() : `<div class="list">${list.map(careerCard).join('') || '<p class="muted">Nothing here yet.</p>'}</div>`}`);
+}
+
+// ---------------- v0.19: career families ----------------
+function famCard(f) {
+  const F = FAMILIES[f], r = degreeRank(f), m = famMastered(f), n = F.all.length, here = F.all.includes(s.career), k = F.degree.filter(nm => owned(byName[nm])).length;
+  return `<button class="famcard ${r < 0 ? 'off' : ''}" data-act="famSheet" data-arg="${f}" style="--fc:${F.c}"><span class="famemo">${F.emoji}</span><span class="famtxt"><b>${esc(F.name)}</b><small>${r < 0 ? (degreeEarned(f) ? 'Degree ready' : k + '/' + F.degree.length + ' degree skills') : DEG_NAMES[r]} · ${m}/${n} mastered</small><span class="fambar"><i style="width:${(m / n * 100).toFixed(0)}%"></i></span></span>${here ? '<span class="famhere">Here</span>' : ''}</button>`;
+}
+function familiesHtml() {
+  const grid = careers.filter((c, i) => i && !FAM_NODE[i]).length, found = s.discovered.filter(i => i > 0 && !FAM_NODE[i]).length;
+  return `<p class="muted" style="font-size:13px;margin:0 0 10px">Learn a family's three degree skills on the Life Grid to earn its degree. Master careers to open specialties, then deep specialties, then the capstone.</p><div class="famgrid">${FAMILIES.map((F, f) => famCard(f)).join('')}</div>
+  <section class="card" style="margin-top:12px"><b>Careers found on the Life Grid · ${found}/${grid}</b><p class="muted" style="font-size:13px;margin:4px 0 8px">One-off and crossover careers outside the families. Explore the Grid to discover them.</p><button class="btn small" data-act="careerFilter" data-arg="all">See all careers</button></section>`;
+}
+function famNodeBtn(i, extra = '') {
+  const p = s.progress[i] || {}, done = p.mastered, now = s.career === i, open = qualifies(careers[i]);
+  const st = done ? 'done' : now ? 'now' : open ? 'open' : 'lock', ic = done ? 'check' : now ? 'play' : open ? 'battle' : 'lock';
+  return `<button class="fnode ${st}" data-act="famWork" data-arg="${i}">${icon(ic, 14)}<span>${esc(careers[i][0])}${done && expertRank(i) ? ' · Expert ' + RANK_NAMES[expertRank(i)] : ''}${extra}</span></button>`;
+}
+function familySheetHtml(f) {
+  const F = FAMILIES[f], r = degreeRank(f), m = famMastered(f);
+  const deg = r < 0 ? `<div class="card" style="display:grid;gap:6px"><b>Earn the ${esc(F.name)} degree</b><small class="muted">Learn these ${F.degree.length} skills on the Life Grid.${s.legacy && s.legacy.trade === f ? ' (Family trade: you already hold it.)' : ''}</small><div class="row" style="flex-wrap:wrap;gap:6px">${F.degree.map(nm => `<span class="chip small ${owned(byName[nm]) ? 'gold' : ''}">${owned(byName[nm]) ? '✓ ' : ''}${esc(nm)}</span>`).join('')}</div><button class="btn small primary" data-act="famPath" data-arg="${f}" style="justify-self:start">${icon('grid', 16)}Show the path</button></div>`
+    : `<div class="card" style="display:grid;gap:4px"><div class="spread"><b>${DEG_NAMES[r]} in ${esc(F.name)}</b><span class="chip small gold">+${pct(DEG_BONUS[r])} impact here</span></div><small class="muted">${r < 3 ? 'Master ' + (DEG_AT[r + 1] - m) + ' more ' + esc(F.name) + ' career' + (DEG_AT[r + 1] - m === 1 ? '' : 's') + ' for ' + DEG_NAMES[r + 1] + '.' : r === 3 ? 'Master ' + esc(F.cap) + ' for a Doctorate.' : 'Top rank. Well done, Doctor.'}</small><div class="fambar"><i style="width:${(m / F.all.length * 100).toFixed(0)}%"></i></div></div>`;
+  const cols = F.branches.map((b, k) => `<div class="fbranch"><span class="ftrait">Branch ${k + 1} · ${({ regenerate: 'Regrowing', shield: 'Shielded', burst: 'Bursting', armored: 'Armored', evasive: 'Evasive', enraged: 'Enraged', draining: 'Draining' })[b[2]] || 'Steady'} obstacles</span><div class="frow">${famNodeBtn(F.specI[k])}<span class="farrow">${icon('chev', 14)}</span>${famNodeBtn(F.deepI[k])}</div></div>`).join('');
+  return `<div class="spread"><h2>${F.emoji} ${esc(F.name)} family</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div>${deg}
+  <div class="ftree" style="--fc:${F.c}"><span class="flabel">Base career</span>${famNodeBtn(F.baseI)}<span class="flabel">Specialty → deep specialty</span><div class="fcols">${cols}</div><span class="flabel">Capstone · needs every deep specialty</span>${famNodeBtn(F.capI)}<small class="muted" style="text-align:center">Also needs Legend skills: ${F.capReqs.map(nm => (owned(byName[nm]) ? '✓ ' : '') + esc(nm)).join(' · ')}</small></div>
+  <small class="muted" style="display:block;margin-top:8px">Specialty obstacles show their family trait on stages 2, 4 and 6. Tap an open career to work there.</small>`;
+}
+function diplomasHtml() {
+  const docs = FAMILIES.filter((F, f) => degreeRank(f) === 4).length, held = FAMILIES.filter((F, f) => degreeRank(f) >= 0).length;
+  return `<p class="muted" style="font-size:13px;margin:-2px 0 8px">${held} of 12 degrees · ${docs} Doctorate${docs === 1 ? '' : 's'}. Each degree adds impact while you work in its family, and ranks up as you master its careers.</p><div class="diplomas">${FAMILIES.map((F, f) => { const r = degreeRank(f), k = F.degree.filter(nm => owned(byName[nm])).length; return `<button class="diploma ${r < 0 ? 'off' : 'r' + r}" data-act="famSheet" data-arg="${f}" style="--fc:${F.c}"><span class="demo">${F.emoji}</span><b>${esc(F.name)}</b><span class="dpill">${r < 0 ? 'Not enrolled' : DEG_NAMES[r]}</span><small>${r < 0 ? k + '/' + F.degree.length + ' degree skills' : '+' + pct(DEG_BONUS[r]) + ' impact'}</small></button>`; }).join('')}</div>`;
 }
 
 // ---------------- life ----------------
@@ -2411,8 +2994,8 @@ function renderYou() {
     return `<div class="attr"><div class="attrhead"><span class="tile" style="width:36px;height:36px;background:var(--gold-soft)">${icon(k === 'drive' ? 'bolt' : k === 'resil' ? 'heart' : k === 'grit' ? 'shield' : 'star', 18, '#7A4B07')}</span><div style="flex:1;min-width:0"><b>${name} · ${v}</b><small>${k === 'luck' ? '+0.4% crit chance per point' : '+' + per + ' ' + what + ' per point'}</small></div></div><small class="eff">${eff}</small><div class="row"><button class="btn small primary" data-act="attr" data-arg="${k}:1" ${s.sp < 1 ? 'disabled' : ''} aria-label="Add 1 point to ${name}">+1</button><button class="btn small" data-act="attr" data-arg="${k}:5" ${s.sp < 5 ? 'disabled' : ''} aria-label="Add 5 points to ${name}">+5</button><button class="btn small ghost" data-act="attr" data-arg="${k}:all" ${s.sp < 1 ? 'disabled' : ''}>All</button></div></div>`;
   }).join('');
   const spare = s.bag.filter(it => { const cur = bagItem(s.equip[items[it.b][5]]); return !cur || (cur !== it && itemScore(it) > itemScore(cur)); }).length;
-  const tabs = [['points', 'Stat points', s.sp], ['sources', 'Sources', 0], ['gear', 'Gear', spare], ['look', 'Look', 0]];
-  const body = youView === 'sources' ? combatPanel() + `<p class="muted" style="font-size:13px;margin:-2px 0 8px">Everything that adds to your three core stats, from the Life Grid to your companion.</p>` + `<div class="card" style="overflow-x:auto"><table class="stable"><thead><tr><th></th><th>Impact</th><th><abbr title="Composure">Comp.</abbr></th><th><abbr title="Resistance">Resist.</abbr></th></tr></thead><tbody>${rows}${mult}<tr class="total"><th>Total</th><td>${fmt(st.p)}</td><td>${fmt(st.h)}</td><td>${fmt(st.d)}</td></tr></tbody></table></div>` : youView === 'gear' ? lifeGear() : youView === 'look' ? `<section class="card lookopts">${lookControls()}<p class="muted" style="font-size:12px;font-weight:700">Your career still adds its accessory, like glasses for research or a headset for tech.</p></section>` : `<div class="sechead"><h2>Stat points</h2><span class="chip ${s.sp ? 'gold' : ''}">${s.sp} to spend</span></div>
+  const tabs = [['points', 'Stats', s.sp], ['sources', 'Sources', 0], ['gear', 'Gear', spare], ['degrees', 'Degrees', 0], ['look', 'Look', 0]];
+  const body = youView === 'degrees' ? diplomasHtml() : youView === 'sources' ? combatPanel() + `<p class="muted" style="font-size:13px;margin:-2px 0 8px">Everything that adds to your three core stats, from the Life Grid to your companion.</p>` + `<div class="card" style="overflow-x:auto"><table class="stable"><thead><tr><th></th><th>Impact</th><th><abbr title="Composure">Comp.</abbr></th><th><abbr title="Resistance">Resist.</abbr></th></tr></thead><tbody>${rows}${mult}<tr class="total"><th>Total</th><td>${fmt(st.p)}</td><td>${fmt(st.h)}</td><td>${fmt(st.d)}</td></tr></tbody></table></div>` : youView === 'gear' ? lifeGear() : youView === 'look' ? `<section class="card lookopts">${lookControls()}<p class="muted" style="font-size:12px;font-weight:700">Your career still adds its accessory, like glasses for research or a headset for tech.</p></section>` : `<div class="sechead"><h2>Stat points</h2><span class="chip ${s.sp ? 'gold' : ''}">${s.sp} to spend</span></div>
   <p class="muted" style="font-size:13px;margin:-4px 0 8px">You get ${BAL.spPerLevel} stat point every level. Skill points for the Grid come from clearing career stages.</p>
   <div class="attrs">${attrCards}</div>
   <div style="margin-top:8px"><button class="btn small ghost" data-act="attrReset" ${ATTRS.some(([k]) => s.attr[k]) ? '' : 'disabled'}>Reset stat points (free)</button></div>`;
@@ -2421,20 +3004,21 @@ function renderYou() {
     <div class="big3"><div><span>Impact</span><b>${fmt(st.p)}</b></div><div><span>Composure</span><b>${fmt(st.h)}</b></div><div><span>Resistance</span><b>${fmt(st.d)}</b></div></div>
     <div class="minis"><span class="chip">Crit chance ${pct(st.crit)}</span><span class="chip">Crit damage ×${st.critMult}</span><span class="chip">Ability power ×${(.6 + st.p / 20).toFixed(1)}</span><span class="chip">Healing ×${(.5 + st.h / 200).toFixed(1)}</span>${mp.xp ? `<span class="chip">+${pct(mp.xp)} XP</span>` : ''}${mp.income ? `<span class="chip">+${pct(mp.income)} income</span>` : ''}</div>
   </div></section>
-  <div class="seg3" role="tablist">${tabs.map(([k, l, n]) => `<button role="tab" aria-selected="${youView === k}" class="${youView === k ? 'on' : ''}" data-act="youTab" data-arg="${k}">${l}${n ? ` <span class="chip small gold">${n}</span>` : ''}</button>`).join('')}</div>
+  <div class="seg3 five" role="tablist">${tabs.map(([k, l, n]) => `<button role="tab" aria-selected="${youView === k}" class="${youView === k ? 'on' : ''}" data-act="youTab" data-arg="${k}">${l}${n ? ` <span class="chip small gold">${n}</span>` : ''}</button>`).join('')}</div>
   ${body}<div style="height:12px"></div>`);
 }
 
 // ---------------- journal ----------------
 function renderJournal() {
-  const rows = [['Careers discovered', s.discovered.filter(i => i > 0).length, careers.length - 1], ['Careers mastered', masteredCount(), careers.length - 1], ['Skills learned', skillCount(), nodes.length - 1], ['Equipment collected', s.collectedGear.length, items.length], ['Furniture collected', s.collectedFurniture.length, furniture.length], ['Companions adopted', Object.keys(s.pets).length, pets.length], ['Businesses opened', Object.keys(s.businesses).length, careers.length - 1], ['Achievements', s.achievements.length, achievements.length]];
-  if (!changed('journal', [weeklyState().prog, s.legacy && s.legacy.points, masteredCount(), rows, achievements.map(a => Math.floor(Math.min(a[5], a[4](s)) / a[5] * 50)), s.autoNext, saveStatus, s.discovered.length, cloud.status, !!cloud.user])) return;
+  const rows = [['Degrees earned', FAMILIES.filter((F, f) => degreeRank(f) >= 0).length, 12], ['Careers discovered', s.discovered.filter(i => i > 0).length, careers.length - 1], ['Careers mastered', masteredCount(), careers.length - 1], ['Skills learned', skillCount(), nodes.length - 1], ['Equipment collected', s.collectedGear.length, items.length], ['Furniture collected', s.collectedFurniture.length, furniture.length], ['Companions adopted', Object.keys(s.pets).length, pets.length], ['Businesses opened', Object.keys(s.businesses).length, careers.length - 1], ['Achievements', s.achievements.length, achievements.length]];
+  if (!changed('journal', [weeklyState().prog, s.legacy && s.legacy.points, masteredCount(), rows, achievements.map(a => Math.floor(Math.min(a[5], a[4](s)) / a[5] * 50)), s.autoNext, (s.factsSeen || []).length, saveStatus, s.discovered.length, cloud.status, !!cloud.user])) return;
   const el = $('scr-journal');
   const wk = weeklyState(), mcN = masteredCount(), L = s.legacy;
   keepScroll(el, () => el.innerHTML = `<div class="gridhead"><h1>Journal</h1></div>
   <section class="card" style="margin-bottom:12px"><div class="spread"><b>Weekly challenge</b><span class="chip small ${wk.done ? 'gold' : ''}">${wk.done ? 'Done · +5 skill points' : 'Resets Monday · +5 skill points'}</span></div><div style="margin-top:6px;font-weight:700">${esc(wk.w[0])}</div><div class="achmeter"><i style="width:${Math.min(100, wk.prog / wk.target * 100).toFixed(1)}%"></i></div><small class="muted">${fmt(Math.min(wk.prog, wk.target))} / ${fmt(wk.target)}</small></section>
-  <section class="card" style="margin-bottom:12px"><div class="spread"><b>The Next Generation${L ? ' · Generation ' + L.gen : ''}</b>${L ? `<span class="chip small gold">${L.points} legacy points</span>` : ''}</div><small class="muted">${mcN >= RETIRE_AT ? 'You can retire! Your kid takes over with heirlooms that make every generation stronger.' : `Master ${RETIRE_AT} careers to retire and pass the torch (${mcN}/${RETIRE_AT}).`}</small><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn small ${mcN >= RETIRE_AT ? 'primary' : ''}" data-act="retireSheet" ${mcN >= RETIRE_AT ? '' : 'disabled'}>Retire · +${legacyEarned()} legacy</button>${L ? '<button class="btn small" data-act="heirloomSheet">Heirlooms & family album</button>' : ''}</div></section>
+  <section class="card" style="margin-bottom:12px"><div class="spread"><b>The Next Generation${L ? ' · Generation ' + L.gen : ''}</b>${L ? `<span class="chip small gold">${L.points} legacy points</span>` : ''}</div><small class="muted">${mcN >= RETIRE_AT ? 'You can retire! Your kid takes over with heirlooms that make every generation stronger.' : `Master ${RETIRE_AT} careers to retire and pass the torch (${mcN}/${RETIRE_AT}). Your kid inherits the house, pets, businesses and a big head start.`}</small><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn small ${mcN >= RETIRE_AT ? 'primary' : ''}" data-act="retireSheet" ${mcN >= RETIRE_AT ? '' : 'disabled'}>Retire · +${legacyEarned()} legacy</button>${L ? '<button class="btn small" data-act="heirloomSheet">Heirlooms & family album</button>' : ''}</div></section>
   <section class="card">${rows.map(([n, a, b]) => `<div class="stat"><div class="spread"><span>${n}</span><b>${a} / ${b}</b></div><div class="meter"><i style="width:${(a / b * 100).toFixed(1)}%"></i></div></div>`).join('')}</section>
+  <details class="card" style="margin-bottom:12px"><summary><b>Fun facts · ${(s.factsSeen || []).length}/${Object.keys(FACTS).length}</b> ${icon('chev', 16)}</summary><small class="muted">One real fact per career, learned on your first day there.</small><div class="factlist">${(s.factsSeen || []).slice().reverse().map(i => `<p><b>${esc(careers[i][0])}</b> ${esc(FACTS[careers[i][0]] || '')}</p>`).join('') || '<p class="muted">Start a new career to learn your first one.</p>'}</div></details>
   <div class="sechead"><h2>Achievements · ${s.achievements.length}/${achievements.length}</h2><span class="muted" style="font-size:12px;font-weight:700">+1 skill point each</span></div>
   <section class="card">${achievementCats.map(cat => `<div class="achgrp">${cat}</div>` + achievements.filter(a => a[3] === cat).sort((a, b) => s.achievements.includes(b[0]) - s.achievements.includes(a[0])).map(a => { const got = s.achievements.includes(a[0]), cur = Math.min(a[5], Math.floor(a[4](s))); return `<div class="ach"><span class="tile" style="background:${got ? 'var(--gold-soft)' : 'var(--sand)'}">${icon(got ? 'trophy' : 'lock', 18, got ? '#7A4B07' : '#8A7F6C')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${esc(a[0])}</b><small class="muted">${esc(a[2])}</small>${got ? '' : `<div class="achmeter"><i style="width:${(cur / a[5] * 100).toFixed(1)}%"></i></div>`}</span><span class="muted" style="font-size:12px;white-space:nowrap">${got ? 'Earned' : fmt(cur) + ' / ' + fmt(a[5])}</span></div>`; }).join('')).join('')}</section>
   <div class="sechead"><h2>Career memories</h2></div>
@@ -2452,17 +3036,20 @@ function renderJournal() {
    <li>Gear drops at your level and comes in four rarities, shown by color. Tap an item for details and rank it up (I to X) with parts or money. Rare items roll bonus stats, and set pieces add bonuses at 2 and 4 pieces.</li>
    <li>Build the Library room to unlock research: permanent bonuses that keep progressing while you are away. Its night classes sell extra skill points.</li>
    <li>Mastered careers can be rematched at Expert I to V for double loot and +2 skill points each. A weekly challenge (resets Monday) is worth +5 skill points.</li>
-   <li>The Next Generation: after ${RETIRE_AT} masteries you can retire. Your kid starts from scratch but keeps achievements and your look, and you earn legacy points for heirlooms that boost every future generation.</li>
+   <li>The Next Generation: after ${RETIRE_AT} masteries you can retire. Your kid restarts at level 1 but inherits the house, pets, businesses (at half level), a skill point for every achievement, family fame (+20% XP and money per generation) and family know-how (careers you mastered get easier). Legacy points buy heirlooms that boost every future generation.</li>
+   <li>Career families: 12 families (Science, Health, Arts…) each have a degree, a base career, specialties, deep specialties and a capstone. Learn a family's three degree skills on the Life Grid to earn a Certificate; master its careers to rank up to Associate, Bachelor's, Master's and Doctorate. Each rank adds impact while you work in that family. Specialties have a signature obstacle trait.</li>
+   <li>One-off and crossover careers still unlock straight from skills on the Life Grid.</li>
+   <li>Legend careers (tier 5) sit on the outer Legend ring of the Grid, past the lifestyle loops. They are the hardest jobs in the game.</li>
    <li>Obstacles have traits (armored, evasive, enraged…). Tap the trait badge in battle to see its counter.</li>
    <li>Abilities can be ranked up with skill points (+20% per rank). Keystones on the Grid add ability and research slots.</li>
-   <li>Watch for Lucky Break bubbles in battle, and ace job interviews for a first-day XP bonus.</li>
+   <li>Watch for Lucky Break bubbles in battle. Your first day in each career shows a real fun fact and gives +10% XP for 10 minutes. The Journal keeps every fact you have learned.</li>
    <li>Progress saves in this browser. While you are away you keep earning money, and stages keep advancing as long as the next one is safely winnable. You start with 2 hours of time away; six skills on the Grid add an hour each.</li>
    <li>Your home opens when you master Everyday Life, companions at level 10, businesses after your first career mastery and training at level 30.</li></ol></details>
   <div class="sechead"><h2>Settings</h2></div>
   <section class="card" style="display:grid;gap:10px">
    <label class="spread" style="font-weight:700;font-size:14px;min-height:44px"><span>Auto-switch careers after a mastery or when stuck</span><input type="checkbox" data-act="autoNext" ${s.autoNext ? 'checked' : ''} style="width:22px;height:22px;accent-color:#2F6F68"></label>
    <div class="row" style="flex-wrap:wrap"><button class="btn small" data-act="save">${icon('save', 16)}Save now</button><button class="btn small" data-act="export">${icon('download', 16)}Export</button><button class="btn small" data-act="copySave">${icon('save', 16)}Copy save</button><button class="btn small" data-act="import">${icon('upload', 16)}Import</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
-   <small class="muted">${esc(saveStatus)} · stored in this browser · v0.17</small>
+   <small class="muted">${esc(saveStatus)} · stored in this browser · v0.19</small>
    <div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><b style="font-size:14px">Cloud save</b><small class="muted">${esc(cloud.status)}</small>${!cloud.on ? '' : cloud.user ? `<div class="row" style="flex-wrap:wrap"><button class="btn small primary" data-act="cloudPush">${icon('upload', 16)}Save to cloud now</button><button class="btn small ghost" data-act="cloudSignOut">Sign out</button></div>` : cloud.ready ? `<button class="btn small primary" style="justify-self:start" data-act="cloudSignIn">Sign in with Google</button>` : ''}</div>
    <div class="row" style="flex-wrap:wrap"><button class="btn small" data-act="feedback">${icon('chat', 16)}Send feedback</button><button class="btn small" data-act="playStats">${icon('chart', 16)}Play stats</button><button class="btn small" data-act="tutReplay">${icon('repeat', 16)}Replay tutorial</button></div>
    <button class="btn small" style="color:#9A3412;justify-self:start" data-act="newgameSheet">Start a new game…</button>
@@ -2483,12 +3070,27 @@ function renderSheet() {
     const list = Object.keys(abilities).filter(n => owned(byName[n])), st = stats();
     h = `<div class="spread"><h2>Abilities · ${s.equipped.length}/${slots()} slots</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><div class="list">${list.length ? list.map(n => { const a = abilities[n], eq = s.equipped.includes(n), d = abilityDamage(a, st), hl = abilityHeal(a, st); const rk = abilityRank(n), rc = abilityRankCost(n); return `<div class="item" ${eq ? 'style="outline:2px solid #2F6F68"' : ''}><div class="body"><b>${esc(n)} ${rk ? '<span class="chip small gold">Rank ' + RANK_NAMES[rk] + '</span>' : ''}</b><small>${[d && fmt(d) + ' impact', hl && '+' + fmt(hl) + ' composure'].filter(Boolean).join(' · ')} · every ${a.cd}s</small></div><div class="acts">${rk < 5 ? `<button class="btn small ghost" data-act="rankAb" data-arg="${esc(n)}" ${s.lp < rc ? 'disabled' : ''} title="+20% per rank">Rank up · ${rc} ${lpIcon(12)}</button>` : '<span class="chip small">Max rank</span>'}<button class="btn small ${eq ? '' : 'primary'}" data-act="equipAb" data-arg="${esc(n)}" ${!eq && s.equipped.length >= slots() ? 'disabled' : ''}>${eq ? 'Remove' : 'Equip'}</button></div></div>`; }).join('') : '<p class="muted">Learn ★ abilities on the Grid. Basic attacks always work.</p>'}</div>
     <div class="sechead" style="margin-top:6px"><h3>Saved builds</h3></div><div class="row" style="flex-wrap:wrap">${[0, 1, 2].map(k => `<span class="row" style="gap:4px;background:#fff;border-radius:12px;padding:4px 4px 4px 10px"><b style="font-size:13px">Build ${k + 1}</b><button class="btn small ghost" data-act="presetSave" data-arg="${k}">Save</button><button class="btn small ghost" data-act="presetLoad" data-arg="${k}" ${Array.isArray(s.presets[k]) ? '' : 'disabled'}>Load</button></span>`).join('')}</div>`;
+  } else if (sheetKind === 'family') {
+    h = familySheetHtml(+sheetArg);
   } else if (sheetKind === 'retire') {
-    const gain = legacyEarned();
-    h = `<div class="spread"><h2>Retire to a beach chair?</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><p>You have mastered ${masteredCount()} careers. Time to hand the keys to your kid, who is already rolling their eyes at you.</p><div class="card" style="display:grid;gap:6px"><div class="spread"><span>Your life title</span><b>${esc(lifeTitle())}</b></div><div class="spread"><span>Legacy points earned</span><b>+${gain}</b></div><small class="muted">Your kid starts over at "Congratulations, you exist": level 1, no skills, careers, gear, money, home or research. Achievements, heirlooms, the family album and your look carry over. Spend legacy points on heirlooms that make every future generation stronger.</small></div><button class="btn primary wide" data-act="doRetire" style="margin-top:10px">Retire and start Generation ${(s.legacy ? s.legacy.gen : 1) + 1}</button>`;
+    const gain = legacyEarned(), inh = inheritance(), g = (s.legacy ? s.legacy.gen : 1) + 1, fame = Math.round(g * 20 - 20);
+    const row = (k, v) => `<div class="inh"><span>${k}</span><b>${v}</b></div>`;
+    h = `<div class="spread"><h2>Retire to a beach chair?</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><p>You have mastered ${masteredCount()} careers. Time to hand the keys to your kid, who is already rolling their eyes at you.</p>
+    <div class="card" style="display:grid;gap:6px">${row('Your life title', esc(lifeTitle()))}${row('Legacy points earned', '+' + gain)}<small class="muted">1 per mastery, 1 per 15 levels, 1 per 3 achievements and 2 per Expert rank. Going further before you retire pays more.</small></div>
+    <div class="sechead"><h2>Your kid inherits</h2></div><div class="card" style="display:grid;gap:6px">
+     ${row('Family fame (automatic)', '+' + fame + '% XP and money')}
+     ${row('Family know-how', inh.known + ' careers: obstacles −30% composure, boss opens 15% sooner')}
+     ${row('The family home', inh.home ? homeNames[inh.home] + ' with all furniture' : 'none yet')}
+     ${row('The family pets', inh.pets ? inh.pets + (inh.pets === 1 ? ' companion' : ' companions') + ', ranks kept' : 'none yet')}
+     ${row('Family businesses', inh.nBiz ? inh.nBiz + ', at half their level' : 'none yet')}
+     ${row('Family trade', inh.trade ? 'a ' + inh.trade + ' degree from day one' : 'master careers in a family first')}
+     ${row('Bedtime stories', '+' + inh.lp + ' starting skill points')}
+     ${row('Also kept', 'achievements, heirlooms, fun facts, look')}</div>
+    <small class="muted" style="display:block;margin:8px 2px">Your kid starts at level 1 with no skills, careers, gear, money or research. Then spend your legacy points on heirlooms.</small>
+    <button class="btn primary wide" data-act="doRetire" style="margin-top:6px">Retire and start Generation ${g}</button>`;
   } else if (sheetKind === 'heirlooms') {
     const L = s.legacy || { points: 0, album: [], gen: 1 };
-    h = `<div class="spread"><h2>Heirlooms · ${L.points} legacy points</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><div class="list">${HEIRLOOMS.map(hh => { const r = legacyRank(hh[0]); return `<div class="item"><div class="body"><b>${esc(hh[1])} · ${r}/${hh[4]}</b><small>${hh[2] === 'startLP' ? '+' + hh[3] + ' starting skill points' : '+' + (hh[2] === 'crit' ? (hh[3] * 100).toFixed(0) + '% crit chance' : Math.round(hh[3] * 100) + '% ' + (hh[2] === 'research' ? 'research speed' : BONUS_TEXT[hh[2]]))} per rank</small><small class="muted" style="font-style:italic">${esc(hh[5])}</small></div><button class="btn small primary" data-act="buyHeirloom" data-arg="${hh[0]}" ${r >= hh[4] || L.points < heirloomCost(hh[0]) ? 'disabled' : ''}>${r >= hh[4] ? 'Max' : heirloomCost(hh[0]) + ' legacy'}</button></div>`; }).join('')}</div>${L.album.length ? `<div class="sechead"><h2>Family album</h2></div><div class="list">${L.album.map(a => `<div class="item"><div class="body"><b>Generation ${a.gen}: ${esc(a.title)}</b><small>Level ${a.level} · ${a.mastered} careers mastered · retired as ${esc(a.career)}</small></div></div>`).join('')}</div>` : ''}`;
+    h = `<div class="spread"><h2>Heirlooms · ${L.points} legacy points</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div>${L.gen > 1 ? `<p class="muted" style="margin-top:-4px">Generation ${L.gen} · family fame +${Math.round(familyFame() * 100)}% XP and money · family know-how on ${(L.known || []).length} careers</p>` : ''}<div class="list">${HEIRLOOMS.map(hh => { const r = legacyRank(hh[0]); return `<div class="item"><div class="body"><b>${esc(hh[1])} · ${r}/${hh[4]}</b><small>${hh[2] === 'startLP' ? '+' + hh[3] + ' starting skill points' : '+' + (hh[2] === 'crit' ? +(hh[3] * 100).toFixed(1) + '% crit chance' : Math.round(hh[3] * 100) + '% ' + (hh[2] === 'research' ? 'research speed' : BONUS_TEXT[hh[2]]))} per rank</small><small class="muted" style="font-style:italic">${esc(hh[5])}</small></div><button class="btn small primary" data-act="buyHeirloom" data-arg="${hh[0]}" ${r >= hh[4] || L.points < heirloomCost(hh[0]) ? 'disabled' : ''}>${r >= hh[4] ? 'Max' : heirloomCost(hh[0]) + ' legacy'}</button></div>`; }).join('')}</div>${L.album.length ? `<div class="sechead"><h2>Family album</h2></div><div class="list">${L.album.map(a => `<div class="item"><div class="body"><b>Generation ${a.gen}: ${esc(a.title)}</b><small>Level ${a.level} · ${a.mastered} careers mastered · retired as ${esc(a.career)}</small></div></div>`).join('')}</div>` : ''}`;
   } else if (sheetKind === 'item') {
     h = itemSheetHtml(sheetArg); if (!h) { closeSheet(); return; }
   } else if (sheetKind === 'room') {
@@ -2520,12 +3122,6 @@ function renderSheet() {
     h = `<div class="spread"><h2>Play stats</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><p class="muted" style="font-size:13px">Share this with the developer. It has your progress timeline but nothing personal.</p><textarea id="statsText" readonly style="width:100%;min-height:180px;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:12px;padding:8px">${esc(playStatsText())}</textarea><button class="btn primary" data-act="copyStats">${icon('save', 16)}Copy play stats</button>`;
   } else if (sheetKind === 'feedback') {
     h = `<div class="spread"><h2>Send feedback</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><p class="muted" style="font-size:13px">What was fun, confusing or too slow? Your play stats are attached automatically.</p><textarea id="fbText" placeholder="I loved… / I got stuck when…" style="width:100%;min-height:120px;font:14px var(--body);border:1px solid var(--line);border-radius:12px;padding:8px"></textarea><div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="copyFeedback">${icon('save', 16)}Copy feedback and stats</button>${FEEDBACK_URL ? `<a class="btn" href="${esc(FEEDBACK_URL)}" target="_blank" rel="noopener">Open feedback page</a>` : ''}</div><p class="muted" style="font-size:12px">${FEEDBACK_URL ? 'Copy, then paste it on the feedback page.' : 'Copy it and send it to the developer however you usually talk to them.'}</p>`;
-  } else if (sheetKind === 'interview' && interview) {
-    const iv = interview, c = careers[iv.career][0];
-    if (iv.step < iv.qs.length) { const q = INTERVIEW[iv.qs[iv.step]];
-      h = `<div class="spread"><h2>Job interview · ${esc(c)}</h2><button class="iconbtn" data-act="ivSkip" aria-label="Skip">${icon('close', 18)}</button></div><p class="muted" style="margin-top:-4px">Question ${iv.step + 1} of 3${iv.last ? ' · ' + esc(iv.last) : ''}</p><p style="font:600 19px/1.3 var(--display);margin:6px 0 12px">“${esc(q[0])}”</p><div class="list">${q[1].map((a, k) => `<button class="btn wide" style="justify-content:flex-start;text-align:left" data-act="ivAnswer" data-arg="${k}">${esc(a)}</button>`).join('')}</div><button class="skip" style="background:none;border:0;color:var(--muted);font-weight:800;margin-top:8px;cursor:pointer" data-act="ivSkip">Skip the interview (no bonus)</button>`;
-    } else { const sc = iv.score;
-      h = `<div class="spread"><h2>${sc === 3 ? 'Aced it. You\'re hired!' : 'You\'re hired!'}</h2></div><p>${sc === 3 ? 'They called it the best interview they have ever seen. They might have been reading from a script.' : sc ? 'It went fine. They were going to hire you anyway; the paperwork was already printed.' : 'Somehow, you got the job. Nobody knows how. Least of all you.'}</p><div class="card"><div class="spread"><span>First-day bonus in ${esc(c)}</span><b>+${Math.round(s.ivBuff.xp * 100)}% XP for 10 min</b></div></div><button class="btn primary wide" data-act="ivDone">Start work</button>`; }
   } else if (sheetKind === 'newgame') {
     h = `<div class="spread"><h2>Start the whole game over?</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><p>This erases your level, skills, careers, gear, home, companions, businesses and achievements in this browser, and you start again from "Congratulations, you exist."</p><p class="muted" style="font-size:13px">Want a backup first? Copy your save, then paste it back in with Import later.</p><div class="row" style="flex-wrap:wrap"><button class="btn" data-act="copySave">${icon('save', 16)}Copy save first</button><button class="btn primary" data-act="startOver" style="background:#9A3412;border-color:#9A3412">${ngArmed ? 'Tap again to erase everything' : 'Erase and start over'}</button></div>`;
   }
@@ -2550,7 +3146,7 @@ function showDiscovery() {
 }
 function closeDiscovery(change) {
   const i = currentDiscovery;
-  if (change && i !== null && setCareer(i)) setTimeout(() => maybeInterview(i), 50);
+  if (change && i !== null && setCareer(i)) setTimeout(() => firstDay(i), 50);
   currentDiscovery = null; $('discovery').close(); renderAll(); save(); showDiscovery();
 }
 $('discovery').addEventListener('cancel', e => { e.preventDefault(); closeDiscovery(false); });
@@ -2589,7 +3185,7 @@ const ACT = {
   trophyClose: () => dismissTrophy(),
   stage: a => { const j = +a; if (j <= s.unlocked && !isGated(s.track, j)) { s.stage = j; s.retry = 0; s.retryTarget = null; s.lossStreak = 0; resetBattle(); } },
   trackSheet: () => openSheet('track'),
-  work: a => { const i = +a; if (i && !careerOpen(i)) { notice(careers[i][0] + ' is not ready yet · ' + Math.floor(careerReadiness(i) * 100) + '% of the way there'); return; } if (setCareer(i)) { if (sheetKind === 'track') closeSheet(); maybeInterview(i); notice('Now working as ' + careers[i][0] + '. Skills, gear and stat points kept.'); if (!desktopMQ.matches && screen !== 'battle' && screen !== 'careers') setScreen('battle'); } },
+  work: a => { const i = +a; if (i && !careerOpen(i)) { notice(careers[i][0] + ' is not ready yet · ' + Math.floor(careerReadiness(i) * 100) + '% of the way there'); return; } if (setCareer(i)) { if (sheetKind === 'track') closeSheet(); firstDay(i); notice('Now working as ' + careers[i][0] + '. Skills, gear and stat points kept.'); if (!desktopMQ.matches && screen !== 'battle' && screen !== 'careers') setScreen('battle'); } },
   setTrack: a => ACT.work(a),
   attr: a => { const [k, n] = a.split(':'), want = n === 'all' ? s.sp : +n, add = Math.min(s.sp, want); if (ATTRS.some(x => x[0] === k) && add > 0) { s.attr[k] += add; s.sp -= add; const st = stats(); hp = Math.min(hp, st.h); } },
   attrReset: () => { const total = ATTRS.reduce((a, [k]) => a + s.attr[k], 0); ATTRS.forEach(([k]) => s.attr[k] = 0); s.sp += total; notice('Stat points returned: ' + total + '.'); },
@@ -2613,6 +3209,9 @@ const ACT = {
   showPath: a => { s.goalCareer = +a; goalCache.key = ''; showPath = true; setScreen('grid'); const g = nextGoal(); if (g && g.first) selectNode(g.first, true); },
   careerFilter: a => { careerFilter = a; },
   life: a => { if (({ pets: 'pets', business: 'business', training: 'training' })[a] && !lifeOpen(a)) return; if (a === 'gear' || a === 'look') { youView = a === 'gear' ? 'gear' : 'look'; setScreen('you'); return; } lifeView = a; $('scr-life').scrollTop = 0; delete sig.life; setTimeout(maybeTip, 0); },
+  famSheet: a => openSheet('family', +a),
+  famPath: a => { const F = FAMILIES[+a]; s.goalCareer = F.baseI; goalCache.key = ''; showPath = true; closeSheet(); setScreen('grid'); },
+  famWork: a => { const i = +a; if (!qualifies(careers[i])) { notice(famNeeds(i) || 'Not open yet'); return; } if (s.career === i) { closeSheet(); return; } closeSheet(); ACT.work(String(i)); },
   youTab: a => { youView = a; $('scr-you').scrollTop = 0; setTimeout(maybeTip, 0); },
   help: () => { const k = tipKey(); if (tipKeyShown === k) hideTip(); else showTip(TIPS[k] ? k : screen); },
   tipClose: () => hideTip(),
@@ -2638,9 +3237,6 @@ const ACT = {
   buyHeirloom: a => { if (buyHeirloom(a)) notice('Heirloom upgraded!'); },
   doRetire: () => { const old = lifeTitle(), lv = s.level; if (retire()) { trophyQueue = []; hideTip(); closeSheet(); for (const k in sig) delete sig[k]; goalCache.key = ''; if (MAP.nodes) Object.values(MAP.nodes).forEach(r => r.cls = ''); MAP.edges.forEach(e => e.cls = ''); log('Generation ' + s.legacy.gen + ' begins. Your parent, ' + old + ', retired at level ' + lv + '.'); setScreen('battle'); renderAll(); save(); openSheet('heirlooms'); } },
   traitInfo: () => { const e = curEnemy(), m = mechanic(e, curMechIndex()); notice(TRAITS[m][0] + ': ' + TRAITS[m][1] + ' Counter: ' + TRAITS[m][2]); },
-  ivAnswer: a => interviewAnswer(+a),
-  ivDone: () => { interview = null; closeSheet(); },
-  ivSkip: () => { if (interview) { s.interviewed.push(interview.career); interview = null; closeSheet(); } },
   equipItem: a => { const it = bagItem(+a); if (it) { s.equip[items[it.b][5]] = it.u; gearVer++; notice('Equipped ' + items[it.b][0] + '.'); } },
   salvageItem: a => { const v = salvageItem(+a); if (v) { notice('Salvaged for ' + v + ' parts.'); if (sheetKind === 'item') closeSheet(); } },
   salvageWorse: () => { let n = 0, v = 0; for (const it of [...s.bag]) { const cur = bagItem(s.equip[items[it.b][5]]); if (cur && cur !== it && itemScore(it) <= itemScore(cur)) { v += salvageItem(it.u); n++; } } notice('Salvaged ' + n + ' items for ' + v + ' parts.'); },
