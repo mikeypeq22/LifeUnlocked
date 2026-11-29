@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F6F1E6">
-<title>Life, Unlocked • v0.20</title>
+<title>Life, Unlocked • v0.21</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -88,7 +88,7 @@ nav.tabs{flex:none;order:3;display:grid;grid-template-columns:repeat(6,minmax(0,
 .scene .floor{position:absolute;left:0;right:0;bottom:0;height:30%;background:#C9DCCF}
 .scene .backdrop{position:absolute;inset:0}.scene .backdrop svg{width:100%;height:100%}
 .fighter.pet{left:calc(8% + min(28vw,118px) - 14px);bottom:22px}.fighter.pet svg{width:54px;height:auto}
-.foestats{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:11px;font-weight:800;color:var(--coral-ink);margin-top:4px;white-space:nowrap}.foestats svg{flex:none}
+.foestats{display:flex;flex-wrap:wrap;align-items:center;gap:4px;justify-content:flex-end;font-size:11px;font-weight:800;color:var(--coral-ink);margin-top:4px}.fsrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px;flex-basis:100%;min-width:0}.foestats svg{flex:none}
 .fxn.crit{color:#B4442A;font-size:18px;font-weight:700}.fxn.crit.big{font-size:26px}
 .youtop{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:12px;margin-top:4px}
 .totals{flex:1 1 170px;display:grid;gap:10px;min-width:0}.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.big3>div{background:var(--bg);border-radius:12px;padding:8px}.big3 span{display:block;font-size:11px;font-weight:800;color:var(--muted)}.big3 b{font:600 18px var(--display)}
@@ -98,7 +98,7 @@ nav.tabs{flex:none;order:3;display:grid;grid-template-columns:repeat(6,minmax(0,
 .scene[data-region='1'] {background:#E4E3F1}.scene[data-region='1'] .floor{background:#D3D1E6}
 .scene[data-region='2'] {background:#F3E6D3}.scene[data-region='2'] .floor{background:#E7D3B7}
 .scene[data-region='3'] {background:#E1E9F2}.scene[data-region='3'] .floor{background:#CBD7E6}
-.bars{position:absolute;left:14px;right:14px;top:12px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bars{position:absolute;left:14px;right:14px;top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.bars>div{min-width:0}
 .barlab{display:flex;justify-content:space-between;font-size:12px;font-weight:800;gap:4px}
 .bar{height:10px;border-radius:6px;background:#fff;margin-top:4px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:6px;background:var(--good);transition:width .25s}
@@ -292,12 +292,16 @@ details.card[open] summary{margin-bottom:8px}
 .inh{display:grid;gap:1px;font-size:14px}.inh span{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.inh+.inh{border-top:1px solid var(--line);padding-top:6px}
 .region.fam{border-color:var(--fc)}.region.dim{opacity:.55}.rsep{align-self:center;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:0 4px 0 8px;white-space:nowrap}
 .nd.hubnode .mk{font-size:34px}.nd.hubnode .b{stroke-width:6}.nd.ranklock .b{opacity:.45}.nd.ranklock .mk{opacity:.5}
-.gtype{position:absolute;bottom:15px;left:4px;font-size:13px;line-height:1}.typechip{margin-top:4px;border:1.5px solid var(--line);background:#FFFDF8;border-radius:999px;padding:2px 9px;font:800 11.5px/1.4 var(--body);color:var(--ink2);cursor:pointer}
+.gtype{position:absolute;bottom:15px;left:4px;font-size:13px;line-height:1}.typechip{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;margin:-2px 0 0;padding:0 7px !important;border:1.5px solid var(--line);background:#FFFDF8;border-radius:999px;padding:2px 9px;font:800 11.5px/1.4 var(--body);color:var(--ink2);cursor:pointer}
 .typeloop{display:grid;grid-template-columns:1fr 1fr;gap:6px}.typeloop span{background:#FFFDF8;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-weight:800;font-size:13px}.typeloop small{color:var(--muted);font-weight:700}
 .buffs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.buffs:empty{display:none}.buff{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;background:#E3F1EE;color:#1F5C55}.buff.neg{background:#FBE7DF;color:#9A3412}
 .evtpill{border:0;border-radius:999px;padding:5px 12px;background:#F2C14E;color:#5A3A05;font:800 13px/1.2 var(--body);display:inline-flex;gap:6px;align-items:center;cursor:pointer;animation:luckyPulse 1.6s ease-in-out infinite}
 .evtchoices{display:grid;gap:10px}.evtchoice{display:grid;gap:6px;text-align:left;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:#FFFDF8;font:inherit;color:inherit;cursor:pointer}.evtchoice b{font-size:15px}.evtchoice span{display:flex;flex-wrap:wrap;gap:6px}.evtchoice i{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:#E3F1EE;color:#1F5C55}.evtchoice i.neg{background:#FBE7DF;color:#9A3412}
 @media (prefers-reduced-motion:reduce){.evtpill{animation:none}}
+.season{border-left:0;box-shadow:inset 0 0 0 2px var(--sc)}.season small{display:block;margin-top:4px;line-height:1.4}
+.person{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}.pface{font-size:34px;line-height:1;width:44px;text-align:center;flex:none}.pbody{flex:1;min-width:0;display:grid;gap:4px}
+.dprof{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:inherit;cursor:pointer;border:2px solid var(--line)}.dprof small{display:block;color:var(--muted);font-weight:700}
+.chal{display:grid;gap:2px;text-align:left;font:inherit;color:inherit;cursor:pointer;border:2px solid var(--line)}.chal.on{border-color:var(--teal);background:#E3F1EE}.chal small{color:var(--muted);font-weight:700}
 .famgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .famcard{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:#FFFDF8;border:2px solid var(--fc);text-align:left;cursor:pointer;position:relative;min-height:64px;font:inherit;color:inherit}
 .famcard.off{border-color:var(--line);background:#F6F1E7}.famcard.off .famemo{filter:grayscale(.7);opacity:.7}
@@ -460,7 +464,7 @@ dialog::backdrop{background:#1F474466}
         <div class="backdrop" id="backdrop"></div><div class="floor"></div>
         <div class="bars">
           <div><div class="barlab"><span>Composure</span><span id="hpText"></span></div><div class="bar me" id="hpWrap"><i class="trail" id="hpTrail"></i><i id="hpBar"></i></div></div>
-          <div><div class="barlab"><span>Obstacle</span><span id="enemyText"></span></div><div class="bar foe" id="enemyWrap"><i class="trail" id="enemyTrail"></i><i id="enemyBar"></i></div><div class="foestats" id="foeStats"></div></div>
+          <div><div class="barlab"><span id="foeType">Obstacle</span><span id="enemyText"></span></div><div class="bar foe" id="enemyWrap"><i class="trail" id="enemyTrail"></i><i id="enemyBar"></i></div><div class="foestats" id="foeStats"></div></div>
         </div>
         <div class="mech" id="mech" data-act="traitInfo" role="button" tabindex="0" style="cursor:pointer"></div>
         <div class="tools"><button class="mini" id="autoBtn" data-act="auto" aria-pressed="true" title="Auto advance">Auto</button><button class="mini" id="pauseBtn" data-act="pause" aria-label="Pause"></button></div>
@@ -1123,6 +1127,111 @@ const LIFE_EVENTS=[
 ['Self-Checkout: "Unexpected Item"','There is no unexpected item. There never was.',['Fight the machine',[['pPct',.1,600],['hpPct',-.05,600]],'You won. Probably. The machine says otherwise.'],['Get a human to help',[['hpPct',.1,600],['speed',-.05,600]],'The human pressed one button. Humbling.']],
 ['A Neighbor Offers Gardening Advice','You did not ask. They are already explaining compost.',['Listen politely',[['xp',.1,900]],'Your tomatoes have never been better.'],['Pretend to take a call',[['speed',.1,300],['hpPct',-.05,300]],'They saw you. They know.']]];
 achievements.push(ach('Life Happens','Battles','Answer 10 life events.',s=>(s.stats||{}).events||0,10),ach('Chaos Magnet','Battles','Answer 50 life events.',s=>(s.stats||{}).events||0,50));
+// ---------------- v0.21: seasonal careers (only open during their season) and Heritage branches (generation 2+) ----------------
+const SEASONS=[['Winter','❄️','#7FA8C9','+10% composure',{hpPct:.1}],['Spring','🌷','#8CC084','+10% XP',{xp:.1}],['Summer','☀️','#E8B24A','+10% money',{money:.1}],['Fall','🍂','#D98A4E','+15% parts',{parts:.15}]];
+const SEASONAL={};
+[
+['Ski Instructor','⛷️',30,['Coordination'],5,2,0,'The Bunny Slope Pileup|The Frozen Goggles|The Lost Ski Pole|The Chairlift Stall|The Avalanche Drill|The Black Diamond Run','The Tangled Boot Strap|The Icy Lift Line|The Runaway Snowboard','Has said "pizza, then french fries" 10,000 times.','Ski School'],
+['Snowplow Driver','🚜',28,['Common Sense'],5,2,0,'The Overnight Blizzard|The Buried Car|The Icy Hill|The Snowbank Wall|The School Closing Call|The Record Snowfall','The Frozen Windshield|The Stuck Wiper|The Salt Shortage','Is a hero at 4 a.m. and a villain at 7 a.m. for blocking your driveway.','Snow Removal Co.'],
+['Florist','💐',30,['Gardening'],5,2,1,'The Wilted Delivery|The Allergy Customer|The Mother\'s Day Rush|The Thorny Bouquet|The Petal Shortage|The Grand Wedding Arch','The Dropped Vase|The Tangled Ribbon Spool|The Leaky Water Bucket','Can tell you the meaning of every flower. Most mean "sorry".','Flower Shop'],
+['Spring Cleaning Pro','🧽',28,['Organization'],5,2,1,'The Junk Drawer|The Dust Bunny Army|The Overstuffed Closet|The Garage of Doom|The Sentimental Clutter|The Whole-House Refresh','The Empty Spray Bottle|The Tangled Vacuum Cord|The Lost Sock Pile','Has never once said "I might need that someday".','Tidy Home Services'],
+['Ice Cream Truck Driver','🍦',30,['Cooking'],5,2,2,'The Melting Freezer|The Song Stuck on Loop|The Exact-Change Kid|The Sprinkle Shortage|The Neighborhood Chase|The Heat Wave Rush','The Sticky Scoop|The Broken Cone Box|The Brain Freeze','Their jingle plays in your nightmares and your best dreams.','Ice Cream Fleet'],
+['Camp Counselor','⛺',28,['Patience'],5,2,2,'The Homesick Camper|The Canoe Tip|The Campfire Song Request|The Mystery Rash Check|The Color War|The Final Night Bonfire','The Soggy Sleeping Bag|The Mosquito Cloud|The Burnt Marshmallow','Can start a campfire and a sing-along with one match.','Summer Camp'],
+['Pumpkin Farmer','🎃',30,['Animal Care'],5,2,3,'The Vine Borer|The Lopsided Pumpkin|The Hay Ride Jam|The Corn Maze Lost Kid|The Early Frost Warning|The Giant Pumpkin Weigh-Off','The Muddy Wheelbarrow|The Dull Carving Knife|The Escaped Scarecrow','Can tell a carving pumpkin from a pie pumpkin by the knock.','Pumpkin Patch'],
+['Haunted House Actor','👻',28,['Improvisation'],5,2,3,'The Brave Teenager|The Giggling Ghoul|The Jammed Fog Machine|The Screaming Toddler|The Lights-On Mishap|The Halloween Night Line','The Itchy Wig|The Squeaky Coffin Lid|The Lost Fake Teeth','Has scared 10,000 people and apologized to all of them.','Haunted Attraction']
+].forEach(([name,emoji,pay,reqs,power,tier,season,enc,prac,joke,biz])=>{const index=careers.length;careers.push([name,emoji,pay,reqs,power]);careerTierOf[index]=tier;SEASONAL[index]=season;tracks.push(enc.split('|'));PRACTICE_MORE.push(prac.split('|'));jokes.push(joke);businessNames.push(biz);});
+// Heritage branches: [family key, specialty, deep, trait, spec emoji, deep emoji, spec enemies, deep enemies, spec practice, deep practice, spec joke, deep joke, spec biz, deep biz]
+const HERITAGE=[
+['science','Family Inventor','Legendary Inventor','burst','🛠️','💡','The Patent Paperwork|The Exploding Prototype|The Garage Lab Fire Drill|The Skeptical Investor|The Missing Gear|The Science Fair Comeback','The Rival Inventor|The Reverse-Engineered Copy|The Patent Lawsuit|The Factory Scale-Up|The World Expo|The Invention of the Century','The Bent Screwdriver|The Burnt-Out Bulb|The Coffee-Stained Blueprint','The Lost Prototype Notes|The Stripped Gear|The Leaky Solder','Has a drawer of 400 inventions. Three work.','Has patented a better mousetrap. The mice are impressed.','Tinker Workshop','Invention Lab'],
+['tech','Retro Computer Restorer','Digital Archivist','shield','🖥️','💾','The Floppy Disk Error|The Dusty Motherboard|The CRT Flicker|The Missing Driver|The Dial-Up Screech|The 1984 Boot Screen','The Corrupted Archive|The Obsolete File Format|The Bit Rot|The Server Migration Marathon|The Lost Website|The Internet Time Capsule','The Sticky Ball Mouse|The Cracked Cartridge|The Lost Manual','The Unlabeled Backup Tape|The Dead Hard Drive|The Missing Checksum','Still has a working computer from 1983. It runs one game.','Has backed up the internet. Twice.','Retro Repair Shop','Digital Museum'],
+['business','Main Street Shopkeeper','Hometown Dynasty','enraged','🏪','🏬','The Big-Box Store Opening|The Rainy Sidewalk Sale|The Broken Cash Register|The Supplier Price Hike|The Holiday Window Display|The Shop\'s 50th Anniversary','The Franchise Offer|The Family Feud Board Meeting|The Expansion Gamble|The Town Rezoning|The Succession Plan|The Century-Old Brand','The Jingling Door Bell|The Faded Awning|The Lost Shop Keys','The Dusty Ledger|The Missing Family Recipe Card|The Stuck Vault Door','Knows every customer\'s dog by name.','Owns half of Main Street and still sweeps the sidewalk.','General Store','Family Holdings'],
+['trades','Village Blacksmith','Master Bladesmith','armored','⚒️','🗡️','The Cold Forge|The Cracked Anvil|The Horseshoe Rush|The Bent Hinge Order|The Coal Shortage|The Town Fair Demo','The Damascus Pattern|The Quench Crack|The Museum Commission|The Rival Smith|The Ancient Technique|The Masterwork Blade','The Rusty Tongs|The Singed Apron|The Leaky Bellows','The Warped Billet|The Dull Grindstone|The Lost Maker\'s Mark','Can fix anything metal. Will tell you a story while doing it.','Their swords hang in museums. Their butter knives are legendary.','Forge','Bladesmith Studio'],
+['food','Grandma\'s Recipe Keeper','Heritage Chef','regenerate','👵','🍲','The Missing Measurement|The "Pinch of This"|The Secret Ingredient|The Holiday Feast Rush|The Burnt Family Pie|The Sunday Dinner','The Food Critic\'s Grandma|The Lost Regional Dish|The Cookbook Deal|The Cooking Show Pilot|The Heritage Food Festival|The Recipe Passed Down Forever','The Stained Recipe Card|The Chipped Mixing Bowl|The Lost Rolling Pin','The Faded Handwriting|The Cracked Cast-Iron Pan|The Missing Spice Jar','Measures ingredients "until your ancestors tell you to stop".','Has turned Grandma\'s soup into a national treasure.','Family Kitchen','Heritage Restaurant'],
+['health','Country Doctor','Town Healer','draining','🩺','🏡','The House Call in the Rain|The Farm Accident|The Midnight Baby Delivery|The Flu Across Town|The Long Drive|The Whole Town\'s Check-Up','The Rural Clinic Funding|The Generations of Patients|The Medical Mystery|The Storm-Cut-Off Town|The Clinic Expansion|The Town Hero Parade','The Muddy Doctor\'s Bag|The Flat Farm Truck Tire|The Lost House Key','The Faded Patient Files|The Old Stethoscope|The Missing Phone Line','Has delivered half the town and knows all their middle names.','The whole town calls them when the vending machine breaks.','Country Clinic','Community Hospital'],
+['arts','Family Portrait Painter','Court Painter','evasive','🖌️','👑','The Fidgety Toddler|The Uncooperative Cat|The Unflattering Nose|The Grandpa Who Won\'t Smile|The Drying Oil Paint|The Hundred-Person Portrait','The Royal Sitting|The Demanding Duke|The Gilded Frame|The Palace Lighting|The Rival Court Artist|The Coronation Portrait','The Smeared Palette|The Crooked Easel|The Lost Sable Brush','The Cracked Varnish|The Missing Gold Leaf|The Torn Canvas','Has painted every family in town, including the dogs.','Paints royalty. Still asks them to hold still.','Portrait Studio','Royal Atelier'],
+['entertain','Circus Performer','Ringmaster','burst','🤹','🎪','The Dropped Juggling Pin|The Wobbly Stilts|The Tightrope Wind|The Clown Car Jam|The Lion\'s Bad Mood|The Big Top Premiere','The Tent in the Storm|The Missing Trapeze Artist|The Ticket Booth Line|The Rival Circus|The Grand Parade|The Greatest Show','The Deflated Balloon Animal|The Squeaky Clown Shoe|The Tangled Juggling Ribbon','The Torn Tent Flap|The Lost Top Hat|The Broken Spotlight','Can juggle four things, including your attention.','Runs three rings at once and never loses track.','Circus School','Traveling Circus']];
+HERITAGE.forEach(h=>{ for (const k of [0,1]) { const index=careers.length; careers.push([h[1+k], h[4+k], k?84:38, [], k?12:6]); careerTierOf[index]=k?4:2; tracks.push(h[6+k].split('|')); PRACTICE_MORE.push(h[8+k].split('|')); jokes.push(h[10+k]); businessNames.push(h[12+k]); } });
+HERITAGE.forEach(h=>{ const f=FAMILIES.findIndex(F=>F.key===h[0]), F=FAMILIES[f], si=careers.findIndex(c=>c[0]===h[1]), di=careers.findIndex(c=>c[0]===h[2]);
+  (F.heritage ||= []).push([si,di,h[3]]); F.all.push(si,di);
+  FAM_NODE[si]={f,role:'spec',parents:[F.baseI],trait:h[3],branch:F.branches.length,heritage:true}; FAM_NODE[di]={f,role:'deep',parents:[si],trait:h[3],branch:F.branches.length,heritage:true};
+  careers[si][3]=[...F.degree]; careers[di][3]=[...F.degree]; });
+Object.assign(FACTS,{
+'Ski Instructor':'The oldest known skis, found in Russia, are about 8,000 years old.',
+'Snowplow Driver':'No two snowflakes are likely to be exactly alike, but they almost all have six sides.',
+'Florist':'Tulips were once so valuable in the 1600s Netherlands that single bulbs sold for more than a house.',
+'Spring Cleaning Pro':'The first powered vacuum cleaner, built by Hubert Cecil Booth in 1901, was so big it was pulled by horses.',
+'Ice Cream Truck Driver':'It takes about 50 licks to finish a single scoop of ice cream, according to one popular estimate.',
+'Camp Counselor':'The first known organized summer camp in the US, the Gunnery Camp, started in Connecticut in 1861.',
+'Pumpkin Farmer':'The heaviest pumpkin on record weighed over 1,200 kg (2,700 lb).',
+'Haunted House Actor':'Jack-o\'-lanterns were originally carved from turnips in Ireland and Scotland.',
+'Family Inventor':'The microwave oven was invented after engineer Percy Spencer noticed radar equipment melted a candy bar in his pocket.',
+'Legendary Inventor':'Thomas Edison held 1,093 US patents.',
+'Retro Computer Restorer':'The Apollo Guidance Computer that helped land on the Moon had about 4 KB of RAM.',
+'Digital Archivist':'The Internet Archive\'s Wayback Machine has saved hundreds of billions of web pages.',
+'Main Street Shopkeeper':'The first known shop sign advertising goods dates to ancient Rome, where shops painted signs on walls.',
+'Hometown Dynasty':'Some of the world\'s oldest family businesses, like Japan\'s Hōshi Ryokan, have been run by the same family for over 1,300 years.',
+'Village Blacksmith':'Iron horseshoes have been used for about 2,000 years.',
+'Master Bladesmith':'Damascus steel was famous for its wavy patterns, and the exact original method was lost for centuries.',
+'Grandma\'s Recipe Keeper':'The oldest known written recipes, on Babylonian clay tablets, are around 3,700 years old.',
+'Heritage Chef':'Neapolitan pizza-making is listed by UNESCO as Intangible Cultural Heritage.',
+'Country Doctor':'Doctors\' house calls were common until the mid-1900s. In 1930, about 40% of US doctor visits happened at home.',
+'Town Healer':'Hippocrates, the "father of medicine", taught that doctors should first do no harm.',
+'Family Portrait Painter':'Before photography, painted miniature portraits were carried like wallet photos.',
+'Court Painter':'Diego Velázquez painted Las Meninas in 1656, including himself painting the royal family.',
+'Circus Performer':'The modern circus is credited to Philip Astley, who opened a riding show in a ring in London in 1768.',
+'Ringmaster':'Circus rings are traditionally 13 meters (42 feet) across, a size that suits horses galloping in circles.'});
+// ---------------- v0.21: people (friends, partner, kids) ----------------
+// friends: [name, emoji, bio, family key]  each bond level = +1% impact while you work in that family
+const FRIENDS=[['Priya','👩‍🔬','Explains everything with a whiteboard, even dinner plans.','science'],['Marcus','🧑‍🍳','Brings soup to every crisis. Every one.','food'],['Jo','🧗','Has never taken an elevator in their life.','sports'],['Dev','👨‍💻','Fixes your Wi-Fi and judges your passwords.','tech'],['Rosa','🎨','Paints on anything. Including your car, once.','arts'],['Sam','🔧','Owns every tool and lends none of them.','trades'],['Lena','📚','Has read every book you mention. Twice.','education'],['Ike','🐕','Is always walking at least three dogs.','nature'],['Nadia','🩺','Diagnoses strangers on the bus, silently.','health'],['Theo','🎤','Turns every dinner into an open mic night.','entertain'],['June','💼','Has a spreadsheet for her spreadsheets.','business'],['Omar','🏛️','Knows the name of every council member.','civic']];
+// partners: [name, emoji, dating profile]  bond = +1% XP and +1% money per level
+const PARTNERS=[['Alex','🧑','Loves long walks to the fridge and short walks to the couch.'],['Morgan','👩','Will fight you for the last dumpling. Will also share it.'],['Riley','🧔','Has a sourdough starter with its own name. And birthday.'],['Casey','👱','Knows every word of every musical. Will sing them.'],['Jordan','🧑‍🦱','Collects houseplants and very specific opinions about them.'],['Taylor','👩‍🦰','Plans vacations in spreadsheets. With tabs.']];
+const KID_NAMES=['Mia','Leo','Ava','Noah','Zoe','Eli','Ivy','Max','Ruby','Finn','Luna','Sami'];
+// ---------------- v0.21: Legacy grid (bought with legacy points; kept by every generation) ----------------
+// [id, name, cost, req, x, y, effect: {bonusKey: value} or {start: {...}}, desc]
+const LEGACY_NODES=[
+['leg-root','Family Roots',0,[],0,0,{},'Where every generation starts.'],
+['leg-xp1','Bedtime Stories',3,['leg-root'],-150,-90,{xp:.1},'+10% XP for every generation.'],
+['leg-money1','Piggy Bank',3,['leg-root'],150,-90,{money:.1},'+10% money for every generation.'],
+['leg-p1','Family Grit',3,['leg-root'],-150,90,{pPct:.05},'+5% impact for every generation.'],
+['leg-h1','Family Hugs',3,['leg-root'],150,90,{hpPct:.05},'+5% composure for every generation.'],
+['leg-start1','Trust Fund',4,['leg-money1'],280,-180,{start:{money:5000}},'Each new generation starts with $5,000.'],
+['leg-start2','Inheritance',8,['leg-start1'],400,-280,{start:{money:100000}},'Each new generation starts with $100,000 more.'],
+['leg-away1','Long Naps',4,['leg-h1'],280,180,{away:2},'+2 hours of time-away progress.'],
+['leg-away2','Family Vacation',8,['leg-away1'],400,280,{away:4},'+4 more hours of time-away progress.'],
+['leg-lp1','Head of the Class',5,['leg-xp1'],-280,-180,{start:{lp:5}},'+5 starting skill points each generation.'],
+['leg-lp2','Family Tutors',10,['leg-lp1'],-400,-280,{start:{lp:10}},'+10 more starting skill points.'],
+['leg-slot','Extra Hands',10,['leg-p1'],-280,180,{slots:1},'+1 ability slot.'],
+['leg-crit','Lucky Genes',6,['leg-slot'],-400,280,{crit:.03},'+3% crit chance.'],
+['leg-xp2','Family Wisdom',8,['leg-xp1','leg-money1'],0,-200,{xp:.2},'+20% more XP.'],
+['leg-money2','Family Fortune',8,['leg-xp2'],0,-330,{money:.2},'+20% more money.'],
+['leg-r','Library Card for Life',6,['leg-p1','leg-h1'],0,200,{rslots:1,research:.15},'+1 research slot and +15% research speed.'],
+['leg-p2','Family Legend',10,['leg-r'],0,330,{pPct:.1,hpPct:.1},'+10% impact and composure.'],
+['leg-trade','Family Trade+',8,['leg-money2'],0,-460,{start:{trade2:1}},'Your family trade degree starts at Associate.'],
+['leg-heir','Gifted Heir',8,['leg-p2'],0,460,{heir:.5},'Your heir\'s talent is 50% stronger.'],
+['leg-parts','Garage Full of Stuff',4,['leg-start1'],520,-160,{parts:.2,start:{parts:300}},'+20% parts and 300 starting parts.'],
+['leg-gear','Hand-Me-Downs',5,['leg-away1'],520,160,{gear:.15},'+15% gear stats.'],
+['leg-loot','Treasure Map',6,['leg-lp1'],-520,-160,{loot:.15},'+15% gear drops.'],
+['leg-speed','Fast Family',6,['leg-crit'],-520,160,{speed:.1},'+10% attack speed.']];
+// ---------------- v0.21: holidays (real calendar) and generation challenges ----------------
+// [name, emoji, start [month, day], end [month, day], bonus text]  months are 1-12
+const HOLIDAYS=[['New Year','🎆',[12,31],[1,2]],['Valentine\'s Day','💝',[2,13],[2,15]],['Halloween','🎃',[10,29],[11,1]],['Thanksgiving','🦃',null,null],['Winter Holidays','🎁',[12,20],[12,26]]];
+const HOLIDAY_EVENTS={
+'New Year':['The Resolution List','You wrote 47 resolutions. It is January 1st, 2 p.m.',['Keep one, seriously',[['xp',.2,900]],'You kept it for a whole day. Progress!'],['Resolve to rest',[['hpPct',.2,900],['speed',-.1,600]],'Your best resolution yet.']],
+'Valentine\'s Day':['The Heart-Shaped Everything','The store is 90% chocolate hearts now.',['Buy chocolates for everyone',[['cash',-3],['hpPct',.15,900]],'Everyone loves you. Temporarily.'],['Wait for the day-after sale',[['cash',2]],'Half price. Twice the chocolate.']],
+'Halloween':['The Costume Emergency','The party is in an hour. You are dressed as… a person in a sheet?',['Go as a ghost, proudly',[['crit',.04,900]],'Classic. Effortless. Spooky.'],['Raid the closet for a masterpiece',[['cash',-2],['pPct',.15,900]],'You won best costume. With a lampshade.']],
+'Thanksgiving':['Who Brings the Pie?','The family group chat has gone quiet. Very quiet.',['Bake three pies',[['cash',-3],['xp',.2,900]],'You are the family hero this year.'],['Bring store-bought and lie',[['money',.1,900],['hpPct',-.05,600]],'Nobody knows. Grandma knows.']],
+'Winter Holidays':['The Gift Exchange','You drew your boss in the gift exchange. Budget: $20.',['Get them something thoughtful',[['cash',-2],['money',.15,900]],'They loved it. A raise may be coming.'],['Gift them a fruitcake',[['hpPct',.1,600]],'The fruitcake will be passed on. As tradition demands.']]};
+// [key, name, description, legacy multiplier]
+const CHALLENGES=[['thrifty','Thrifty Generation','Income is halved this whole generation.',1.5],['speedrun','Speedrun','Retire within 12 hours of play.',1.5],['lonewolf','Lone Wolf','No companions and no people this generation.',1.25],['noshortcuts','No Shortcuts','No night classes and no research this generation.',1.25]];
+achievements.push(
+ ach('In Season','Careers','Master a seasonal career.',s=>Object.keys(SEASONAL).filter(i=>s.progress[i]?.mastered).length,1),
+ ach('All Year Round','Careers','Master all 8 seasonal careers.',s=>Object.keys(SEASONAL).filter(i=>s.progress[i]?.mastered).length,8),
+ ach('Best Friends Forever','You','Reach bond 10 with a friend.',s=>Math.max(0,...(s.people?.friends||[]).map(p=>p.bond)),10),
+ ach('Tying the Knot','You','Get married.',s=>s.people?.married?1:0,1),
+ ach('Full House','You','Have three kids.',s=>(s.people?.kids||[]).length,3),
+ ach('Old Money','You','Own 10 nodes on the Legacy grid.',s=>(s.legacy?.tree||[]).length-1,10),
+ ach('Challenge Accepted','You','Retire after completing a generation challenge.',s=>(s.legacy?.album||[]).filter(g=>g.challenge).length,1));
+achievements[achievements.findIndex(a=>a[0]==='The Whole Résumé')]=ach('The Whole Résumé','Careers','Master every career.',mastered_(),careers.length-1);
 
 // ======================================================================
 //  v0.16 systems: gear 2.0, bonuses, research, grid variety, traits,
@@ -1238,9 +1347,9 @@ const researchLevel = k => (s.research && s.research[k]) || 0;
 const research = bonusKey => RESEARCH.reduce((v, r) => r[2] === bonusKey ? v + researchLevel(r[0]) * r[3] : v, 0);
 const researchCost = k => Math.round(BAL.resCost * Math.pow(BAL.resCostG, researchLevel(k)));
 const researchTime = k => Math.round(BAL.resTime * Math.pow(BAL.resTimeG, researchLevel(k)) / researchSpeed());
-const researchSpeed = () => 1 + legacyBonus('research') + .1 * placedIn(3).length + (owned(byName['Research Methods']) ? .15 : 0) + (owned(byName['Accelerated Learning']) ? .15 : 0);
+const researchSpeed = () => 1 + legacyBonus('research') + legacyTree('research') + .1 * placedIn(3).length + (owned(byName['Research Methods']) ? .15 : 0) + (owned(byName['Accelerated Learning']) ? .15 : 0);
 const researchSlots = () => 1 + Math.round(bonus('rslots'));
-const libraryOpen = () => s.rooms.includes(3);
+const libraryOpen = () => s.rooms.includes(3) && s.challenge !== 'noshortcuts';
 function startResearch(k) {
   const r = RESEARCH.find(x => x[0] === k); if (!r || !libraryOpen() || researchLevel(k) >= r[4] || s.rActive.some(a => a.k === k) || s.rActive.length >= researchSlots()) return false;
   const c = researchCost(k); if (s.money < c) return false;
@@ -1312,6 +1421,10 @@ function bonus(k) {
     for (const h of HEIRLOOMS) if (h[2] !== 'startLP' && h[2] !== 'research') add(h[2], legacyRank(h[0]) * h[3]);
     add('xp', familyFame()); add('money', familyFame());
     for (const bf of s.buffs || []) if (bf.until > s.lifeClock) add(bf.k, bf.v);
+    for (const [kk, x] of Object.entries(SEASONS[seasonNow()][4])) add(kk, x);
+    if (holidayNow()) add('money', .2);
+    peopleBonus(add);
+    if (s.legacy) for (const id of s.legacy.tree || []) { const n = nodeById[id]; if (n && n.fx) for (const [kk, x] of Object.entries(n.fx)) if (typeof x === 'number' && kk !== 'heir' && kk !== 'research') add(kk, x); }
     bonusMemo = { t: key, v };
   }
   return bonusMemo.v[k] || 0;
@@ -1340,7 +1453,7 @@ const interviewXP = () => s.ivBuff && s.ivBuff.career === s.track && s.lifeClock
 
 // ---------- v0.17: night classes (buy skill points with money) ----------
 const courseCost = () => Math.round(400 * Math.pow(1.2, s.courses || 0));
-function takeCourse() { const c = courseCost(); if (s.money < c) return false; s.money -= c; s.courses = (s.courses || 0) + 1; s.lp++; return true; }
+function takeCourse() { const c = courseCost(); if (s.money < c || s.challenge === 'noshortcuts') return false; s.money -= c; s.courses = (s.courses || 0) + 1; s.lp++; return true; }
 
 // ---------- v0.17: Expert rematches past mastery (Expert I-V) ----------
 const expertRank = t => (s.progress[t] && s.progress[t].erank) || 0;
@@ -1375,11 +1488,16 @@ function retire() {
   const inherit = inheritance();
   const keep = { achievements: s.achievements, legacy: s.legacy || { points: 0, perks: {}, gen: 1, album: [], known: [] }, tipsSeen: s.tipsSeen, look: s.look, stats: s.stats, weekly: s.weekly, autoNext: s.autoNext, factsSeen: s.factsSeen, discovered: s.discovered,
     home: s.home, rooms: s.rooms, furniture: s.furniture, decor: s.decor, collectedFurniture: s.collectedFurniture, collectedGear: s.collectedGear, pets: s.pets, activePet: s.activePet, businesses: inherit.businesses };
-  const L = keep.legacy; L.known ||= []; L.points += legacyEarned(); L.album.push({ gen: L.gen, title: lifeTitle(), level: s.level, mastered: masteredCount(), career: careers[s.career][0], played: Math.round(s.playTime) }); L.gen++;
+  const L = keep.legacy; L.known ||= []; L.tree ||= []; const ch = s.challenge && challengeDone() ? CHALLENGES.find(c => c[0] === s.challenge) : null, heir = s.challenge === 'lonewolf' ? null : heirOf();
+  L.points += Math.round(legacyEarned() * (ch ? ch[3] : 1) + (heir ? heir.bond * 2 * (1 + legacyTree('heir')) : 0));
+  L.album.push({ gen: L.gen, title: lifeTitle(), level: s.level, mastered: masteredCount(), career: careers[s.career][0], played: Math.round(s.playTime), challenge: ch ? ch[1] : null, heir: heir ? heir.name : null, partner: s.people?.partner ? PARTNERS[s.people.partner.n][0] : null }); L.gen++;
+  L.heirFam = heir ? heir.fam : null; L.heirName = heir ? heir.name : null;
   for (const i in s.progress) if (+i && s.progress[i].mastered && !L.known.includes(+i)) L.known.push(+i);
   const trade = FAMILIES.map((F, f) => [famMastered(f) * 10 + degreeRank(f), f]).sort((a, b) => b[0] - a[0])[0];
   if (trade && trade[0] > 0) L.trade = trade[1];
-  s = fresh(); Object.assign(s, keep); s.degrees = {}; s.tut = -1; s.lifeSeen = []; s.prevCareer = 0; s.lp += legacyBonus('startLP') + s.achievements.length; s.legacyTotal = L.points;
+  const nextChallenge = s.nextChallenge || null;
+  s = fresh(); Object.assign(s, keep); s.degrees = {}; s.challenge = nextChallenge; s.genStart = s.playTime; if (nextChallenge === 'lonewolf') s.activePet = null;
+  s.money += legacyStart('money'); s.lp += legacyStart('lp'); s.parts += legacyStart('parts'); s.tut = -1; s.lifeSeen = []; s.prevCareer = 0; s.lp += legacyBonus('startLP') + s.achievements.length; s.legacyTotal = L.points;
   setTrack(0); resetBattle(); return true;
 }
 // what the kid inherits (shown on the retire sheet before you commit)
@@ -1406,30 +1524,32 @@ function weeklyCheck() { const st = weeklyState(); if (!st.done && st.prog >= st
 
 // ---------- v0.19: career families (degrees, specialties, capstones) ----------
 const famOf = i => FAM_NODE[i] ? FAM_NODE[i].f : -1;
-const degreeEarned = f => !!(s.legacy && s.legacy.trade === f) || FAMILIES[f].degree.every(n => owned(byName[n]));
+const degreeEarned = f => !!(s.legacy && (s.legacy.trade === f || s.legacy.heirFam === f)) || FAMILIES[f].degree.every(n => owned(byName[n]));
 const famMastered = f => FAMILIES[f].all.filter(i => s.progress[i]?.mastered).length;
 function degreeRank(f) {
   if (!degreeEarned(f)) return -1; const F = FAMILIES[f];
   if (s.progress[F.capI]?.mastered) return 4;
-  const m = famMastered(f); return m >= DEG_AT[3] ? 3 : m >= DEG_AT[2] ? 2 : m >= DEG_AT[1] ? 1 : 0;
+  const m = famMastered(f), r = m >= DEG_AT[3] ? 3 : m >= DEG_AT[2] ? 2 : m >= DEG_AT[1] ? 1 : 0; return s.legacy && s.legacy.trade === f && legOwned('leg-trade') ? Math.max(1, r) : r;
 }
 // a family career opens when you hold the degree and have mastered the career(s) above it (capstones also need two Legend skills)
 function famOpen(i) {
   const N = FAM_NODE[i], F = FAMILIES[N.f], p = s.progress[i];
   if (p && (p.mastered || (p.unlocked || 0) > 0)) return true;
+  if (N.heritage && !(s.legacy && s.legacy.gen >= 2)) return false;
   if (!degreeEarned(N.f)) return false;
   if (N.role === 'cap' && !F.capReqs.every(n => owned(byName[n]))) return false;
   return N.parents.every(q => s.progress[q]?.mastered);
 }
 function famNeeds(i) {
   const N = FAM_NODE[i], F = FAMILIES[N.f];
+  if (N.heritage && !(s.legacy && s.legacy.gen >= 2)) return 'Heritage branch: opens from generation 2 (retire to pass the torch)';
   if (!degreeEarned(N.f)) return 'Needs a ' + F.name + ' degree: learn ' + F.degree.filter(n => !owned(byName[n])).join(', ');
   const miss = N.parents.filter(q => !s.progress[q]?.mastered).map(q => careers[q][0]);
   if (miss.length) return 'Master ' + miss.join(', ') + ' first';
   if (N.role === 'cap') return 'Needs Legend skills: ' + F.capReqs.filter(n => !owned(byName[n])).join(', ');
   return '';
 }
-const famBonus = t => { const f = famOf(t); return f < 0 ? 0 : (DEG_BONUS[degreeRank(f)] || 0) + famGridImp(f); };
+const famBonus = t => { const f = famOf(t); return f < 0 ? 0 : (DEG_BONUS[degreeRank(f)] || 0) + famGridImp(f) + friendFamBonus(f); };
 const famRoleName = r => ({ base: 'Base career', spec: 'Specialty', deep: 'Deep specialty', cap: 'Capstone' })[r];
 // degrees and rank-ups get a popup; on load the current ranks are recorded silently
 function checkDegrees(silent) {
@@ -1480,6 +1600,59 @@ function applyEffects(list) {
   s.buffs = (s.buffs || []).filter(b => b.until > s.lifeClock); bonusMemo.t = '';
 }
 
+// ---------- v0.21: seasons and holidays (real calendar) ----------
+const SEASON_OF_MONTH = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0];
+const seasonNow = () => s.seasonOverride ?? SEASON_OF_MONTH[new Date().getMonth()];
+function seasonDaysLeft() { const d = new Date(), m = d.getMonth(), endM = [2, 2, 5, 5, 5, 8, 8, 8, 11, 11, 11, 2][m], y = d.getFullYear() + (m === 11 ? 1 : 0); return Math.max(1, Math.ceil((new Date(y, endM, 1) - d) / 864e5)); }
+function thanksgiving(y) { const d = new Date(y, 10, 1); const firstThu = 1 + (4 - d.getDay() + 7) % 7; return firstThu + 21; }
+function holidayNow() {
+  if (s.holidayOverride !== undefined) return s.holidayOverride;
+  const d = new Date(), m = d.getMonth() + 1, day = d.getDate(), md = m * 100 + day;
+  for (const H of HOLIDAYS) {
+    if (H[0] === 'Thanksgiving') { const t = thanksgiving(d.getFullYear()); if (m === 11 && day >= t - 2 && day <= t + 3) return H; continue; }
+    const a = H[2][0] * 100 + H[2][1], b = H[3][0] * 100 + H[3][1];
+    if (a <= b ? md >= a && md <= b : md >= a || md <= b) return H;
+  }
+  return null;
+}
+const seasonalOpen = i => !!s.progress[i]?.mastered || (SEASONAL[i] === seasonNow() && s.level >= 20) || ((s.progress[i]?.unlocked || 0) > 0 && SEASONAL[i] === seasonNow());
+
+// ---------- v0.21: people ----------
+const peopleOpen = () => s.level >= 15 && s.challenge !== 'lonewolf';
+const P0 = () => (s.people ||= { friends: [], partner: null, movedIn: false, married: false, kids: [], dating: null });
+const FRIEND_AT = [15, 80, 200], PARTNER_AT = 40, HANG_CD = 600, BOND_MAX = 10;
+const friendSlots = () => FRIEND_AT.filter(l => s.level >= l).length;
+const giftCost = b => Math.round(Math.max(200, income() * 8) * (b + 1));
+const canHang = p => s.lifeClock - (p.last ?? -1e9) >= HANG_CD;
+function personRef(kind, k) { const P = P0(); return kind === 'friend' ? P.friends[k] : kind === 'partner' ? P.partner : P.kids[k]; }
+function hangOut(kind, k) { const p = personRef(kind, k); if (!p || !canHang(p) || p.bond >= BOND_MAX) return false; p.bond++; p.last = s.lifeClock; s.stats.hangouts = (s.stats.hangouts || 0) + 1; bonusMemo.t = ''; return true; }
+function giftPerson(kind, k) { const p = personRef(kind, k); if (!p || p.bond >= BOND_MAX) return false; const c = giftCost(p.bond); if (s.money < c) return false; s.money -= c; p.bond++; bonusMemo.t = ''; return true; }
+function meetFriend() { const P = P0(); if (P.friends.length >= friendSlots()) return null; const used = P.friends.map(f => f.n), pool = FRIENDS.map((f, i) => i).filter(i => !used.includes(i)); if (!pool.length) return null; const n = pool[Math.floor(Math.random() * pool.length)]; P.friends.push({ n, bond: 1, last: s.lifeClock }); bonusMemo.t = ''; return n; }
+function startDating() { const P = P0(); if (P.partner || s.level < PARTNER_AT) return null; const pool = PARTNERS.map((p, i) => i).sort(() => Math.random() - .5).slice(0, 3); P.dating = pool; return pool; }
+function choosePartner(n) { const P = P0(); if (P.partner || !P.dating || !P.dating.includes(n)) return false; P.partner = { n, bond: 1, last: s.lifeClock }; P.dating = null; bonusMemo.t = ''; return true; }
+const weddingCost = () => Math.round(Math.max(5000, income() * 60)), babyCost = () => Math.round(Math.max(2000, income() * 30));
+function moveIn() { const P = P0(); if (!P.partner || P.partner.bond < 5 || P.movedIn) return false; P.movedIn = true; bonusMemo.t = ''; return true; }
+function marry() { const P = P0(); if (!P.movedIn || P.married || P.partner.bond < 8 || s.money < weddingCost()) return false; s.money -= weddingCost(); P.married = true; bonusMemo.t = ''; return true; }
+function haveKid() { const P = P0(); if (!P.married || P.kids.length >= 3 || s.money < babyCost()) return false; const last = P.kids[P.kids.length - 1]; if (last && last.bond < 3) return false; s.money -= babyCost(); const used = P.kids.map(k => k.name), name = KID_NAMES.filter(n => !used.includes(n))[Math.floor(Math.random() * 6)] || 'Kiddo', fam = Math.floor(Math.random() * FAMILIES.length); P.kids.push({ name, fam, bond: 1, last: s.lifeClock }); bonusMemo.t = ''; return P.kids[P.kids.length - 1]; }
+function peopleBonus(add) {
+  if (!s.people || s.challenge === 'lonewolf') return; const P = s.people;
+  if (P.partner) { add('xp', P.partner.bond * .01); add('money', P.partner.bond * .01); }
+  if (P.movedIn) add('hpPct', .05); if (P.married) add('xp', .05);
+  for (const k of P.kids) add('hpPct', k.bond * .01);
+}
+const friendFamBonus = f => { if (!s.people || s.challenge === 'lonewolf') return 0; let v = 0; for (const p of s.people.friends) if (FRIENDS[p.n][3] === FAMILIES[f].key) v += p.bond * .01; return v; };
+const heirOf = () => { const K = (s.people?.kids || []).slice().sort((a, b) => b.bond - a.bond); return K[0] || null; };
+
+// ---------- v0.21: Legacy grid ----------
+const legOwned = id => id === 'leg-root' ? !!s.legacy : !!(s.legacy && (s.legacy.tree || []).includes(id));
+const legacyTree = k => { let v = 0; if (!s.legacy) return 0; for (const id of s.legacy.tree || []) { const n = nodeById[id]; if (n && n.fx && typeof n.fx[k] === 'number') v += n.fx[k]; } return v; };
+const legacyStart = k => { let v = 0; if (!s.legacy) return 0; for (const id of s.legacy.tree || []) { const n = nodeById[id]; if (n && n.fx && n.fx.start && n.fx.start[k]) v += n.fx.start[k]; } return v; };
+(function legacyNodes() { for (const [id, name, cost, req, x, y, fx, desc] of LEGACY_NODES) { const n = { id, name, cost, req, x, y, fx, desc, leg: true, c: '#B07A52' }; if (id === 'leg-root') n.hub = true; nodes.push(n); } })();
+function buyLegacyNode(id) { const n = nodeById[id]; if (!n || !n.leg || legOwned(id) || !s.legacy || s.legacy.points < n.cost || !n.req.some(legOwned)) return false; s.legacy.points -= n.cost; (s.legacy.tree ||= []).push(id); bonusMemo.t = ''; return true; }
+
+// ---------- v0.21: generation challenges ----------
+const challengeDone = () => { const c = s.challenge; if (!c) return false; if (c === 'speedrun') return s.playTime - (s.genStart || 0) <= 12 * 3600; return true; };
+
 // ======================================================================
 //  v0.10 core: lookups, balance, state, combat
 // ======================================================================
@@ -1527,7 +1700,7 @@ const careerPerk = i => PERKS[careerDiscipline(i)];
 // v0.15: life systems open one at a time so the first hour isn't a wall of menus (anything already owned stays open)
 const LIFE_UNLOCKS = {
   home: ['Your home', 'Master Everyday Life', s => !!s.progress[0]?.mastered || s.rooms.length > 0 || (s.home || 0) > 0],
-  pets: ['Companions', 'Reach level 10', s => s.level >= 10 || Object.keys(s.pets).length > 0],
+  pets: ['Companions', 'Reach level 10', s => s.challenge !== 'lonewolf' && (s.level >= 10 || Object.keys(s.pets).length > 0)],
   business: ['Businesses', 'Master your first career', s => Object.keys(s.progress).some(i => +i > 0 && s.progress[i].mastered) || Object.keys(s.businesses).length > 0],
   training: ['Training', 'Reach level 30', s => s.level >= 30 || (s.training.p + s.training.h + s.training.d) > 0] };
 const lifeOpen = k => LIFE_UNLOCKS[k][2](s);
@@ -1535,17 +1708,17 @@ const lifeOpen = k => LIFE_UNLOCKS[k][2](s);
 const offlineCap = () => (BAL.offlineBase + s.owned.filter(id => nodeById[id]?.offline).length + bonus('away')) * 3600;
 
 // ---------------- state ----------------
-const SAVE_KEY = 'lifeUnlocked-v20';
-const fresh = () => ({ xp: 0, level: 1, lp: 4, money: 0, owned: ['origin'], equipped: [], career: 0, stage: 0, unlocked: 0, auto: true, autoNext: true, paused: false, gear: [], home: 0, inventory: {}, parts: 0, wins: 0, track: 0, progress: {}, retry: 0, last: Date.now(), discovered: [], rooms: [], furniture: {}, decor: {}, furnitureFinds: 0, pets: {}, activePet: null, businesses: {}, collectedGear: [], collectedFurniture: [], achievements: [], presets: [null, null, null], gearLv: {}, goalCareer: 0, training: { p: 0, h: 0, d: 0 }, retryTarget: null, lossStreak: 0, patience: 24, look: { skin: 1, hair: 0, hairColor: 0, outfit: -1 }, sp: 0, attr: { drive: 0, resil: 0, grit: 0, luck: 0 }, practice: null, practiceEnemy: null, stats: { crits: 0, bigHit: 0, bosses: 0, clutch: 0, practice: 0, defeats: 0, earned: 0, look: 0, awayStages: 0 }, playTime: 0, history: [], lifeSeen: null, tut: 0, tipsSeen: [], bag: [], equip: {}, research: {}, rActive: [], lifeClock: 0, abilRank: {}, interviewed: [], uid: 0, autoEquip: true, courses: 0, factsSeen: [], rematch: null, legacy: null, weekly: null, version: 20 });
+const SAVE_KEY = 'lifeUnlocked-v21';
+const fresh = () => ({ xp: 0, level: 1, lp: 4, money: 0, owned: ['origin'], equipped: [], career: 0, stage: 0, unlocked: 0, auto: true, autoNext: true, paused: false, gear: [], home: 0, inventory: {}, parts: 0, wins: 0, track: 0, progress: {}, retry: 0, last: Date.now(), discovered: [], rooms: [], furniture: {}, decor: {}, furnitureFinds: 0, pets: {}, activePet: null, businesses: {}, collectedGear: [], collectedFurniture: [], achievements: [], presets: [null, null, null], gearLv: {}, goalCareer: 0, training: { p: 0, h: 0, d: 0 }, retryTarget: null, lossStreak: 0, patience: 24, look: { skin: 1, hair: 0, hairColor: 0, outfit: -1 }, sp: 0, attr: { drive: 0, resil: 0, grit: 0, luck: 0 }, practice: null, practiceEnemy: null, stats: { crits: 0, bigHit: 0, bosses: 0, clutch: 0, practice: 0, defeats: 0, earned: 0, look: 0, awayStages: 0 }, playTime: 0, history: [], lifeSeen: null, tut: 0, tipsSeen: [], bag: [], equip: {}, research: {}, rActive: [], lifeClock: 0, abilRank: {}, interviewed: [], uid: 0, autoEquip: true, courses: 0, factsSeen: [], rematch: null, legacy: null, weekly: null, version: 21 });
 let s = fresh();
 try {
-  const keys = [SAVE_KEY, 'lifeUnlocked-v19', 'lifeUnlocked-v18', 'lifeUnlocked-v17', 'lifeUnlocked-v16', 'lifeUnlocked-v15', 'lifeUnlocked-v13', 'lifeUnlocked-v12', 'lifeUnlocked-v11', 'lifeUnlocked-v10', 'lifeUnlocked-v09', 'lifeUnlocked-v08', 'lifeUnlocked-v07', 'lifeUnlocked-v06', 'lifeUnlocked-v05', 'lifeUnlocked-v04', 'lifeUnlocked-v03'];
+  const keys = [SAVE_KEY, 'lifeUnlocked-v20', 'lifeUnlocked-v19', 'lifeUnlocked-v18', 'lifeUnlocked-v17', 'lifeUnlocked-v16', 'lifeUnlocked-v15', 'lifeUnlocked-v13', 'lifeUnlocked-v12', 'lifeUnlocked-v11', 'lifeUnlocked-v10', 'lifeUnlocked-v09', 'lifeUnlocked-v08', 'lifeUnlocked-v07', 'lifeUnlocked-v06', 'lifeUnlocked-v05', 'lifeUnlocked-v04', 'lifeUnlocked-v03'];
   let raw = null; for (const k of keys) { const v = localStorage.getItem(k); if (v) { raw = JSON.parse(v); break; } }
   if (raw && Array.isArray(raw.owned) && Array.isArray(raw.equipped) && Array.isArray(raw.gear)) { s = { ...fresh(), ...raw }; migrateStatPoints(raw); }
 } catch { }
 // saves from before v0.12 get a stat point for every level already reached
 function migrateStatPoints(raw) { if (raw && !raw.attr) s.sp = Math.max(0, (raw.level || 1) - 1); }
-function sanitize() { if (!Number.isFinite(s.lp)) s.lp = 0; if (s.legacy && !s.legacy.v18) { s.legacy.v18 = true; s.legacy.known ||= []; s.legacy.points += s.legacy.album.reduce((a, g) => a + Math.round(g.mastered * 2 / 3 + g.level / 30), 0); } s.version = 20;
+function sanitize() { if (!Number.isFinite(s.lp)) s.lp = 0; if (s.legacy && !s.legacy.v18) { s.legacy.v18 = true; s.legacy.known ||= []; s.legacy.points += s.legacy.album.reduce((a, g) => a + Math.round(g.mastered * 2 / 3 + g.level / 30), 0); } s.version = 21;
   s.owned = s.owned.filter(id => nodeById[id]); if (!s.owned.includes('origin')) s.owned.unshift('origin');
   s.equipped = s.equipped.filter(n => abilities[n]);
   s.gear = s.gear.filter(i => items[i]);
@@ -1567,13 +1740,13 @@ function sanitize() { if (!Number.isFinite(s.lp)) s.lp = 0; if (s.legacy && !s.l
   if (s.seenDisc === undefined) s.seenDisc = s.discovered.filter(i => i > 0).length;
 }
 sanitize();
-const owned = id => id.startsWith('famhub-') ? degreeEarned(+id.slice(7)) : s.owned.includes(id);
+const owned = id => id.startsWith('famhub-') ? degreeEarned(+id.slice(7)) : id.startsWith('leg-') ? legOwned(id) : s.owned.includes(id);
 const skillCount = () => s.owned.length - 1;
 const CAREER_IX = new Map(), careerIndexOf = c => { if (!CAREER_IX.size) careers.forEach((x, i) => CAREER_IX.set(x, i)); return CAREER_IX.get(c); };
-const qualifies = c => { const i = careerIndexOf(c); if (FAM_NODE[i]) return famOpen(i); return c[3].every(n => owned(byName[n])); };
+const qualifies = c => { const i = careerIndexOf(c); if (FAM_NODE[i]) return famOpen(i); if (SEASONAL[i] !== undefined) return seasonalOpen(i); return c[3].every(n => owned(byName[n])); };
 const slots = () => Math.min(5, 2 + Math.floor((s.level - 1) / 7)) + Math.round(bonus('slots'));
 const rankOk = n => n.fam === undefined || !n.minRank || degreeRank(n.fam) >= n.minRank;
-const available = n => !n.hub && rankOk(n) && !owned(n.id) && (!n.master || s.progress[n.master]?.mastered) && (n.all ? n.req.every(owned) : n.req.some(owned));
+const available = n => n.leg ? (!legOwned(n.id) && !!s.legacy && n.req.some(legOwned)) : !n.hub && rankOk(n) && !owned(n.id) && (!n.master || s.progress[n.master]?.mastered) && (n.all ? n.req.every(owned) : n.req.some(owned));
 const masteredCount = () => Object.keys(s.progress).filter(i => +i > 0 && s.progress[i].mastered).length;
 const progress = () => s.progress[s.track] ?? (s.progress[s.track] = { stage: 0, unlocked: 0, mastered: false, wins: 0 });
 
@@ -1664,7 +1837,7 @@ const rankNames = ['Newcomer', 'Apprentice', 'Skilled', 'Veteran', 'Expert', 'Ma
 function businessCost(i) { return Math.ceil(careers[i][2] * 25 * Math.pow(2, s.businesses[i] || 0)); }
 function businessIncome() { return Object.entries(s.businesses).reduce((sum, [i, l]) => sum + (careers[i]?.[2] || 0) * .35 * l, 0) * (1 + perkValue('business') + masteryPerks().business); }
 function careerPay(i) { return careers[i][2] * (1 + careerRank(i) * .15); }
-function income() { return (careerPay(s.career) * (1 + homeBonus().income + perkValue('income') + masteryPerks().income) + businessIncome()) * (1 + bonus('money')); }
+function income() { return (s.challenge === 'thrifty' ? .5 : 1) * (careerPay(s.career) * (1 + homeBonus().income + perkValue('income') + masteryPerks().income) + businessIncome()) * (1 + bonus('money')); }
 function xpNeed() { const L = s.level - 1; return Math.round(BAL.xpBase + BAL.xpLin * L + BAL.xpQuad * L * L); }
 function gainXP(n) { s.xp += Math.round(n * (1 + homeBonus().xp + perkValue('xp') + masteryPerks().xp + bonus('xp') + interviewXP())); while (s.xp >= xpNeed()) { s.xp -= xpNeed(); s.level++; s.sp += BAL.spPerLevel; const bonus = s.level % BAL.lpEveryLevels === 0; if (bonus) s.lp++; log('Level ' + s.level + '! +' + BAL.spPerLevel + ' stat point' + (bonus ? ' and +1 skill point.' : '.')); fx('level'); dirty = true; } }
 // Everyday Life pays a skill point per stage; careers pay on their 1st and 3rd first clears (66 careers would otherwise flood the grid)
@@ -1722,7 +1895,7 @@ function setCareer(i, force) { if (i !== 0 && !qualifies(careers[i])) return fal
 function dijkstra() {
   const own = new Set(s.owned), dist = {}, prev = {}, done = new Set(), adj = {};
   FAMILIES.forEach((F, f) => { if (degreeEarned(f)) own.add('famhub-' + f); });
-  for (const v of nodes) { if (v.all || v.hub) continue; if (v.master && !s.progress[v.master]?.mastered) continue; if (!rankOk(v)) continue; for (const r of v.req) (adj[r] ||= []).push(v); }
+  for (const v of nodes) { if (v.all || v.hub || v.leg) continue; if (v.master && !s.progress[v.master]?.mastered) continue; if (!rankOk(v)) continue; for (const r of v.req) (adj[r] ||= []).push(v); }
   const pq = []; for (const id of own) { dist[id] = 0; pq.push([0, id]); }
   while (pq.length) {
     let bi = 0; for (let i = 1; i < pq.length; i++) if (pq[i][0] < pq[bi][0]) bi = i;
@@ -1747,8 +1920,8 @@ function nextGoal() {
   const pathTo = id => { const out = []; let cur = id; while (cur !== undefined && !own.has(cur)) { out.push(cur); cur = prev[cur]; } return out.reverse(); };
   const planFor = i => { const targets = careers[i][3].flatMap(nm => expand(byName[nm])); return { career: i, cost: unionCost(careers[i][3], { own, dist, prev }), targets }; };
   let plan = null;
-  if (s.goalCareer && careers[s.goalCareer] && !qualifies(careers[s.goalCareer]) && !(FAM_NODE[s.goalCareer] && FAM_NODE[s.goalCareer].role !== 'base')) { const p = planFor(s.goalCareer); if (p.cost < Infinity) plan = p; }
-  if (!plan) careers.forEach((c, i) => { if (!i || qualifies(c) || (FAM_NODE[i] && (FAM_NODE[i].role !== 'base' || degreeEarned(FAM_NODE[i].f)))) return; const p = planFor(i); if (p.cost < Infinity && (!plan || p.cost < plan.cost)) plan = p; });
+  if (s.goalCareer && careers[s.goalCareer] && !qualifies(careers[s.goalCareer]) && SEASONAL[s.goalCareer] === undefined && !(FAM_NODE[s.goalCareer] && FAM_NODE[s.goalCareer].role !== 'base')) { const p = planFor(s.goalCareer); if (p.cost < Infinity) plan = p; }
+  if (!plan) careers.forEach((c, i) => { if (!i || qualifies(c) || SEASONAL[i] !== undefined || (FAM_NODE[i] && (FAM_NODE[i].role !== 'base' || degreeEarned(FAM_NODE[i].f)))) return; const p = planFor(i); if (p.cost < Infinity && (!plan || p.cost < plan.cost)) plan = p; });
   let val = null;
   if (plan) {
     const path = new Set();
@@ -1965,6 +2138,7 @@ function logHistory(kind) { s.history.push({ t: Math.round(s.playTime), k: kind,
 function checkDiscoveries() { careers.forEach((c, i) => { if (i && qualifies(c) && !s.discovered.includes(i)) { s.discovered.push(i); discoveryQueue.push(i); } }); showDiscovery(); }
 function recordJournal() {
   checkDegrees(!s.degrees);
+  if (SEASONAL[s.career] !== undefined && !seasonalOpen(s.career)) { log(careers[s.career][0] + ' is out of season. Back to ' + careers[s.prevCareer || 0][0] + '.'); setCareer(s.prevCareer && !SEASONAL[s.prevCareer] ? s.prevCareer : 0); }
   weeklyCheck();
   for (const k in LIFE_UNLOCKS) if (!s.lifeSeen.includes(k) && lifeOpen(k)) { s.lifeSeen.push(k); dirty = true; if (typeof notice === 'function') notice(LIFE_UNLOCKS[k][0] + ' unlocked! Find it on the Life tab.'); }
   for (const i of Object.keys(s.inventory)) if (s.inventory[i] > 0 && !s.collectedGear.includes(+i)) s.collectedGear.push(+i);
@@ -2084,7 +2258,7 @@ function enemySVG(name, j, boss, size = 124) {
   const mouth = anger >= 2 ? `<path d="M${ex + 2} ${ey + 18}q${(ex2 - ex - 4) / 2} -9 ${ex2 - ex - 4} 0" fill="none"/>` : `<path d="M${ex + 4} ${ey + 14}q${(ex2 - ex - 8) / 2} ${anger ? 0 : 6} ${ex2 - ex - 8} 0" fill="none"/>`;
   const accs = ['', `<path d="M38 22l-8-14 14 6M82 22l8-14-14 6" fill="${C}"/>`, `<path d="M60 14V4M56 4h8" fill="none"/><circle cx="60" cy="4" r="3" fill="${C}"/>`];
   const crown = boss ? `<path d="M36 18h48l-4-16-10 8-10-10-10 10-10-8z" fill="#E9A23B" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round" transform="translate(0 -2)"/>` : '';
-  return `<svg width="${size}" height="${size}" viewBox="0 -8 120 128" role="img" aria-label="${esc(name)}"><ellipse cx="60" cy="116" rx="44" ry="6" fill="#00000014"/><g stroke="${ink}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${boss ? '' : accs[j % 3]}${body}<circle cx="${ex}" cy="${ey}" r="6" fill="#fff"/><circle cx="${ex2}" cy="${ey}" r="6" fill="#fff"/><circle cx="${ex}" cy="${ey + 1}" r="2.5" fill="${ink}" stroke="none"/><circle cx="${ex2}" cy="${ey + 1}" r="2.5" fill="${ink}" stroke="none"/>${brow}${mouth}</g>${crown}</svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 -8 120 128" role="img" aria-label="${esc(name)}"><ellipse cx="60" cy="116" rx="44" ry="6" fill="#00000014"/><g stroke="${ink}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${boss ? '' : accs[j % 3]}${body}<circle cx="${ex}" cy="${ey}" r="6" fill="#fff"/><circle cx="${ex2}" cy="${ey}" r="6" fill="#fff"/><circle cx="${ex}" cy="${ey + 1}" r="2.5" fill="${ink}" stroke="none"/><circle cx="${ex2}" cy="${ey + 1}" r="2.5" fill="${ink}" stroke="none"/>${brow}${mouth}${typeof seasonWear === 'function' ? seasonWear(ex, ey, ex2, boss) : ''}</g>${crown}</svg>`;
 }
 
 // battle backdrop: a wall with a real window and one prop from your career's world
@@ -2283,6 +2457,32 @@ FOE_RULES2.unshift(
   ['car', /\btires?\b|pothole|lug nut|torque|fuel mix|pit stop|food drive|funding drive/],
   ['magnifier', /inspection|survey|headcount/],
 );
+// ---------------- v0.21: art pass 2 — hand-drawn capstone bosses and seasonal looks ----------------
+Object.assign(FOE_EXTRA, {
+  capNobel: C => [`<path d="M36 4l14 40h20l14-40H68l-8 22-8-22z" fill="#4C78B4"/><circle cx="60" cy="72" r="40" fill="#F2C14E"/><circle cx="60" cy="72" r="30" fill="none" stroke="#C98A12" stroke-width="3"/><path d="M28 50l-8-6M92 50l8-6M20 74h-8M100 74h8" fill="none" opacity=".6"/>`, 48, 68],
+  capCommence: C => [`<path d="M30 50v28q30 18 60 0V50l-30 13z" fill="${C}"/><path d="M6 40l54-22 54 22-54 22z" fill="#2D3748"/><path d="M106 43v28" fill="none"/><path d="M100 70h12l-2 14h-8z" fill="#F2C14E"/><rect x="18" y="88" width="36" height="16" rx="8" fill="#FFF8E6"/><path d="M36 88v16" fill="none" stroke="#E07A5F"/>`, 48, 64, 72],
+  capQuantum: C => [`<g fill="none" stroke="#7F77DD" stroke-width="4"><ellipse cx="60" cy="60" rx="54" ry="18"/><ellipse cx="60" cy="60" rx="54" ry="18" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="54" ry="18" transform="rotate(-60 60 60)"/></g><circle cx="60" cy="60" r="27" fill="${C}"/><circle cx="112" cy="58" r="5" fill="#F2C14E"/><circle cx="34" cy="14" r="5" fill="#F2C14E"/><circle cx="30" cy="104" r="5" fill="#F2C14E"/>`, 51, 56, 69],
+  capGala: C => [`<ellipse cx="60" cy="66" rx="50" ry="10" fill="#2D3748"/><rect x="34" y="4" width="52" height="58" rx="4" fill="#2D3748"/><rect x="34" y="46" width="52" height="10" fill="#E07A5F"/><circle cx="60" cy="94" r="24" fill="#F3D9A8"/><circle cx="69" cy="90" r="10" fill="none" stroke="#C9A227" stroke-width="3"/><path d="M79 92q8 10 4 22" fill="none" stroke="#C9A227" stroke-width="2"/><path d="M46 112q14 8 28 0" fill="none"/>`, 51, 90, 69],
+  capMoon: C => [`<circle cx="60" cy="62" r="46" fill="#D9D4C7"/><circle cx="34" cy="40" r="8" fill="#C3BDAE"/><circle cx="86" cy="90" r="11" fill="#C3BDAE"/><circle cx="84" cy="36" r="5" fill="#C3BDAE"/><circle cx="36" cy="92" r="5" fill="#C3BDAE"/><path d="M98 22l14-16 3 11 11 3-16 14z" fill="#E07A5F"/><path d="M100 30l-8 8" fill="none" stroke="#F29A5B" stroke-width="4"/>`, 46, 60],
+  capPlate: C => [`<path d="M14 84a46 46 0 0 1 92 0z" fill="#C3C8D1"/><circle cx="60" cy="34" r="6" fill="#9AA3AF"/><rect x="4" y="84" width="112" height="12" rx="6" fill="#FFFDF8"/><path d="M28 62q8-16 22-20" stroke="#FFFDF8" fill="none"/><path d="M84 20q6-8 0-14M96 26q6-8 0-14" fill="none" opacity=".5"/>`, 46, 66],
+  capRecord: C => [`<rect x="52" y="4" width="16" height="12" rx="3" fill="#9AA3AF"/><path d="M88 26l8-8" fill="none" stroke-width="5"/><circle cx="60" cy="66" r="46" fill="#FFFDF8"/><circle cx="60" cy="66" r="46" fill="none" stroke="#E07A5F" stroke-width="7"/><path d="M60 26v8M60 98v8M20 66h8M92 66h8" fill="none"/><path d="M74 34l20-4-6 18" fill="#F2C14E"/>`, 46, 64],
+  capBreak: C => [`<path d="M60 108S12 80 12 46a24 24 0 0 1 48-10 24 24 0 0 1 48 10c0 34-48 62-48 62z" fill="#F08DA3"/><path d="M26 22q-14 34 12 46q18 8 30-6" fill="none" stroke="#4A5568" stroke-width="4"/><circle cx="96" cy="84" r="8" fill="#9AA3AF"/><path d="M68 62q16 4 28 22" fill="none" stroke="#4A5568" stroke-width="4"/><path d="M100 14l4 8 8 2-8 3-3 8-3-8-8-3 8-2z" fill="#F2C14E"/>`, 46, 52],
+  capRewild: C => [`<rect x="52" y="74" width="16" height="38" rx="4" fill="#9C7656"/><circle cx="30" cy="62" r="22" fill="#78A65F"/><circle cx="90" cy="62" r="22" fill="#78A65F"/><circle cx="60" cy="48" r="40" fill="#8CC084"/><circle cx="92" cy="26" r="6" fill="#F4A6B4"/><circle cx="28" cy="38" r="5" fill="#F2C14E"/><path d="M14 108l10-10 10 10" fill="#9C7656"/>`, 48, 48],
+  capCommission: C => [`<rect x="8" y="10" width="104" height="100" rx="6" fill="#E9C46A"/><rect x="21" y="23" width="78" height="74" rx="3" fill="${C}"/><circle cx="8" cy="10" r="7" fill="#E9C46A"/><circle cx="112" cy="10" r="7" fill="#E9C46A"/><circle cx="8" cy="110" r="7" fill="#E9C46A"/><circle cx="112" cy="110" r="7" fill="#E9C46A"/><path d="M60 2v8" fill="none"/>`, 46, 56],
+  capEncore: C => [`<rect x="36" y="98" width="48" height="14" rx="3" fill="#2D3748"/><rect x="48" y="62" width="24" height="38" rx="6" fill="#F2C14E"/><path d="M60 4l10 20 22 3-16 15 4 22-20-11-20 11 4-22-16-15 22-3z" fill="#F2C14E"/><path d="M14 30l6 4M106 30l-6 4M20 60h-8M100 60h8" fill="none" opacity=".6"/>`, 53, 36, 67],
+  capTreaty: C => [`<path d="M14 72q8-42 52-42 30 0 42 20-12 0-20 8 16 10 12 32-30 6-50-6-20 4-36-12z" fill="#FFFDF8"/><path d="M58 60q-22-30-10-52 22 10 22 46z" fill="#E6EEF5"/><path d="M104 46l14 3-12 6z" fill="#F2C14E"/><path d="M98 54q-4 14-14 18" fill="none" stroke="#78A65F" stroke-width="4"/><circle cx="84" cy="72" r="4" fill="#78A65F"/>`, 78, 44, 92],
+});
+Object.assign(FOE_OVERRIDE, { 'acceptance speech': 'capNobel', 'commencement address': 'capCommence', 'quantum advantage': 'capQuantum', 'empire gala': 'capGala', 'moon launch': 'capMoon', 'perfect plate': 'capPlate', 'impossible record': 'capRecord', 'medical breakthrough': 'capBreak', 'rewilding project': 'capRewild', 'grand commission': 'capCommission', 'award show encore': 'capEncore', 'peace treaty signing': 'capTreaty' });
+// seasonal looks on every obstacle: winter hats, spring flowers, summer sunglasses, fall leaves
+function seasonWear(ex, ey, ex2, boss) {
+  const z = typeof seasonNow === 'function' ? seasonNow() : -1, ink = '#1F4744';
+  if (z === 2) return `<g stroke="${ink}" stroke-width="2"><rect x="${ex - 9}" y="${ey - 6}" width="18" height="11" rx="4" fill="#2D3748"/><rect x="${ex2 - 9}" y="${ey - 6}" width="18" height="11" rx="4" fill="#2D3748"/><path d="M${ex + 9} ${ey - 2}H${ex2 - 9}" fill="none"/></g>`;
+  if (boss) return '';
+  if (z === 0) return `<g stroke="${ink}" stroke-width="2.5"><path d="M42 16q18-24 36 0z" fill="#E07A5F"/><rect x="40" y="12" width="40" height="8" rx="4" fill="#FFFDF8"/><circle cx="60" cy="-2" r="6" fill="#FFFDF8"/></g>`;
+  if (z === 1) return `<g stroke="${ink}" stroke-width="2"><circle cx="26" cy="12" r="5" fill="#F4A6B4"/><circle cx="34" cy="16" r="5" fill="#F4A6B4"/><circle cx="26" cy="22" r="5" fill="#F4A6B4"/><circle cx="18" cy="16" r="5" fill="#F4A6B4"/><circle cx="26" cy="16" r="4" fill="#F2C14E"/></g>`;
+  if (z === 3) return `<g stroke="${ink}" stroke-width="2"><path d="M94 6q14-6 18 6-12 8-18-6z" fill="#D98A4E"/><path d="M14 30q12-8 18 4-12 6-18-4z" fill="#E9A23B"/></g>`;
+  return '';
+}
 
 // ======================================================================
 //  Home: illustrated house that grows with the property
@@ -2479,7 +2679,7 @@ function playStatsText() {
   const hrs = x => (x / 3600).toFixed(2) + ' h';
   const ms = s.history.filter(x => x.k.startsWith('mastery')).map(x => `${hrs(x.t)}  lv ${x.lv}  ${x.mc} mastered  (${careers[+x.k.split(':')[1]]?.[0] || 'Everyday Life'})`);
   const tl = s.history.filter(x => x.k === 'tick').filter((x, i, a) => i % Math.max(1, Math.ceil(a.length / 24)) === 0).map(x => `${hrs(x.t)}  lv ${x.lv}  ${x.mc} mastered  ${x.disc} discovered  ${x.sk} skills`);
-  return [`Life, Unlocked v0.20 play stats`, `Played: ${hrs(s.playTime)} (plus time away)`, `Level ${s.level} · ${masteredCount()} of ${careers.length - 1} careers mastered · ${s.discovered.filter(i => i > 0).length} discovered · ${skillCount()} skills · ${s.achievements.length} achievements`, `Wins ${fmt(s.wins)} · defeats ${s.stats.defeats} · stages cleared while away ${s.stats.awayStages}`, `Current job: ${careers[s.career][0]}`, '', 'Masteries:', ...(ms.length ? ms : ['(none yet)']), '', 'Timeline:', ...(tl.length ? tl : ['(play 10 minutes for a timeline)'])].join('\n');
+  return [`Life, Unlocked v0.21 play stats`, `Played: ${hrs(s.playTime)} (plus time away)`, `Level ${s.level} · ${masteredCount()} of ${careers.length - 1} careers mastered · ${s.discovered.filter(i => i > 0).length} discovered · ${skillCount()} skills · ${s.achievements.length} achievements`, `Wins ${fmt(s.wins)} · defeats ${s.stats.defeats} · stages cleared while away ${s.stats.awayStages}`, `Current job: ${careers[s.career][0]}`, '', 'Masteries:', ...(ms.length ? ms : ['(none yet)']), '', 'Timeline:', ...(tl.length ? tl : ['(play 10 minutes for a timeline)'])].join('\n');
 }
 let awayReport = null, showPath = false, youView = 'points', ngArmed = false, ngTimer = null;
 function copyOut(text, ok, fallbackId) { const done = () => notice(ok), fail = () => { const t = $(fallbackId); if (t) { t.value = text; t.select(); } notice('Copy was blocked. The text is selected: press Ctrl+C or Cmd+C.'); }; try { navigator.clipboard ? navigator.clipboard.writeText(text).then(done, fail) : fail(); } catch { fail(); } }
@@ -2512,6 +2712,7 @@ const TIPS = {
   you: ['You', ['You get a stat point every level. Drive adds impact, Resilience composure, Grit resistance and Luck critical hits.', 'Resetting your stat points is free, so experiment.', 'Sources shows where every stat comes from. Gear and Look are here too.']],
   'you:sources': ['Where your stats come from', ['Every row adds to your three core stats.', 'Perks and training multiply the total, so they get better as you grow.']],
   'you:gear': ['Gear', ['Gear drops at your level, so new drops keep up with you. Rare items roll bonus stats.', 'Tap any item for details. Rank it up with parts OR money: +8% per rank, up to Rank X.', 'Colors show rarity (green Uncommon, blue Rare, gold Legendary); the corner numeral is the rank and ▲ marks an upgrade.', 'Wear 2 or 4 pieces of a set for set bonuses. Salvage spares for parts.']],
+  'life:people': ['People', ['Hang out with friends every 10 minutes, or give gifts. Each bond level adds impact in their favorite career family.', 'Date, move in, get married and start a family. Your kid with the highest bond becomes your heir when you retire.']],
   'you:degrees': ['Degrees', ['Each family has a degree: Certificate, Associate, Bachelor\'s, Master\'s, then Doctorate.', 'Higher degrees add more impact while you work in that family.']],
   'you:look': ['Your look', ['Purely cosmetic, purely fabulous.', '"Match career" makes your outfit follow your job.']],
   life: ['Your life', ['Your home, companions, businesses and training unlock as you grow.', 'Rooms and furniture give permanent stats. Tap a room, then tap a piece to see it, place it, buy it or craft it.', 'Spare cash? This is where it goes.']],
@@ -2575,10 +2776,10 @@ function luckyCheck() {
   if (luckyTimer || tutActive() || !isVisible('battle') || document.hidden || s.lifeClock < nextLucky) return;
   const el = document.createElement('button'); el.className = 'lucky'; el.id = 'luckyBtn'; el.dataset.act = 'lucky'; el.setAttribute('aria-label', 'Lucky Break! Tap to claim');
   el.innerHTML = '<span>' + icon('sparkle', 22, '#7A4B07') + '</span><b>Lucky Break!</b>'; el.style.top = (18 + Math.random() * 40) + '%';
-  $('scene').append(el); luckyTimer = setTimeout(() => { el.remove(); luckyTimer = null; nextLucky = s.lifeClock + 150 + Math.random() * 150; }, 12000);
+  $('scene').append(el); luckyTimer = setTimeout(() => { el.remove(); luckyTimer = null; nextLucky = s.lifeClock + (holidayNow() ? .5 : 1) * (150 + Math.random() * 150); }, 12000);
 }
 function claimLucky() {
-  const el = $('luckyBtn'); if (!el) return; el.remove(); clearTimeout(luckyTimer); luckyTimer = null; nextLucky = s.lifeClock + 150 + Math.random() * 150;
+  const el = $('luckyBtn'); if (!el) return; el.remove(); clearTimeout(luckyTimer); luckyTimer = null; nextLucky = s.lifeClock + (holidayNow() ? .5 : 1) * (150 + Math.random() * 150);
   const roll = Math.random(); s.stats.lucky = (s.stats.lucky || 0) + 1;
   if (roll < .45) { luckyUntil = clock + 30; notice('Lucky Break: double impact for 30 seconds!'); }
   else if (roll < .8) { const m = Math.max(25, income() * 3); s.money += m; s.stats.earned += m; notice('Lucky Break: found ' + money$(m) + ' in an old coat!'); }
@@ -2589,12 +2790,14 @@ function claimLucky() {
 function lifeEventCheck() {
   if (s.evt) { if (s.lifeClock > s.evt.until) { s.evt = null; s.nextEvt = s.lifeClock + 240 + Math.random() * 120; dirty = true; } return; }
   if (!evtOpen() || document.hidden || s.lifeClock < (s.nextEvt ?? s.lifeClock + 1) ) { if (s.nextEvt == null) s.nextEvt = s.lifeClock + 180; return; }
+  const H = holidayNow(), hk = H ? H[0] + new Date().getFullYear() : null;
+  if (H && HOLIDAY_EVENTS[H[0]] && !(s.holidayDone || []).includes(hk)) { s.evt = { h: H[0], hk, until: s.lifeClock + 240 }; dirty = true; return; }
   const recent = s.evtRecent || [], pool = LIFE_EVENTS.map((e, i) => i).filter(i => !recent.includes(i)), i = pool[Math.floor(Math.random() * pool.length)];
   s.evt = { i, until: s.lifeClock + 240 }; s.evtRecent = [...recent, i].slice(-12); dirty = true; fx && fx('win');
 }
 function eventSheetHtml() {
-  const E = LIFE_EVENTS[s.evt.i], ch = (c, k) => `<button class="evtchoice" data-act="evtChoose" data-arg="${k}"><b>${esc(c[0])}</b><span>${c[1].map(e => `<i class="${(e[1] < 0 && e[0] !== 'lp') ? 'neg' : 'pos'}">${esc(effectText(e))}</i>`).join('')}</span></button>`;
-  return `<div class="spread"><h2>${icon('mail', 20)} ${esc(E[0])}</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><p>${esc(E[1])}</p><div class="evtchoices">${ch(E[2], 2)}${ch(E[3], 3)}</div><button class="link" data-act="evtSkip" style="margin-top:8px">Ignore it</button>`;
+  const E = s.evt.h ? HOLIDAY_EVENTS[s.evt.h] : LIFE_EVENTS[s.evt.i], ch = (c, k) => `<button class="evtchoice" data-act="evtChoose" data-arg="${k}"><b>${esc(c[0])}</b><span>${c[1].map(e => `<i class="${(e[1] < 0 && e[0] !== 'lp') ? 'neg' : 'pos'}">${esc(effectText(e))}</i>`).join('')}</span></button>`;
+  return `<div class="spread"><h2>${s.evt.h ? HOLIDAYS.find(x => x[0] === s.evt.h)[1] : icon('mail', 20)} ${esc(E[0])}</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><p>${esc(E[1])}</p><div class="evtchoices">${ch(E[2], 2)}${ch(E[3], 3)}</div><button class="link" data-act="evtSkip" style="margin-top:8px">Ignore it</button>`;
 }
 function buffsHtml() {
   const live = (s.buffs || []).filter(b => b.until > s.lifeClock); if (!live.length && !s.evt) return '';
@@ -2737,7 +2940,8 @@ function renderBattle() {
     $('scene').dataset.region = s.track ? careerTier(s.track) % 4 : 0;
     const m = mechanic(e, curMechIndex());
     const ty = careerType(s.track), ct = counterOf(ty), cn = counterCount();
-    $('foeStats').innerHTML = `${icon('bolt', 13)} ${fmt(e[3])} attack · ${icon('shield', 13)} ${fmt(armorOf(e))} armor${prac ? ' · practice' : ''}${ty >= 0 ? `<br><button class="typechip" data-act="typeInfo">${FAMILIES[ty].emoji} ${esc(FAMILIES[ty].name)} type · weak to ${FAMILIES[ct].emoji} gear${cn ? ' · ' + cn + ' on, +' + cn * 5 + '%' : ''}</button>` : ''}`;
+    $('foeStats').innerHTML = `<span class="fsrow">${icon('bolt', 13)} ${fmt(e[3])} attack · ${icon('shield', 13)} ${fmt(armorOf(e))} armor${prac ? ' · practice' : ''}${ty >= 0 && cn ? ` · ${FAMILIES[ct].emoji} +${cn * 5}%` : ''}</span>`;
+    $('foeType').innerHTML = ty >= 0 ? `<button class="typechip" data-act="typeInfo" aria-label="${esc(FAMILIES[ty].name)} type obstacle, weak to ${esc(FAMILIES[ct].name)} gear. Show type chart">${FAMILIES[ty].emoji} ${esc(FAMILIES[ty].name)}</button>` : 'Obstacle';
     $('mech').innerHTML = (m === 'shield' || m === 'armored' ? icon('shield', 14) : m === 'burst' || m === 'enraged' ? icon('bolt', 14) : m === 'regenerate' || m === 'draining' ? icon('repeat', 14) : icon('target', 14)) + mechanicText[m]; $('mech').title = TRAITS[m][1] + ' Counter: ' + TRAITS[m][2];
   }
   if (changed('abil', [s.equipped, slots(), s.level])) {
@@ -2792,18 +2996,19 @@ function sv(tag, attrs, parent) { const e = document.createElementNS(NS, tag); f
 const REGIONS = [{ name: 'Start', cx: 0, cy: 0, w: 520, g: -1 }, { name: 'Mind', cx: 0, cy: -560, w: 760, g: 0 }, { name: 'Enterprise', cx: 560, cy: 0, w: 760, g: 1 }, { name: 'Wellbeing', cx: 0, cy: 560, w: 760, g: 2 }, { name: 'Expression', cx: -560, cy: 0, w: 760, g: 3 }];
 const MAP = { built: false, nodes: {}, edges: [], view: { cx: 0, cy: 0, w: 520 }, region: 0 };
 let mapScope = -1; // -1 = main Life Grid, otherwise a family index
-const inScope = n => mapScope < 0 ? n.fam === undefined : n.fam === mapScope;
+const inScope = n => mapScope === -2 ? !!n.leg : mapScope < 0 ? n.fam === undefined && !n.leg : n.fam === mapScope;
 function setScope(sc) {
   if (sc === mapScope && MAP.built) return; mapScope = sc; MAP.built = false; MAP.nodes = {}; MAP.edges = []; MAP.region = sc < 0 ? 0 : -1;
-  MAP.view = sc < 0 ? { cx: 0, cy: 0, w: 520 } : { cx: 0, cy: -100, w: 700 }; if ($('regions')) $('regions').scrollLeft = 0; delete sig.regions; delete sig.mm; delete sig.nodesheet;
-  if (!nodeById[selected] || !inScope(nodeById[selected])) selected = sc < 0 ? 'origin' : 'famhub-' + sc;
+  MAP.view = sc === -2 ? { cx: 0, cy: 0, w: 1300 } : sc < 0 ? { cx: 0, cy: 0, w: 520 } : { cx: 0, cy: -100, w: 700 }; if ($('regions')) $('regions').scrollLeft = 0; delete sig.regions; delete sig.mm; delete sig.nodesheet;
+  if (!nodeById[selected] || !inScope(nodeById[selected])) selected = sc === -2 ? 'leg-root' : sc < 0 ? 'origin' : 'famhub-' + sc;
   if (isVisible('grid')) { buildMap(); updateMap(); renderRegions(); renderNodeSheet(); }
 }
 function buildMap() {
   const svg = $('map'); svg.replaceChildren();
   const gE = sv('g', {}, svg), gT = sv('g', {}, svg), gN = sv('g', {}, svg);
   const SN = nodes.filter(inScope);
-  if (mapScope < 0) groups.forEach(G => { const t = sv('text', { x: G.dx * 1300, y: G.dy * 1300 + 20, class: 'rtitle', fill: G.c }, gT); t.textContent = G.name; });
+  if (mapScope === -2) { const t = sv('text', { x: 0, y: 560, class: 'rtitle', fill: '#9C6B42' }, gT); t.textContent = 'Legacy grid'; }
+  else if (mapScope < 0) groups.forEach(G => { const t = sv('text', { x: G.dx * 1300, y: G.dy * 1300 + 20, class: 'rtitle', fill: G.c }, gT); t.textContent = G.name; });
   else { const F = FAMILIES[mapScope], t = sv('text', { x: 0, y: 420, class: 'rtitle', fill: F.c }, gT); t.textContent = F.name + ' grid'; }
   const seen = new Set();
   for (const n of SN) for (const id of n.req) {
@@ -2813,7 +3018,7 @@ function buildMap() {
     MAP.edges.push({ a: n.id, b: id, long, el: sv('line', { x1: q.x, y1: q.y, x2: n.x, y2: n.y, class: 'edge' }, gE) });
   }
   for (const n of SN) {
-    const c = n.fam !== undefined ? FAMILIES[n.fam].c : discColor(nodeDiscipline(n)), g = sv('g', { class: 'nd' + (n.hub ? ' hubnode' : ''), 'data-id': n.id, style: `--c:${n.id === 'origin' ? '#C79A3F' : c}`, role: 'button', tabindex: '-1' }, gN);
+    const c = n.leg ? '#B07A52' : n.fam !== undefined ? FAMILIES[n.fam].c : discColor(nodeDiscipline(n)), g = sv('g', { class: 'nd' + (n.hub ? ' hubnode' : ''), 'data-id': n.id, style: `--c:${n.id === 'origin' ? '#C79A3F' : c}`, role: 'button', tabindex: '-1' }, gN);
     const r = n.hub ? 40 : n.id === 'origin' ? 28 : n.all || n.master ? 24 : n.sat ? (n.named ? 16 : 14) : 21;
     sv('circle', { cx: n.x, cy: n.y, r: r + 12, class: 'halo' }, g);
     sv('circle', { cx: n.x, cy: n.y, r: n.sat ? 24 : 34, class: 'hitc' }, g);
@@ -2825,7 +3030,7 @@ function buildMap() {
     MAP.nodes[n.id] = { g, mk, cls: '' };
   }
   // minimap dots
-  const mm = $('minimap'); mm.replaceChildren(); mm.setAttribute('viewBox', mapScope < 0 ? '-3000 -3000 6000 6000' : '-700 -850 1400 1400');
+  const mm = $('minimap'); mm.replaceChildren(); mm.setAttribute('viewBox', mapScope === -2 ? '-700 -650 1400 1300' : mapScope < 0 ? '-3000 -3000 6000 6000' : '-700 -850 1400 1400');
   for (const n of SN) sv('circle', { cx: n.x, cy: n.y, r: mapScope < 0 ? 26 : 14, fill: '#C9D6CE' }, mm);
   sv('g', { id: 'mmOwned' }, mm);
   MAP.vp = sv('rect', { fill: 'none', stroke: '#1F4744', 'stroke-width': 60, rx: 60 }, mm);
@@ -2857,7 +3062,7 @@ function updateMap() {
   const g = showPath ? nextGoal() : null, pathSet = new Set(g ? g.path : []), keySet = new Set(g ? careers[g.career][3].map(nm => byName[nm]).filter(id => !owned(id)) : []);
   for (const n of nodes) {
     const ref = MAP.nodes[n.id]; if (!ref) continue; const c = nodeClass(n, pathSet) + (keySet.has(n.id) ? ' key' : '') + (n.hub ? ' hubnode' : '') + (n.minRank && !rankOk(n) ? ' ranklock' : '');
-    if (ref.cls !== c) { ref.g.setAttribute('class', c); ref.cls = c; ref.mk.textContent = n.hub ? FAMILIES[n.fam].emoji : owned(n.id) ? '✓' : n.keystone ? '⬢' : n.master || n.all ? '◆' : n.ability ? '★' : n.perk || n.bonus ? '%' : '+'; }
+    if (ref.cls !== c) { ref.g.setAttribute('class', c); ref.cls = c; ref.mk.textContent = n.hub ? (n.leg ? '🌳' : FAMILIES[n.fam].emoji) : owned(n.id) ? '✓' : n.keystone ? '⬢' : n.master || n.all ? '◆' : n.ability ? '★' : n.perk || n.bonus ? '%' : '+'; }
   }
   for (const e of MAP.edges) {
     const oa = owned(e.a), ob = owned(e.b), on = oa && ob, path = (pathSet.has(e.a) && (pathSet.has(e.b) || ob)) || (pathSet.has(e.b) && oa);
@@ -2877,7 +3082,7 @@ function applyView() {
   if (MAP.vp) { MAP.vp.setAttribute('x', v.cx - v.w / 2); MAP.vp.setAttribute('y', v.cy - h / 2); MAP.vp.setAttribute('width', v.w); MAP.vp.setAttribute('height', h); }
 }
 function focusNode(id, w) { const n = nodeById[id]; if (!n) return; MAP.view.cx = n.x; MAP.view.cy = n.y + (desktopMQ.matches ? 0 : 20); if (w) MAP.view.w = w; applyView(); }
-function selectNode(id, center) { const sc = nodeById[id] && nodeById[id].fam !== undefined ? nodeById[id].fam : -1; if (sc !== mapScope) setScope(sc); selected = id; if (center) focusNode(id, Math.min(MAP.view.w, 620)); updateMap(); renderNodeSheet(); }
+function selectNode(id, center) { const sc = nodeById[id] && nodeById[id].leg ? -2 : nodeById[id] && nodeById[id].fam !== undefined ? nodeById[id].fam : -1; if (sc !== mapScope) setScope(sc); selected = id; if (center) focusNode(id, Math.min(MAP.view.w, 620)); updateMap(); renderNodeSheet(); }
 function bindMap() {
   const svg = $('map'), pts = new Map(); let start = null, moved = false, downNode = null;
   const scale = () => MAP.view.w / svg.getBoundingClientRect().width;
@@ -2906,12 +3111,13 @@ function bindMap() {
 function zoom(f) { MAP.view.w = clamp(MAP.view.w * f, 240, 6600); applyView(); }
 function groupOf(n) { const d = nodeDiscipline(n); return d < 8 ? Math.floor(d / 2) : -1; }
 function renderRegions() {
-  const famChips = FAMILIES.map((F, f) => { const ids = FAM_GRID[f].filter(id => !nodeById[id].hub), k = ids.filter(owned).length; return `<button class="region fam ${mapScope === f ? 'on' : ''} ${degreeEarned(f) ? '' : 'dim'}" data-act="famGrid" data-arg="${f}" style="--fc:${F.c}">${F.emoji} ${esc(F.name)}${degreeEarned(f) ? ' · ' + k + '/' + ids.length : ''}</button>`; }).join('');
+  const legChip = s.legacy ? `<button class="region fam ${mapScope === -2 ? 'on' : ''}" data-act="famGrid" data-arg="-2" style="--fc:#B07A52">🌳 Legacy · ${s.legacy.points} pts</button>` : '';
+  const famChips = legChip + FAMILIES.map((F, f) => { const ids = FAM_GRID[f].filter(id => !nodeById[id].hub), k = ids.filter(owned).length; return `<button class="region fam ${mapScope === f ? 'on' : ''} ${degreeEarned(f) ? '' : 'dim'}" data-act="famGrid" data-arg="${f}" style="--fc:${F.c}">${F.emoji} ${esc(F.name)}${degreeEarned(f) ? ' · ' + k + '/' + ids.length : ''}</button>`; }).join('');
   let h;
-  if (mapScope < 0) {
-    const counts = REGIONS.map(R => { if (R.g < 0) return ''; const ns = nodes.filter(n => n.fam === undefined && groupOf(n) === R.g); return ` · ${ns.filter(n => owned(n.id)).length}/${ns.length}`; });
+  if (mapScope === -1) {
+    const counts = REGIONS.map(R => { if (R.g < 0) return ''; const ns = nodes.filter(n => n.fam === undefined && !n.leg && groupOf(n) === R.g); return ` · ${ns.filter(n => owned(n.id)).length}/${ns.length}`; });
     h = REGIONS.map((R, i) => `<button class="region ${MAP.region === i ? 'on' : ''}" data-act="region" data-arg="${i}">${R.name}${counts[i]}</button>`).join('') + `<button class="region ${MAP.region === -1 ? 'on' : ''}" data-act="zoomAll">Whole grid</button><span class="rsep">Family grids</span>` + famChips;
-  } else h = `<button class="region" data-act="famGrid" data-arg="-1">${icon('chev', 14).replace('<svg', '<svg style="transform:rotate(180deg)"')} Life Grid</button><button class="region on" data-act="zoomAll">Whole ${esc(FAMILIES[mapScope].name)} grid</button>` + famChips;
+  } else h = `<button class="region" data-act="famGrid" data-arg="-1">${icon('chev', 14).replace('<svg', '<svg style="transform:rotate(180deg)"')} Life Grid</button>${mapScope === -2 ? '' : `<button class="region on" data-act="zoomAll">Whole ${esc(FAMILIES[mapScope].name)} grid</button>`}` + famChips;
   if (changed('regions', h)) $('regions').innerHTML = h;
 }
 function renderGoal() {
@@ -2931,6 +3137,7 @@ function nodeDesc(n) {
 }
 function renderNodeSheet() {
   const n = nodeById[selected] || nodes[0], o = owned(n.id), av = available(n), g = showPath ? nextGoal() : null;
+  if (n.leg) { const lo = legOwned(n.id), la = available(n), pts = s.legacy ? s.legacy.points : 0; const hh = `<div class="handle"></div><div class="spread"><h2 style="font-size:20px;color:#7A4E2E">🌳 ${esc(n.name)}</h2><span class="chip small">Legacy · ${pts} points</span></div><p>${esc(n.desc)} Kept by every future generation.</p>${n.hub ? `<button class="btn wide" data-act="heirloomSheet">${icon('star', 16)}Heirlooms and family album</button>` : `<button class="btn ${lo ? '' : 'primary'} wide" data-act="learn" ${lo || !la || pts < n.cost ? 'disabled' : ''} style="min-height:52px;font-size:16px">${lo ? 'Owned' : !la ? 'Buy a connected node first' : 'Buy for ' + n.cost + ' legacy points' + (pts < n.cost ? ' · need ' + (n.cost - pts) + ' more' : '')}</button>`}`; if (changed('nodesheet', hh)) $('nodeSheet').innerHTML = hh; return; }
   if (n.hub) { const F = FAMILIES[n.fam], r = degreeRank(n.fam); const hh = `<div class="handle"></div><div class="spread"><h2 style="font-size:20px;color:${shade(F.c)}">${F.emoji} ${esc(F.name)} grid</h2><span class="chip small">${r < 0 ? 'No degree yet' : DEG_NAMES[r]}</span></div><p>${r < 0 ? 'Earn the ' + esc(F.name) + ' degree on the Life Grid (' + F.degree.map(esc).join(', ') + ') to open this grid.' : 'Your degree opens the rings of this grid: Certificate opens the four boosters, Associate the inner ring, Bachelor\'s the outer ring and Master\'s the Legend skills.'}</p><button class="btn primary wide" data-act="famSheet" data-arg="${n.fam}" style="min-height:52px;font-size:16px">${icon('careers', 18)}${esc(F.name)} careers</button>`; if (changed('nodesheet', hh)) $('nodeSheet').innerHTML = hh; return; }
   const kind = n.keystone ? 'Keystone' : n.bonus ? 'Bonus' : n.ability ? 'Active ability' : n.id === 'origin' ? 'Start' : n.master ? 'Gateway' : n.perk ? 'Perk' : n.id.startsWith('attr') ? 'Attribute' : 'Passive';
   const unlocks = careers.map((c, i) => { if (!i || qualifies(c) || !c[3].some(nm => byName[nm] === n.id)) return null; const N = FAM_NODE[i]; if (!N) return c[0]; if (N.role === 'base') return 'the ' + FAMILIES[N.f].name + ' degree'; if (N.role === 'cap' && FAMILIES[N.f].capReqs.some(nm => byName[nm] === n.id)) return c[0]; return null; }).filter(Boolean);
@@ -2941,6 +3148,7 @@ function renderNodeSheet() {
   if (changed('nodesheet', h)) $('nodeSheet').innerHTML = h;
 }
 function learnSelected() {
+  const n0 = nodeById[selected]; if (n0 && n0.leg) { if (buyLegacyNode(n0.id)) { notice(n0.name + ' added to your family legacy.'); delete sig.regions; renderRegions(); resetIfStatsChanged(); } return; }
   const n = nodeById[selected]; if (!n || !available(n) || s.lp < n.cost) return;
   const g = showPath ? nextGoal() : null, wasPath = g && g.path.includes(n.id);
   s.lp -= n.cost; s.owned.push(n.id);
@@ -3003,7 +3211,9 @@ function famCard(f) {
 }
 function familiesHtml() {
   const grid = careers.filter((c, i) => i && !FAM_NODE[i]).length, found = s.discovered.filter(i => i > 0 && !FAM_NODE[i]).length;
-  return `<p class="muted" style="font-size:13px;margin:0 0 10px">Learn a family's three degree skills on the Life Grid to earn its degree. Master careers to open specialties, then deep specialties, then the capstone.</p><div class="famgrid">${FAMILIES.map((F, f) => famCard(f)).join('')}</div>
+  const S = SEASONS[seasonNow()], sIx = Object.keys(SEASONAL).map(Number), cur = sIx.filter(i => SEASONAL[i] === seasonNow());
+  const seasonal = `<section class="card season" style="--sc:${S[2]};margin-bottom:10px"><div class="spread"><b>${S[1]} ${S[0]} careers</b><small class="muted">${seasonDaysLeft()} days left</small></div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${cur.map(i => `<button class="btn small ${s.career === i ? 'primary' : ''}" data-act="seasonalWork" data-arg="${i}">${careers[i][1]} ${esc(careers[i][0])}${s.progress[i]?.mastered ? ' ✓' : ''}</button>`).join('')}</div><small class="muted">Collected: ${sIx.filter(i => s.progress[i]?.mastered).map(i => careers[i][1]).join(' ') || 'none yet'} · ${sIx.filter(i => s.progress[i]?.mastered).length}/8 seasonal careers</small></section>`;
+  return seasonal + `<p class="muted" style="font-size:13px;margin:0 0 10px">Learn a family's three degree skills on the Life Grid to earn its degree. Master careers to open specialties, then deep specialties, then the capstone.</p><div class="famgrid">${FAMILIES.map((F, f) => famCard(f)).join('')}</div>
   <section class="card" style="margin-top:12px"><b>Careers found on the Life Grid · ${found}/${grid}</b><p class="muted" style="font-size:13px;margin:4px 0 8px">One-off and crossover careers outside the families. Explore the Grid to discover them.</p><button class="btn small" data-act="careerFilter" data-arg="all">See all careers</button></section>`;
 }
 function famNodeBtn(i, extra = '') {
@@ -3015,9 +3225,10 @@ function familySheetHtml(f) {
   const F = FAMILIES[f], r = degreeRank(f), m = famMastered(f);
   const deg = r < 0 ? `<div class="card" style="display:grid;gap:6px"><b>Earn the ${esc(F.name)} degree</b><small class="muted">Learn these ${F.degree.length} skills on the Life Grid.${s.legacy && s.legacy.trade === f ? ' (Family trade: you already hold it.)' : ''}</small><div class="row" style="flex-wrap:wrap;gap:6px">${F.degree.map(nm => `<span class="chip small ${owned(byName[nm]) ? 'gold' : ''}">${owned(byName[nm]) ? '✓ ' : ''}${esc(nm)}</span>`).join('')}</div><button class="btn small primary" data-act="famPath" data-arg="${f}" style="justify-self:start">${icon('grid', 16)}Show the path</button></div>`
     : `<div class="card" style="display:grid;gap:4px"><div class="spread"><b>${DEG_NAMES[r]} in ${esc(F.name)}</b><span class="chip small gold">+${pct(DEG_BONUS[r])} impact here</span></div><small class="muted">${r < 3 ? 'Master ' + (DEG_AT[r + 1] - m) + ' more ' + esc(F.name) + ' career' + (DEG_AT[r + 1] - m === 1 ? '' : 's') + ' for ' + DEG_NAMES[r + 1] + '.' : r === 3 ? 'Master ' + esc(F.cap) + ' for a Doctorate.' : 'Top rank. Well done, Doctor.'}</small><div class="fambar"><i style="width:${(m / F.all.length * 100).toFixed(0)}%"></i></div></div>`;
+  const herit = (F.heritage || []).map(([si, di, tr]) => `<div class="fbranch"><span class="ftrait" style="color:#9C6B42">🌳 Heritage branch${s.legacy && s.legacy.gen >= 2 ? '' : ' · generation 2+'}</span><div class="frow">${famNodeBtn(si)}<span class="farrow">${icon('chev', 14)}</span>${famNodeBtn(di)}</div></div>`).join('');
   const cols = F.branches.map((b, k) => `<div class="fbranch"><span class="ftrait">Branch ${k + 1} · ${({ regenerate: 'Regrowing', shield: 'Shielded', burst: 'Bursting', armored: 'Armored', evasive: 'Evasive', enraged: 'Enraged', draining: 'Draining' })[b[2]] || 'Steady'} obstacles</span><div class="frow">${famNodeBtn(F.specI[k])}<span class="farrow">${icon('chev', 14)}</span>${famNodeBtn(F.deepI[k])}</div></div>`).join('');
   return `<div class="spread"><h2>${F.emoji} ${esc(F.name)} family</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div>${deg}
-  <div class="ftree" style="--fc:${F.c}"><span class="flabel">Base career</span>${famNodeBtn(F.baseI)}<span class="flabel">Specialty → deep specialty</span><div class="fcols">${cols}</div><span class="flabel">Capstone · needs every deep specialty</span>${famNodeBtn(F.capI)}<small class="muted" style="text-align:center">Also needs Legend skills: ${F.capReqs.map(nm => (owned(byName[nm]) ? '✓ ' : '') + esc(nm)).join(' · ')}</small></div>
+  <div class="ftree" style="--fc:${F.c}"><span class="flabel">Base career</span>${famNodeBtn(F.baseI)}<span class="flabel">Specialty → deep specialty</span><div class="fcols">${cols}${herit}</div><span class="flabel">Capstone · needs every deep specialty</span>${famNodeBtn(F.capI)}<small class="muted" style="text-align:center">Also needs Legend skills: ${F.capReqs.map(nm => (owned(byName[nm]) ? '✓ ' : '') + esc(nm)).join(' · ')}</small></div>
   <button class="btn wide" data-act="famGrid" data-arg="${f}" style="margin-top:10px">${icon('grid', 16)}Open the ${esc(F.name)} grid · ${FAM_GRID[f].filter(id => !nodeById[id].hub && owned(id)).length}/${FAM_GRID[f].length - 1} skills</button>
   <small class="muted" style="display:block;margin-top:8px">Specialty obstacles show their family trait on stages 2, 4 and 6. Tap an open career to work there.</small>`;
 }
@@ -3026,13 +3237,40 @@ function diplomasHtml() {
   return `<p class="muted" style="font-size:13px;margin:-2px 0 8px">${held} of 12 degrees · ${docs} Doctorate${docs === 1 ? '' : 's'}. Each degree adds impact while you work in its family, and ranks up as you master its careers.</p><div class="diplomas">${FAMILIES.map((F, f) => { const r = degreeRank(f), k = F.degree.filter(nm => owned(byName[nm])).length; return `<button class="diploma ${r < 0 ? 'off' : 'r' + r}" data-act="famSheet" data-arg="${f}" style="--fc:${F.c}"><span class="demo">${F.emoji}</span><b>${esc(F.name)}</b><span class="dpill">${r < 0 ? 'Not enrolled' : DEG_NAMES[r]}</span><small>${r < 0 ? k + '/' + F.degree.length + ' degree skills' : '+' + pct(DEG_BONUS[r]) + ' impact'}</small></button>`; }).join('')}</div>`;
 }
 
+// ---------------- v0.21: seasons, holidays and people ----------------
+function seasonBanner() {
+  const S = SEASONS[seasonNow()], H = holidayNow(), sc = Object.keys(SEASONAL).filter(i => SEASONAL[i] === seasonNow()).map(Number);
+  return `<section class="card season" style="--sc:${S[2]}"><div class="spread"><b>${S[1]} ${S[0]} · ${S[3]}</b><small class="muted">${seasonDaysLeft()} days left</small></div><small>${H ? `${H[1]} <b>${esc(H[0])}</b>: +20% money and more Lucky Breaks. ` : ''}Seasonal careers: ${sc.map(i => esc(careers[i][0]) + (s.progress[i]?.mastered ? ' ✓' : '')).join(', ')}${s.level < 20 ? ' (from level 20)' : ''}. They leave when the season ends.</small></section>`;
+}
+function peopleSummary() { const P = P0(); return `${P.friends.length} friend${P.friends.length === 1 ? '' : 's'}${P.partner ? ' · ' + (P.married ? 'married' : 'dating') : ''}${P.kids.length ? ' · ' + P.kids.length + ' kid' + (P.kids.length === 1 ? '' : 's') : ''}`; }
+function personCard(kind, k, p, emoji, name, sub, perk) {
+  const ready = canHang(p), full = p.bond >= BOND_MAX, mins = Math.ceil((HANG_CD - (s.lifeClock - (p.last ?? -1e9))) / 60);
+  return `<section class="card person"><div class="pface">${emoji}</div><div class="pbody"><div class="spread"><b>${esc(name)}</b><span class="chip small">Bond ${p.bond}/${BOND_MAX}</span></div><small class="muted">${esc(sub)}</small><div class="fambar"><i style="width:${p.bond * 10}%"></i></div><small><b>${esc(perk)}</b></small>
+  <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn small" data-act="hangOut" data-arg="${kind}:${k}" ${!ready || full ? 'disabled' : ''}>${full ? 'Best of friends' : ready ? 'Hang out' : 'Hang out in ' + mins + 'm'}</button>${full ? '' : `<button class="btn small" data-act="giftPerson" data-arg="${kind}:${k}" ${s.money < giftCost(p.bond) ? 'disabled' : ''}>Gift · ${money$(giftCost(p.bond))}</button>`}</div></div></section>`;
+}
+function lifePeople() {
+  const P = P0(), slots = friendSlots(), nextAt = FRIEND_AT.find(l => s.level < l);
+  const friends = P.friends.map((p, k) => { const F = FRIENDS[p.n], fam = FAMILIES.find(x => x.key === F[3]); return personCard('friend', k, p, F[1], F[0], F[2], `+${p.bond}% impact in ${fam.name}`); }).join('');
+  let partner = '';
+  if (P.partner) { const Q = PARTNERS[P.partner.n], b = P.partner.bond; partner = personCard('partner', 0, P.partner, Q[1], Q[0], Q[2], `+${b}% XP and +${b}% money${P.movedIn ? ' · moved in: +5% composure' : ''}${P.married ? ' · married: +5% XP' : ''}`)
+    + (!P.movedIn ? `<button class="btn wide" data-act="moveIn" ${b < 5 ? 'disabled' : ''}>Move in together${b < 5 ? ' · bond 5' : ''}</button>` : !P.married ? `<button class="btn wide primary" data-act="marry" ${b < 8 || s.money < weddingCost() ? 'disabled' : ''}>Get married · ${money$(weddingCost())}${b < 8 ? ' · bond 8' : ''}</button>` : P.kids.length < 3 ? `<button class="btn wide" data-act="haveKid" ${s.money < babyCost() || (P.kids.length && P.kids[P.kids.length - 1].bond < 3) ? 'disabled' : ''}>Start a family · ${money$(babyCost())}${P.kids.length && P.kids[P.kids.length - 1].bond < 3 ? ' · youngest needs bond 3' : ''}</button>` : '');
+  } else if (P.dating) partner = `<p class="muted" style="font-size:13px">Three dating profiles. Pick one:</p><div class="list">${P.dating.map(n => `<button class="card dprof" data-act="choosePartner" data-arg="${n}"><span class="pface">${PARTNERS[n][1]}</span><span><b>${esc(PARTNERS[n][0])}</b><small>${esc(PARTNERS[n][2])}</small></span></button>`).join('')}</div>`;
+  else partner = s.level >= PARTNER_AT ? `<button class="btn wide primary" data-act="startDating">${icon('heart', 16)}Try dating</button>` : `<p class="muted">Dating opens at level ${PARTNER_AT}.</p>`;
+  const kids = P.kids.map((p, k) => personCard('kid', k, p, ['👶', '🧒', '👧'][k] || '🧒', p.name, `Loves anything ${FAMILIES[p.fam].name.toLowerCase()}. Your heir candidate.`, `+${p.bond}% composure · talent: ${FAMILIES[p.fam].name}`)).join('');
+  const heir = heirOf();
+  return `${sub('People')}<p class="muted" style="font-size:13px;margin-top:-4px">Hang out every 10 minutes, or give gifts, to raise bonds. Bonds give permanent bonuses this generation.</p>
+  <div class="sechead"><h2>Friends · ${P.friends.length}/${slots}</h2></div>${friends}${P.friends.length < slots ? `<button class="btn wide" data-act="meetFriend">${icon('plus', 16)}Meet someone new</button>` : nextAt ? `<p class="muted" style="font-size:13px">Another friend slot opens at level ${nextAt}.</p>` : ''}
+  <div class="sechead"><h2>Partner</h2></div>${partner}
+  ${P.married ? `<div class="sechead"><h2>Kids · ${P.kids.length}/3</h2></div>${kids}${heir ? `<p class="muted" style="font-size:13px">Your heir is ${esc(heir.name)} (highest bond). When you retire they take over: +${heir.bond * 2} legacy points and a ${FAMILIES[heir.fam].name} degree from day one.</p>` : ''}` : ''}`;
+}
+
 // ---------------- life ----------------
 function affordKey(prices) { return prices.filter(p => p <= s.money).length; }
 function renderLife() {
   const el = $('scr-life');
   const prices = [...items.map((a, i) => isEveryday(i) ? shopPrice(i, 0) : 0), ...furniture.map(f => f[2]), ...rooms.map(r => r[2]), ...homePrices, ...pets.map((p, i) => p[1] * ((s.pets[i] || 0) + 1)), ...careers.map((c, i) => i ? businessCost(i) : 0), ...equippedItems().map(it => rankCost(it).money), ...TRAINING.map(([k]) => trainingCost(k))];
-  if (!changed('life', [s.courses, lifeView, lifeView === 'research' ? Math.floor(s.lifeClock / 5) : 0, s.rActive.length, JSON.stringify(s.research), affordKey(prices), s.parts, s.bag.length, gearVer, s.home, s.rooms, s.furniture, s.decor, s.pets, s.activePet, s.businesses, s.owned.length, masteredCount(), s.training, s.look, s.career])) return;
-  keepScroll(el, () => el.innerHTML = lifeView === 'research' ? lifeResearch() : lifeView === 'home' ? lifeHome() : lifeView === 'gear' ? lifeGear() : lifeView === 'shop' ? lifeShop() : lifeView === 'pets' ? lifePets() : lifeView === 'training' ? lifeTraining() : lifeView === 'look' ? lifeLook() : lifeBusiness());
+  if (!changed('life', [s.courses, lifeView, lifeView === 'research' ? Math.floor(s.lifeClock / 5) : 0, s.rActive.length, JSON.stringify(s.research), affordKey(prices), s.parts, s.bag.length, gearVer, s.home, s.rooms, s.furniture, s.decor, s.pets, s.activePet, s.businesses, s.owned.length, masteredCount(), s.training, s.look, s.career, JSON.stringify(s.people), Math.floor(s.lifeClock / 30), seasonNow(), !!holidayNow()])) return;
+  keepScroll(el, () => el.innerHTML = lifeView === 'research' ? lifeResearch() : lifeView === 'home' ? lifeHome() : lifeView === 'gear' ? lifeGear() : lifeView === 'shop' ? lifeShop() : lifeView === 'pets' ? lifePets() : lifeView === 'people' ? lifePeople() : lifeView === 'training' ? lifeTraining() : lifeView === 'look' ? lifeLook() : lifeBusiness());
 }
 const sub = title => `<div class="subhead"><button class="iconbtn" data-act="life" data-arg="home" aria-label="Back to Life">${icon('back', 20)}</button><h1>${title}</h1></div>`;
 const statLine = (p, h, d, extra = []) => [p && '+' + fmt(p) + ' impact', h && '+' + fmt(h) + ' composure', d && '+' + fmt(d) + ' resistance', ...extra].filter(Boolean).join(' · ');
@@ -3047,7 +3285,9 @@ function lifeHome() {
   <div class="bonuses"><span class="chip">${statLine(Math.round(i * 2 + b.p * hm), Math.round(i * 25 + b.h * hm), Math.round(i + b.d * hm)) || 'No home bonuses yet'}</span>${b.xp ? `<span class="chip">+${Math.round(b.xp * 100)}% XP</span>` : ''}${b.income ? `<span class="chip">+${Math.round(b.income * 100)}% income</span>` : ''}</div>
   ${i < 3 ? `<div style="text-align:center;margin-top:10px"><button class="btn primary" data-act="homeUp" ${s.money < homePrices[i] ? 'disabled' : ''}>${icon('up', 18)}Move to ${homeNames[i + 1]} · $${fmt(homePrices[i])}</button><div class="muted" style="font-size:12px;font-weight:700;margin-top:6px">${['Adds a second floor and three rooms', 'Adds two floors and the gym', 'Unlocks the art studio, a blue roof and a garden'][i]}</div></div>` : ''}</section>
   ` : `<section class="card lockcard">${icon('life', 34, '#8A7F6C')}<div><b>Your home opens when you master Everyday Life</b><small class="muted">Stage ${Math.min(10, (ev.unlocked || 0) + 1)} of 10 · keep battling the Everyday obstacles. Your gear lives on the You tab.</small></div></section>`}
+  ${seasonBanner()}
   <div class="tiles">
+   ${!peopleOpen() ? `<div class="ltile locked"><h2>People</h2>${icon('lock', 28, '#8A7F6C')}<small>Unlocks: ${s.challenge === 'lonewolf' ? 'not this generation (Lone Wolf)' : 'reach level 15'}</small></div>` : `<button class="ltile" data-act="life" data-arg="people"><h2>People</h2><span class="big">${peopleSummary()}</span><small>Friends, partner and family</small></button>`}
    ${!lifeOpen('pets') ? lockTile('pets', 'Companion') : `<button class="ltile" data-act="life" data-arg="pets"><h2>Companion</h2>${pet !== null ? petArt(pet).replace('width="65" height="65"', 'width="44" height="40"') : icon('pet', 32, '#8A7F6C')}<small>${pet !== null ? pets[pet][0] + ' · Rank ' + s.pets[pet] : 'Adopt a companion'}</small></button>`}
    ${!lifeOpen('business') ? lockTile('business', 'Businesses') : `<button class="ltile" data-act="life" data-arg="business"><h2>Businesses</h2><span class="big">$${businessIncome().toFixed(1)}/min</span><small>${Object.keys(s.businesses).length} open · master careers for more</small></button>`}
    ${!libraryOpen() ? `<div class="ltile locked"><h2>Library</h2>${icon('lock', 28, '#8A7F6C')}<small>Unlocks: build the Library room</small></div>` : `<button class="ltile" data-act="life" data-arg="research"><h2>Library</h2>${icon('grid', 30, '#2F6F68')}<small>${s.rActive.length ? s.rActive.length + ' researching' : 'Start a research project'}</small></button>`}
@@ -3170,7 +3410,7 @@ function renderJournal() {
   const wk = weeklyState(), mcN = masteredCount(), L = s.legacy;
   keepScroll(el, () => el.innerHTML = `<div class="gridhead"><h1>Journal</h1></div>
   <section class="card" style="margin-bottom:12px"><div class="spread"><b>Weekly challenge</b><span class="chip small ${wk.done ? 'gold' : ''}">${wk.done ? 'Done · +5 skill points' : 'Resets Monday · +5 skill points'}</span></div><div style="margin-top:6px;font-weight:700">${esc(wk.w[0])}</div><div class="achmeter"><i style="width:${Math.min(100, wk.prog / wk.target * 100).toFixed(1)}%"></i></div><small class="muted">${fmt(Math.min(wk.prog, wk.target))} / ${fmt(wk.target)}</small></section>
-  <section class="card" style="margin-bottom:12px"><div class="spread"><b>The Next Generation${L ? ' · Generation ' + L.gen : ''}</b>${L ? `<span class="chip small gold">${L.points} legacy points</span>` : ''}</div><small class="muted">${mcN >= RETIRE_AT ? 'You can retire! Your kid takes over with heirlooms that make every generation stronger.' : `Master ${RETIRE_AT} careers to retire and pass the torch (${mcN}/${RETIRE_AT}). Your kid inherits the house, pets, businesses and a big head start.`}</small><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn small ${mcN >= RETIRE_AT ? 'primary' : ''}" data-act="retireSheet" ${mcN >= RETIRE_AT ? '' : 'disabled'}>Retire · +${legacyEarned()} legacy</button>${L ? '<button class="btn small" data-act="heirloomSheet">Heirlooms & family album</button>' : ''}</div></section>
+  <section class="card" style="margin-bottom:12px"><div class="spread"><b>The Next Generation${L ? ' · Generation ' + L.gen : ''}</b>${L ? `<span class="chip small gold">${L.points} legacy points</span>` : ''}</div><small class="muted">${mcN >= RETIRE_AT ? 'You can retire! Your kid takes over with heirlooms that make every generation stronger.' : `Master ${RETIRE_AT} careers to retire and pass the torch (${mcN}/${RETIRE_AT}). Your kid inherits the house, pets, businesses and a big head start.`}</small><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn small ${mcN >= RETIRE_AT ? 'primary' : ''}" data-act="retireSheet" ${mcN >= RETIRE_AT ? '' : 'disabled'}>Retire · +${legacyEarned()} legacy</button>${L ? '<button class="btn small" data-act="heirloomSheet">Heirlooms & family album</button><button class="btn small" data-act="legacyGrid">🌳 Legacy grid</button>' : ''}</div>${s.challenge ? `<small class="muted" style="display:block;margin-top:6px">Challenge: ${esc(CHALLENGES.find(c => c[0] === s.challenge)[1])} · ${challengeDone() ? 'on track' : 'missed'}</small>` : ''}</section>
   <section class="card">${rows.map(([n, a, b]) => `<div class="stat"><div class="spread"><span>${n}</span><b>${a} / ${b}</b></div><div class="meter"><i style="width:${(a / b * 100).toFixed(1)}%"></i></div></div>`).join('')}</section>
   <details class="card" style="margin-bottom:12px"><summary><b>Fun facts · ${(s.factsSeen || []).length}/${Object.keys(FACTS).length}</b> ${icon('chev', 16)}</summary><small class="muted">One real fact per career, learned on your first day there.</small><div class="factlist">${(s.factsSeen || []).slice().reverse().map(i => `<p><b>${esc(careers[i][0])}</b> ${esc(FACTS[careers[i][0]] || '')}</p>`).join('') || '<p class="muted">Start a new career to learn your first one.</p>'}</div></details>
   <div class="sechead"><h2>Achievements · ${s.achievements.length}/${achievements.length}</h2><span class="muted" style="font-size:12px;font-weight:700">+1 skill point each</span></div>
@@ -3194,6 +3434,10 @@ function renderJournal() {
    <li>Career families: 12 families (Science, Health, Arts…) each have a degree, a base career, specialties, deep specialties and a capstone. Learn a family's three degree skills on the Life Grid to earn a Certificate; master its careers to rank up to Associate, Bachelor's, Master's and Doctorate. Each rank adds impact while you work in that family. Specialties have a signature obstacle trait.</li>
    <li>One-off and crossover careers still unlock straight from skills on the Life Grid. A few crossovers also need skills from a family grid.</li>
    <li>Family grids: each family has its own small grid with boosters, a lifestyle ring and its Legend skills. Your degree opens it ring by ring: Certificate, Associate, Bachelor's, then Master's for the Legend skills its capstone needs.</li>
+   <li>Seasons follow the real calendar. Each season gives a small bonus and two seasonal careers that are only open during it (from level 20). Holidays add +20% money, more Lucky Breaks and a holiday life event.</li>
+   <li>People (from level 15): make up to 3 friends, date, move in, marry and have up to 3 kids. Bonds give bonuses, and your highest-bond kid becomes your heir.</li>
+   <li>Legacy grid: spend legacy points on permanent family bonuses (Grid tab → 🌳 Legacy). Optional generation challenges multiply the legacy points you earn.</li>
+   <li>Heritage branches: from generation 2, eight families gain an extra branch (for example Village Blacksmith → Master Bladesmith).</li>
    <li>Legend careers (tier 5) sit on the outer Legend ring of the Grid, past the lifestyle loops. They are the hardest jobs in the game.</li>
    <li>Obstacles have traits (armored, evasive, enraged…). Tap the trait badge in battle to see its counter.</li>
    <li>Abilities can be ranked up with skill points (+20% per rank). Keystones on the Grid add ability and research slots.</li>
@@ -3204,7 +3448,7 @@ function renderJournal() {
   <section class="card" style="display:grid;gap:10px">
    <label class="spread" style="font-weight:700;font-size:14px;min-height:44px"><span>Auto-switch careers after a mastery or when stuck</span><input type="checkbox" data-act="autoNext" ${s.autoNext ? 'checked' : ''} style="width:22px;height:22px;accent-color:#2F6F68"></label>
    <div class="row" style="flex-wrap:wrap"><button class="btn small" data-act="save">${icon('save', 16)}Save now</button><button class="btn small" data-act="export">${icon('download', 16)}Export</button><button class="btn small" data-act="copySave">${icon('save', 16)}Copy save</button><button class="btn small" data-act="import">${icon('upload', 16)}Import</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
-   <small class="muted">${esc(saveStatus)} · stored in this browser · v0.20</small>
+   <small class="muted">${esc(saveStatus)} · stored in this browser · v0.21</small>
    <div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><b style="font-size:14px">Cloud save</b><small class="muted">${esc(cloud.status)}</small>${!cloud.on ? '' : cloud.user ? `<div class="row" style="flex-wrap:wrap"><button class="btn small primary" data-act="cloudPush">${icon('upload', 16)}Save to cloud now</button><button class="btn small ghost" data-act="cloudSignOut">Sign out</button></div>` : cloud.ready ? `<button class="btn small primary" style="justify-self:start" data-act="cloudSignIn">Sign in with Google</button>` : ''}</div>
    <div class="row" style="flex-wrap:wrap"><button class="btn small" data-act="feedback">${icon('chat', 16)}Send feedback</button><button class="btn small" data-act="playStats">${icon('chart', 16)}Play stats</button><button class="btn small" data-act="tutReplay">${icon('repeat', 16)}Replay tutorial</button></div>
    <button class="btn small" style="color:#9A3412;justify-self:start" data-act="newgameSheet">Start a new game…</button>
@@ -3242,10 +3486,13 @@ function renderSheet() {
      ${row('The family home', inh.home ? homeNames[inh.home] + ' with all furniture' : 'none yet')}
      ${row('The family pets', inh.pets ? inh.pets + (inh.pets === 1 ? ' companion' : ' companions') + ', ranks kept' : 'none yet')}
      ${row('Family businesses', inh.nBiz ? inh.nBiz + ', at half their level' : 'none yet')}
+     ${(() => { const hr = s.challenge === 'lonewolf' ? null : heirOf(); return row('Your heir', hr ? esc(hr.name) + ': +' + hr.bond * 2 + ' legacy points and a ' + FAMILIES[hr.fam].name + ' degree from day one' : 'no kids yet, so a surprise kid takes over'); })()}
      ${row('Family trade', inh.trade ? 'a ' + inh.trade + ' degree from day one' : 'master careers in a family first')}
      ${row('Bedtime stories', '+' + inh.lp + ' starting skill points')}
      ${row('Also kept', 'achievements, heirlooms, fun facts, look')}</div>
-    <small class="muted" style="display:block;margin:8px 2px">Your kid starts at level 1 with no skills, careers, gear, money or research. Then spend your legacy points on heirlooms.</small>
+    <small class="muted" style="display:block;margin:8px 2px">Your kid starts at level 1 with no skills, careers, gear, money or research. Then spend legacy points on heirlooms and the Legacy grid.</small>
+    ${s.challenge ? `<div class="card" style="margin-bottom:8px"><b>This generation's challenge: ${esc(CHALLENGES.find(c => c[0] === s.challenge)[1])}</b><small class="muted" style="display:block">${challengeDone() ? 'Completed! Legacy points ×' + CHALLENGES.find(c => c[0] === s.challenge)[3] + '.' : 'Not completed, so no bonus.'}</small></div>` : ''}
+    <div class="sechead"><h2>Challenge for the next generation</h2></div><div class="list">${[['', 'No challenge', 'Play normally.', 1], ...CHALLENGES].map(c => `<button class="card chal ${(s.nextChallenge || '') === c[0] ? 'on' : ''}" data-act="setChallenge" data-arg="${c[0]}"><b>${esc(c[1])}${c[3] > 1 ? ' · legacy ×' + c[3] : ''}</b><small>${esc(c[2])}</small></button>`).join('')}</div>
     <button class="btn primary wide" data-act="doRetire" style="margin-top:6px">Retire and start Generation ${g}</button>`;
   } else if (sheetKind === 'heirlooms') {
     const L = s.legacy || { points: 0, album: [], gen: 1 };
@@ -3362,7 +3609,7 @@ const ACT = {
   closeSheet: () => closeSheet(),
   search: () => { const f = $('searchRow'); f.hidden = !f.hidden; if (!f.hidden) $('skillSearch').focus(); },
   region: a => { const R = REGIONS[+a]; MAP.region = +a; Object.assign(MAP.view, { cx: R.cx, cy: R.cy, w: Math.max(R.w, $('mapwrap').getBoundingClientRect().width / 1.05) }); applyView(); },
-  zoomIn: () => zoom(.75), zoomOut: () => zoom(1.33), zoomAll: () => { MAP.region = -1; Object.assign(MAP.view, mapScope < 0 ? { cx: 0, cy: 0, w: 5200 } : { cx: 0, cy: -160, w: 1000 }); applyView(); delete sig.regions; renderRegions(); },
+  zoomIn: () => zoom(.75), zoomOut: () => zoom(1.33), zoomAll: () => { MAP.region = -1; Object.assign(MAP.view, mapScope === -2 ? { cx: 0, cy: 0, w: 1400 } : mapScope < 0 ? { cx: 0, cy: 0, w: 5200 } : { cx: 0, cy: -160, w: 1000 }); applyView(); delete sig.regions; renderRegions(); },
   famGrid: a => { closeSheet(); setScreen('grid'); setScope(+a); },
   goal: () => { showPath = !showPath; const g = nextGoal(); if (showPath && g && g.first) selectNode(g.first, true); else { updateMap(); renderNodeSheet(); } renderGoal(); },
   learn: () => learnSelected(),
@@ -3393,6 +3640,7 @@ const ACT = {
   course: () => { if (takeCourse()) notice('Class complete! +1 skill point.'); },
   rematch: a => { const i = +a; if (setCareer(i, true)) { s.rematch = i; resetBattle(); hp = stats().h; setScreen('battle'); notice('Expert rematch: ' + rematchEnemy(i)[0]); } },
   retireSheet: () => openSheet('retire'),
+  legacyGrid: () => { closeSheet(); setScreen('grid'); setScope(-2); },
   heirloomSheet: () => openSheet('heirlooms'),
   buyHeirloom: a => { if (buyHeirloom(a)) notice('Heirloom upgraded!'); },
   doRetire: () => { const old = lifeTitle(), lv = s.level; if (retire()) { trophyQueue = []; hideTip(); closeSheet(); for (const k in sig) delete sig[k]; goalCache.key = ''; if (MAP.nodes) Object.values(MAP.nodes).forEach(r => r.cls = ''); MAP.edges.forEach(e => e.cls = ''); log('Generation ' + s.legacy.gen + ' begins. Your parent, ' + old + ', retired at level ' + lv + '.'); setScreen('battle'); renderAll(); save(); openSheet('heirlooms'); } },
@@ -3403,9 +3651,19 @@ const ACT = {
   equipBest: () => { equipBestGear(); notice('Equipped your best gear.'); },
   equipCounters: () => { const ct = counterOf(careerType(s.track)), n = equipCounters(); notice(n ? `Equipped ${n} ${FAMILIES[ct].name} item${n === 1 ? '' : 's'}: +${counterCount() * 5}% impact here.` : `No ${FAMILIES[ct].name} gear in your bag yet. Gear drops lean toward counters while you work here.`); },
   typeInfo: () => openSheet('types'),
+  hangOut: a => { const [k, i] = a.split(':'); if (hangOut(k, +i)) { const p = personRef(k, +i); notice(['Coffee and gossip.', 'A long walk and a longer talk.', 'You watched a terrible movie together. Perfect.', 'Board game night. Friendships were tested.'][Math.floor(Math.random() * 4)] + ' Bond ' + p.bond + '.'); dirty = true; } },
+  giftPerson: a => { const [k, i] = a.split(':'); if (giftPerson(k, +i)) { notice('They loved it. Bond ' + personRef(k, +i).bond + '.'); dirty = true; } },
+  meetFriend: () => { const n = meetFriend(); if (n != null) { notice('You met ' + FRIENDS[n][0] + '! ' + FRIENDS[n][2]); log('New friend: ' + FRIENDS[n][0] + '.'); dirty = true; } },
+  startDating: () => { startDating(); dirty = true; },
+  choosePartner: a => { if (choosePartner(+a)) { notice('First date with ' + PARTNERS[+a][0] + '. It went great. Mostly.'); log('Dating ' + PARTNERS[+a][0] + '.'); dirty = true; } },
+  moveIn: () => { if (moveIn()) { notice('Moved in together! There are now twice as many mugs.'); log('Moved in with ' + PARTNERS[s.people.partner.n][0] + '.'); dirty = true; } },
+  marry: () => { if (marry()) { notice('You got married! The cake was enormous.'); log('Married ' + PARTNERS[s.people.partner.n][0] + '!'); fx('win'); dirty = true; } },
+  haveKid: () => { const k = haveKid(); if (k) { notice('Welcome, ' + k.name + '! Already showing a talent for ' + FAMILIES[k.fam].name + '.'); log(k.name + ' joined the family.'); fx('win'); dirty = true; } },
+  setChallenge: a => { s.nextChallenge = a || null; dirty = true; if (sheetKind === 'retire') renderSheet(); },
+  seasonalWork: a => { const i = +a; if (!qualifies(careers[i])) { notice(s.level < 20 ? 'Seasonal careers open at level 20.' : 'Out of season. Come back in ' + SEASONS[SEASONAL[i]][0].toLowerCase() + '.'); return; } ACT.work(String(i)); },
   evtOpen: () => { if (s.evt) openSheet('event'); },
-  evtSkip: () => { s.evt = null; s.nextEvt = s.lifeClock + 240 + Math.random() * 120; closeSheet(); },
-  evtChoose: a => { if (!s.evt) return; const E = LIFE_EVENTS[s.evt.i], c = E[+a]; applyEffects(c[1]); s.stats.events = (s.stats.events || 0) + 1; log(E[0] + ': ' + c[0] + '. ' + c[2]); s.evt = null; s.nextEvt = s.lifeClock + 240 + Math.random() * 120; closeSheet(); notice(c[2]); dirty = true; },
+  evtSkip: () => { if (s.evt && s.evt.hk) (s.holidayDone ||= []).push(s.evt.hk); s.evt = null; s.nextEvt = s.lifeClock + 240 + Math.random() * 120; closeSheet(); },
+  evtChoose: a => { if (!s.evt) return; const E = s.evt.h ? HOLIDAY_EVENTS[s.evt.h] : LIFE_EVENTS[s.evt.i], c = E[+a]; if (s.evt.hk) (s.holidayDone ||= []).push(s.evt.hk); applyEffects(c[1]); s.stats.events = (s.stats.events || 0) + 1; log(E[0] + ': ' + c[0] + '. ' + c[2]); s.evt = null; s.nextEvt = s.lifeClock + 240 + Math.random() * 120; closeSheet(); notice(c[2]); dirty = true; },
   rankUp: a => { const [u, how] = a.split(':'), it = bagItem(+u); if (rankUp(+u, how)) notice(items[it.b][0] + ' is now Rank ' + RANK_NAMES[it.k] + '!'); },
   itemSheet: a => openSheet('item', +a),
   lockItem: a => { const it = bagItem(+a); if (it) { it.lock = !it.lock; gearVer++; } },
