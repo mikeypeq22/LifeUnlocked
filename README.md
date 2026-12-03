@@ -8,7 +8,7 @@ A cozy idle RPG about growing up: battle everyday obstacles, learn skills on the
 - Works on phone and desktop browsers. No install or sign-in.
 - Your progress saves in your own browser on this device. Clearing site data resets it.
 - To move a save between devices: Journal → Settings → Copy save, then Import on the other device.
-- Version: v0.25 (playtest build). New players get a short tutorial; tap ? at the top for tips on any screen.
+- Version: v0.26 (playtest build). New players get a short tutorial; tap ? at the top for tips on any screen.
 - Found something? Journal → Settings → Send feedback copies your notes plus play stats.
 
 ## Feedback

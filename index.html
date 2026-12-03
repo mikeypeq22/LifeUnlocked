@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F6F1E6">
-<title>Life, Unlocked • v0.25</title>
+<title>Life, Unlocked • v0.26</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -44,6 +44,11 @@ svg{display:block}
 .link{color:var(--teal);font-weight:800;font-size:13px;min-height:44px;padding:0 4px}
 .card{background:var(--card);border-radius:18px;padding:12px}
 .card.summit.off{opacity:.72}
+.ladder{display:grid;gap:6px;margin-top:10px}.lstep{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}.lstep>span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#EEE7DA;color:#8A7F6C;font-weight:800;font-size:13px}.lstep.ok>span{background:#2F6F68;color:#fff}.lstep small{display:block;color:var(--muted);font-size:12.5px}
+.region.pulse{animation:legpulse 1.6s ease-in-out infinite}@keyframes legpulse{0%,100%{box-shadow:0 0 0 0 #E9A23B66}50%{box-shadow:0 0 0 6px #E9A23B22}}
+.sdot.gated{opacity:1;cursor:pointer}
+.battlestats .expertc{background:#FFF3D6;color:#7A4B07}
+.battlestats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.battlestats .nextc{margin:0;display:flex;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#E6F1EE;color:#1F4744;border:0}
 .item.sold{opacity:.55}
 .craft{display:grid;gap:4px}.cstep{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}.cnum{width:30px;height:30px;border-radius:50%;background:#2F6F68;color:#fff;font-weight:800;display:grid;place-items:center}
 .cbody{display:grid;gap:6px}.carrow{text-align:center;color:#2F6F68;font-weight:800;font-size:18px;line-height:1}
@@ -493,10 +498,10 @@ dialog::backdrop{background:#1F474466}
       </div>
       <div class="ticker" id="ticker" aria-live="polite"></div>
       <div class="buffs" id="buffs"></div>
+      <div class="battlestats muted" id="battleStats"></div>
+      <div id="nudge"></div>
       <div class="sechead"><h2>Abilities</h2><button class="link" data-act="loadout" id="slotCount"></button></div>
       <div class="abilities" id="abilities"></div>
-      <div id="nudge"></div>
-      <div class="battlestats muted" id="battleStats"></div>
     </section>
     <section class="screen" id="scr-grid" aria-label="Life Grid">
       <div class="gridhead"><h1>Life Grid</h1><span class="chip gold" id="gridLP"></span><button class="iconbtn" data-act="search" aria-label="Find a skill" data-icon="search"></button></div>
@@ -1101,7 +1106,7 @@ const FAMILIES=[
 {key:'civic',name:'Public Service',emoji:'🏛️',c:'#6a7fb0',degree:['Communication','Listening','Compassion'],base:'Community Volunteer',branches:[['Firefighter','Fire Chief','burst'],['Social Worker','Activist','regenerate'],['City Council Member','Senator','shield'],['Translator','Diplomat','evasive']],cap:'Peace Envoy',capReqs:['World Stage','Peacemaking']}];
 const FAM_NODE={}, DEG_NAMES=['Certificate','Associate','Bachelor\'s','Master\'s','Doctorate','Professor Emeritus'], DEG_BONUS=[.03,.06,.10,.15,.25,.35], DEG_AT=[0,1,2,4,6,8],
   // v0.23: family XP needed for each rank (earned by winning in that family's careers, also while away)
-  DEG_XP=[0,4e3,6e4,1.5e6,1.2e7,1.5e8], DEG_GATE={spec:1,deep:2,deep2:3,cap:3};
+  DEG_XP=[0,0,6e4,1.5e6,4e6,1.5e8], DEG_GATE={spec:1,deep:2,deep2:3,cap:3};
 FAMILIES.forEach((F,f)=>{
   const id=n=>{const i=careers.findIndex(c=>c[0]===n);if(i<1)throw new Error('family career missing: '+n);return i;};
   F.baseI=id(F.base);F.specI=F.branches.map(b=>id(b[0]));F.deepI=F.branches.map(b=>id(b[1]));F.capI=id(F.cap);F.all=[F.baseI,...F.specI,...F.deepI,F.capI];
@@ -1210,28 +1215,29 @@ const KID_NAMES=['Mia','Leo','Ava','Noah','Zoe','Eli','Ivy','Max','Ruby','Finn',
 // [id, name, cost, req, x, y, effect: {bonusKey: value} or {start: {...}}, desc]
 const LEGACY_NODES=[
 ['leg-root','Family Roots',0,[],0,0,{},'Where every generation starts.'],
-['leg-xp1','Bedtime Stories',3,['leg-root'],-150,-90,{xp:.1},'+10% XP for every generation.'],
-['leg-money1','Piggy Bank',3,['leg-root'],150,-90,{money:.1},'+10% money for every generation.'],
-['leg-p1','Family Grit',3,['leg-root'],-150,90,{pPct:.05},'+5% impact for every generation.'],
-['leg-h1','Family Hugs',3,['leg-root'],150,90,{hpPct:.05},'+5% composure for every generation.'],
-['leg-start1','Trust Fund',4,['leg-money1'],280,-180,{start:{money:5000}},'Each new generation starts with $5,000.'],
-['leg-start2','Inheritance',8,['leg-start1'],400,-280,{start:{money:100000}},'Each new generation starts with $100,000 more.'],
-['leg-away1','Long Naps',4,['leg-h1'],280,180,{away:2},'+2 hours of time-away progress.'],
-['leg-away2','Family Vacation',8,['leg-away1'],400,280,{away:4},'+4 more hours of time-away progress.'],
-['leg-lp1','Head of the Class',5,['leg-xp1'],-280,-180,{start:{lp:5}},'+5 starting skill points each generation.'],
-['leg-lp2','Family Tutors',10,['leg-lp1'],-400,-280,{start:{lp:10}},'+10 more starting skill points.'],
-['leg-slot','Extra Hands',10,['leg-p1'],-280,180,{slots:1},'+1 ability slot.'],
-['leg-crit','Lucky Genes',6,['leg-slot'],-400,280,{crit:.03},'+3% lucky hit chance.'],
-['leg-xp2','Family Wisdom',8,['leg-xp1','leg-money1'],0,-200,{xp:.2},'+20% more XP.'],
-['leg-money2','Family Fortune',8,['leg-xp2'],0,-330,{money:.2},'+20% more money.'],
-['leg-r','Library Card for Life',6,['leg-p1','leg-h1'],0,200,{rslots:1,research:.15},'+1 research slot and +15% research speed.'],
-['leg-p2','Family Legend',10,['leg-r'],0,330,{pPct:.1,hpPct:.1},'+10% impact and composure.'],
-['leg-trade','Family Trade+',8,['leg-money2'],0,-460,{start:{trade2:1}},'The family your kid inherits a degree in (your family trade) starts at Associate instead of Certificate.'],
-['leg-heir','Gifted Heir',8,['leg-p2'],0,460,{heir:.5},'Your heir\'s talent is 50% stronger.'],
-['leg-parts','Garage Full of Stuff',4,['leg-start1'],520,-160,{parts:.2,start:{parts:300}},'+20% parts and 300 starting parts.'],
-['leg-gear','Hand-Me-Downs',5,['leg-away1'],520,160,{gear:.15},'+15% gear stats.'],
-['leg-loot','Treasure Map',6,['leg-lp1'],-520,-160,{loot:.15},'+15% gear drops.'],
-['leg-speed','Fast Family',6,['leg-crit'],-520,160,{speed:.1},'+10% attack speed.']];
+['leg-xp1','Bedtime Stories',9,['leg-root'],-150,-90,{xp:.1},'+10% XP for every generation.'],
+['leg-money1','Piggy Bank',9,['leg-root'],150,-90,{money:.1},'+10% money for every generation.'],
+['leg-p1','Family Grit',9,['leg-root'],-150,90,{pPct:.05},'+5% impact for every generation.'],
+['leg-h1','Family Hugs',9,['leg-root'],150,90,{hpPct:.05},'+5% composure for every generation.'],
+['leg-start1','Trust Fund',12,['leg-money1'],280,-180,{start:{money:5000}},'Each new generation starts with $5,000.'],
+['leg-start2','Inheritance',24,['leg-start1'],400,-280,{start:{money:100000}},'Each new generation starts with $100,000 more.'],
+['leg-away1','Long Naps',12,['leg-h1'],280,180,{away:2},'+2 hours of time-away progress.'],
+['leg-away2','Family Vacation',24,['leg-away1'],400,280,{away:4},'+4 more hours of time-away progress.'],
+['leg-lp1','Head of the Class',15,['leg-xp1'],-280,-180,{start:{lp:5}},'+5 starting skill points each generation.'],
+['leg-lp2','Family Tutors',30,['leg-lp1'],-400,-280,{start:{lp:10}},'+10 more starting skill points.'],
+['leg-slot','Extra Hands',30,['leg-p1'],-280,180,{slots:1},'+1 ability slot.'],
+['leg-crit','Lucky Genes',18,['leg-slot'],-400,280,{crit:.03},'+3% lucky hit chance.'],
+['leg-xp2','Family Wisdom',24,['leg-xp1','leg-money1'],0,-200,{xp:.2},'+20% more XP.'],
+['leg-money2','Family Fortune',24,['leg-xp2'],0,-330,{money:.2},'+20% more money.'],
+['leg-r','Library Card for Life',18,['leg-p1','leg-h1'],0,200,{rslots:1,research:.15},'+1 research slot and +15% research speed.'],
+['leg-p2','Family Legend',30,['leg-r'],0,330,{pPct:.1,hpPct:.1},'+10% impact and composure.'],
+['leg-will','The Family Will',24,['leg-money2'],170,-430,{inherit:.1},'Your kid inherits 10% more of your money (20% in total).'],
+['leg-trade','Family Trade+',24,['leg-money2'],0,-460,{start:{trade2:1}},'The family your kid inherits a degree in (your family trade) starts at Associate instead of Certificate.'],
+['leg-heir','Gifted Heir',24,['leg-p2'],0,460,{heir:.5},'Your heir\'s talent is 50% stronger.'],
+['leg-parts','Garage Full of Stuff',12,['leg-start1'],520,-160,{parts:.2,start:{parts:300}},'+20% parts and 300 starting parts.'],
+['leg-gear','Hand-Me-Downs',15,['leg-away1'],520,160,{gear:.15},'+15% gear stats.'],
+['leg-loot','Treasure Map',18,['leg-lp1'],-520,-160,{loot:.15},'+15% gear drops.'],
+['leg-speed','Fast Family',18,['leg-crit'],-520,160,{speed:.1},'+10% attack speed.']];
 // ---------------- v0.21: holidays (real calendar) and generation challenges ----------------
 // [name, emoji, start [month, day], end [month, day], bonus text]  months are 1-12
 const HOLIDAYS=[['New Year','🎆',[12,31],[1,2]],['Valentine\'s Day','💝',[2,13],[2,15]],['Halloween','🎃',[10,29],[11,1]],['Thanksgiving','🦃',null,null],['Winter Holidays','🎁',[12,20],[12,26]]];
@@ -1342,6 +1348,8 @@ const SUMMITS=[
 ['climate','The Climate Summit','🌎',['nature','science','travel'],4,['The Melting Glacier','The Gridlocked Talks','The Planet-Saving Pact'],'Every country in one room. Nobody brought snacks.']];
 Object.assign(FACTS,{});
 achievements.push(ach('Summit Seeker','Careers','Climb your first Summit.',s=>Object.keys(s.summitBest||{}).length,1),ach('On Top of the World','Careers','Climb all 14 Summits.',s=>Object.keys(s.summitBest||{}).length,14),ach('Mayor','Home & life','Put up all 14 Neighborhood buildings.',s=>Object.keys((s.town&&s.town.b)||{}).length,14),ach('Professor','Careers','Become a Professor Emeritus in any family.',s=>Object.values(s.degrees||{}).some(r=>r>=5)?1:0,1));
+
+achievements.push(ach('Legend of the Trade','Careers','Beat an Expert V boss.',s=>s.stats.expertV||0,1),ach('Hall of Legends','Careers','Beat Expert V bosses in 10 careers.',s=>s.stats.expertV||0,10));
 
 // ======================================================================
 //  v0.16 systems: gear 2.0, bonuses, research, grid variety, traits,
@@ -1595,7 +1603,11 @@ function takeCourse() { const c = courseCost(); if (s.money < c || s.challenge =
 
 // ---------- v0.17: Expert rematches past mastery (Expert I-V) ----------
 const expertRank = t => (s.progress[t] && s.progress[t].erank) || 0;
-function rematchEnemy(t) { const E = trackEnemies(t), b = E[E.length - 1], r = expertRank(t) + 1; return ['Expert ' + b[0].replace(/^The /, '') + ' ' + RANK_NAMES[r], '', Math.round(b[2] * Math.pow(1.7, r)), Math.round(b[3] * Math.pow(1.25, r) * 10) / 10, Math.round(b[4] * (1 + r)), Math.round(b[5] * (1 + r)), careers[t][0], 'Expert rematch']; }
+// v0.26: Expert bosses are much tougher, have their own names, and higher ranks need more levels
+const EXPERT_NAMES = ['', 'Tougher', 'Seasoned', 'Veteran', 'Elite', 'Legendary'];
+function rematchEnemy(t) { const E = trackEnemies(t), b = E[E.length - 1], r = expertRank(t) + 1; return [EXPERT_NAMES[r] + ' ' + b[0].replace(/^The /, ''), '', Math.round(b[2] * Math.pow(2.6, r)), Math.round(b[3] * Math.pow(1.45, r) * 10) / 10, Math.round(b[4] * (1 + 2 * r)), Math.round(b[5] * (1 + 2 * r)), careers[t][0], 'Expert ' + RANK_NAMES[r] + ' boss']; }
+const expertLevel = t => { const g = bossGate(t), r = expertRank(t) + 1; return g ? Math.round(g.lv * (1 + .15 * r)) + 5 * r : 0; };
+const expertOpen = t => !!(t && s.progress[t]?.mastered && expertRank(t) < 5 && s.level >= expertLevel(t));
 
 // ---------- v0.17: The Next Generation (prestige) ----------
 const HEIRLOOMS = [ // [key, name, bonus key, per rank, max, joke]  (v0.18: roughly 2.5x stronger)
@@ -1609,20 +1621,27 @@ const HEIRLOOMS = [ // [key, name, bonus key, per rank, max, joke]  (v0.18: roug
   ['headstart', 'Head Start', 'startLP', 3, 10, '+3 skill points at the start of each generation.']];
 const legacyRank = k => (s.legacy && s.legacy.perks && s.legacy.perks[k]) || 0;
 const legacyBonus = key => HEIRLOOMS.reduce((v, h) => h[2] === key ? v + legacyRank(h[0]) * h[3] : v, 0);
-const heirloomCost = k => legacyRank(k) + 1;
-const RETIRE_AT = 45;
+const heirloomCost = k => 3 * (legacyRank(k) + 1); // v0.26: 3x steeper, so maxing heirlooms takes several lives
+const RETIRE_AT = 45; // v0.26: only used by the Lone Wolf challenge; everyone else retires when a child is ready
+// v0.26: you retire once one of your kids is fully bonded (10/10): that kid takes over the family
+const readyKid = () => (s.people?.kids || []).find(k => k.bond >= BOND_MAX) || null;
+const canRetire = () => s.challenge === 'lonewolf' ? masteredCount() >= RETIRE_AT : !!readyKid();
+const retireNeedText = () => s.challenge === 'lonewolf' ? `Master ${RETIRE_AT} careers (Lone Wolf challenge)` : !s.people?.kids?.length ? 'Have a child, then raise their bond to 10/10 (Life → People)' : `Raise a child's bond to 10/10 (best so far: ${Math.max(...s.people.kids.map(k => k.bond))}/10)`;
+// v0.26: part of your money passes to your kid
+const inheritPct = () => .1 + legacyTree('inherit');
+
 // v0.23 estate: leftovers become legacy points when you retire (nothing you saved up is wasted)
 const estateParts = () => ({ lp: Math.floor((s.lp || 0) / 4), parts: 3 * Math.floor(Math.log10((s.parts || 0) + 1)), money: 3 * Math.floor(Math.log10(Math.max(0, s.money || 0) + 1)) });
 const estate = () => { const e = estateParts(); return e.lp + e.parts + e.money; };
 function retireTotal() { const ch = s.challenge && challengeDone() ? CHALLENGES.find(c => c[0] === s.challenge) : null, heir = s.challenge === 'lonewolf' ? null : heirOf(); return Math.round(legacyEarned() * (ch ? ch[3] : 1) + (heir ? heir.bond * 2 * (1 + legacyTree('heir')) : 0)) + estate() + (s.summitLegacy || 0); }
 // v0.23: nudge to retire once new masteries dry up
 const nothingLeft = () => !careers.some((c, i) => i && !s.progress[i]?.mastered && qualifies(c));
-const retireReady = () => masteredCount() >= RETIRE_AT && (nothingLeft() || (s.playTime - (s.lastMasteryAt ?? s.playTime)) > 3 * 3600);
+const retireReady = () => canRetire() && (nothingLeft() || (s.playTime - (s.lastMasteryAt ?? s.playTime)) > 3 * 3600);
 // v0.23: Expert milestones (total Expert ranks across all careers)
 const EXPERT_MS = [[10, 'lp', 5, '+5 skill points'], [25, 'pPct', .03, '+3% impact'], [50, 'lp', 10, '+10 skill points'], [100, 'hpPct', .05, '+5% composure'], [175, 'speed', .05, '+5% attack speed'], [250, 'lp', 25, '+25 skill points'], [400, 'pPct', .08, '+8% impact'], [600, 'xp', .15, '+15% XP']];
 const expertTotal = () => Object.values(s.progress).reduce((a, p) => a + (p.erank || 0), 0);
 function checkExpertMs() { s.expertMs ||= 0; const n = expertTotal(); while (s.expertMs < EXPERT_MS.length && n >= EXPERT_MS[s.expertMs][0]) { const m = EXPERT_MS[s.expertMs++]; if (m[1] === 'lp') s.lp += m[2]; bonusMemo.t = ''; log(`Expert milestone: ${m[0]} Expert ranks! ${m[3]}.`); if (typeof notice === 'function') notice(`👑 Expert milestone · ${m[0]} ranks · ${m[3]}`); dirty = true; } }
-function legacyEarned() { return masteredCount() + Math.floor(s.level / 15) + Math.floor(s.achievements.length / 3) + 2 * Object.values(s.progress).reduce((a, p) => a + (p.erank || 0), 0); }
+function legacyEarned() { return masteredCount() + Math.floor(s.level / 15) + Math.floor(s.achievements.length / 3) + Object.values(s.progress).reduce((a, p) => a + (p.erank || 0), 0); }
 // automatic, no shopping needed: every past generation makes the family name a little more famous
 const familyFame = () => s.legacy ? (s.legacy.gen - 1) * .2 : 0;
 // careers any ancestor mastered: obstacles have 30% less composure and the mastery boss opens at a 15% lower level
@@ -1633,11 +1652,11 @@ function lifeTitle() {
   return ['The Bookworm', 'The Techie', 'The Hustler', 'The Tinkerer', 'The Gym Rat', 'The Caretaker', 'The Artist', 'The Social Butterfly', 'The Renaissance Kid', 'The Everyday Hero'][isNaN(d) ? 9 : d];
 }
 function retire() {
-  if (masteredCount() < RETIRE_AT) return false;
-  const inherit = inheritance();
+  if (!canRetire()) return false;
+  const inherit = inheritance(), cash = Math.floor(Math.max(0, s.money) * inheritPct());
   const keep = { achievements: s.achievements, legacy: s.legacy || { points: 0, perks: {}, gen: 1, album: [], known: [] }, tipsSeen: s.tipsSeen, look: s.look, stats: s.stats, weekly: s.weekly, autoNext: s.autoNext, factsSeen: s.factsSeen, discovered: s.discovered,
     home: s.home, rooms: s.rooms, furniture: s.furniture, decor: s.decor, collectedFurniture: s.collectedFurniture, collectedGear: s.collectedGear, pets: s.pets, activePet: s.activePet, businesses: {}, town: s.town, summitBest: s.summitBest };
-  const L = keep.legacy; L.known ||= []; L.tree ||= []; const ch = s.challenge && challengeDone() ? CHALLENGES.find(c => c[0] === s.challenge) : null, heir = s.challenge === 'lonewolf' ? null : heirOf();
+  const L = keep.legacy; L.known ||= []; L.tree ||= []; const ch = s.challenge && challengeDone() ? CHALLENGES.find(c => c[0] === s.challenge) : null, heir = s.challenge === 'lonewolf' ? null : (readyKid() || heirOf());
   L.points += retireTotal(); L.lastEstate = estate();
   L.album.push({ gen: L.gen, title: lifeTitle(), level: s.level, mastered: masteredCount(), career: careers[s.career][0], played: Math.round(s.playTime), challenge: ch ? ch[1] : null, heir: heir ? heir.name : null, partner: s.people?.partner ? PARTNERS[s.people.partner.n][0] : null }); L.gen++;
   L.heirFam = heir ? heir.fam : null; L.heirName = heir ? heir.name : null;
@@ -1647,8 +1666,9 @@ function retire() {
   const nextChallenge = s.nextChallenge || null;
   const famXP = {}; for (const f in (s.famXP || {})) famXP[f] = Math.floor(s.famXP[f] * (.25 + legacyTree('famXP')));
   const townOwned = s.owned.filter(id => id.startsWith('town-')), bestScore = Math.max(s.bestScore || 0, lifeScore().total), rockySeen = (s.rocky || []).slice();
-  s = fresh(); Object.assign(s, keep); s.degrees = {}; s.famXP = famXP; s.expertMs = 0; s.bestScore = bestScore; s.rocky = rockySeen; s.owned.push(...townOwned); s.challenge = nextChallenge; s.genStart = s.playTime; if (nextChallenge === 'lonewolf') s.activePet = null;
-  s.money += legacyStart('money'); s.lp += legacyStart('lp'); s.parts += legacyStart('parts'); s.tut = -1; s.lifeSeen = []; s.prevCareer = 0; s.lp += legacyBonus('startLP') + s.achievements.length; s.legacyTotal = L.points;
+  const degSeen = s.degrees || {}; // keep the 'best rank seen' so re-earning degrees in a new life doesn't celebrate 14 times
+  s = fresh(); Object.assign(s, keep); s.degrees = degSeen; s.famXP = famXP; s.expertMs = 0; s.bestScore = bestScore; s.rocky = rockySeen; s.owned.push(...townOwned); s.challenge = nextChallenge; s.genStart = s.playTime; if (nextChallenge === 'lonewolf') s.activePet = null;
+  s.money += cash + legacyStart('money'); s.inherited = cash; s.lp += legacyStart('lp'); s.parts += legacyStart('parts'); s.tut = -1; s.lifeSeen = []; s.prevCareer = 0; s.lp += legacyBonus('startLP') + s.achievements.length; s.legacyTotal = L.points;
   setTrack(0); resetBattle(); return true;
 }
 // what the kid inherits (shown on the retire sheet before you commit)
@@ -1704,7 +1724,7 @@ function famNeeds(i) {
   if (!degreeEarned(N.f)) return 'Needs a ' + F.name + ' degree: learn ' + F.degree.filter(n => !owned(byName[n])).join(', ');
   const miss = N.parents.filter(q => !s.progress[q]?.mastered).map(q => careers[q][0]);
   if (miss.length) return 'Master ' + miss.join(', ') + ' first';
-  const g = DEG_GATE[N.role] || 0; if (degreeRank(N.f) < g) return `Needs a ${DEG_NAMES[g]} in ${F.name}: ` + degNeedText(N.f, degreeRank(N.f) + 1);
+  const g = DEG_GATE[N.role] || 0; if (degreeRank(N.f) < g) return `Needs a ${DEG_NAMES[g]} in ${F.name}: ` + degNeedText(N.f, degreeRank(N.f) + 1) + ` (win in any ${F.name} career to earn XP)`;
   if (N.role === 'cap') return 'Needs Legend skills: ' + F.capReqs.filter(n => !owned(byName[n])).join(', ');
   return '';
 }
@@ -1979,17 +1999,17 @@ const lifeOpen = k => LIFE_UNLOCKS[k][2](s);
 const offlineCap = () => (BAL.offlineBase + s.owned.filter(id => nodeById[id]?.offline).length + bonus('away')) * 3600;
 
 // ---------------- state ----------------
-const SAVE_KEY = 'lifeUnlocked-v25';
-const fresh = () => ({ xp: 0, level: 1, lp: 4, money: 0, owned: ['origin'], equipped: [], career: 0, stage: 0, unlocked: 0, auto: true, autoNext: true, paused: false, gear: [], home: 0, inventory: {}, parts: 0, wins: 0, track: 0, progress: {}, retry: 0, last: Date.now(), discovered: [], rooms: [], furniture: {}, decor: {}, furnitureFinds: 0, pets: {}, activePet: null, businesses: {}, town: { b: {} }, collectedGear: [], collectedFurniture: [], achievements: [], presets: [null, null, null], gearLv: {}, goalCareer: 0, training: { p: 0, h: 0, d: 0 }, retryTarget: null, lossStreak: 0, patience: 24, look: { skin: 1, hair: 0, hairColor: 0, outfit: -1 }, sp: 0, attr: { drive: 0, resil: 0, grit: 0, luck: 0 }, practice: null, practiceEnemy: null, stats: { crits: 0, bigHit: 0, bosses: 0, clutch: 0, practice: 0, defeats: 0, earned: 0, look: 0, awayStages: 0 }, playTime: 0, history: [], lifeSeen: null, tut: 0, tipsSeen: [], bag: [], equip: {}, research: {}, rActive: [], lifeClock: 0, abilRank: {}, interviewed: [], uid: 0, autoEquip: true, courses: 0, factsSeen: [], rematch: null, legacy: null, weekly: null, version: 25 });
+const SAVE_KEY = 'lifeUnlocked-v26';
+const fresh = () => ({ xp: 0, level: 1, lp: 4, money: 0, owned: ['origin'], equipped: [], career: 0, stage: 0, unlocked: 0, auto: true, autoNext: true, paused: false, gear: [], home: 0, inventory: {}, parts: 0, wins: 0, track: 0, progress: {}, retry: 0, last: Date.now(), discovered: [], rooms: [], furniture: {}, decor: {}, furnitureFinds: 0, pets: {}, activePet: null, businesses: {}, town: { b: {} }, collectedGear: [], collectedFurniture: [], achievements: [], presets: [null, null, null], gearLv: {}, goalCareer: 0, training: { p: 0, h: 0, d: 0 }, retryTarget: null, lossStreak: 0, patience: 24, look: { skin: 1, hair: 0, hairColor: 0, outfit: -1 }, sp: 0, attr: { drive: 0, resil: 0, grit: 0, luck: 0 }, practice: null, practiceEnemy: null, stats: { crits: 0, bigHit: 0, bosses: 0, clutch: 0, practice: 0, defeats: 0, earned: 0, look: 0, awayStages: 0 }, playTime: 0, history: [], lifeSeen: null, tut: 0, tipsSeen: [], bag: [], equip: {}, research: {}, rActive: [], lifeClock: 0, abilRank: {}, interviewed: [], uid: 0, autoEquip: true, courses: 0, factsSeen: [], rematch: null, legacy: null, weekly: null, version: 26 });
 let s = fresh();
 try {
-  const keys = [SAVE_KEY, 'lifeUnlocked-v24', 'lifeUnlocked-v23', 'lifeUnlocked-v22', 'lifeUnlocked-v21', 'lifeUnlocked-v20', 'lifeUnlocked-v19', 'lifeUnlocked-v18', 'lifeUnlocked-v17', 'lifeUnlocked-v16', 'lifeUnlocked-v15', 'lifeUnlocked-v13', 'lifeUnlocked-v12', 'lifeUnlocked-v11', 'lifeUnlocked-v10', 'lifeUnlocked-v09', 'lifeUnlocked-v08', 'lifeUnlocked-v07', 'lifeUnlocked-v06', 'lifeUnlocked-v05', 'lifeUnlocked-v04', 'lifeUnlocked-v03'];
+  const keys = [SAVE_KEY, 'lifeUnlocked-v25', 'lifeUnlocked-v24', 'lifeUnlocked-v23', 'lifeUnlocked-v22', 'lifeUnlocked-v21', 'lifeUnlocked-v20', 'lifeUnlocked-v19', 'lifeUnlocked-v18', 'lifeUnlocked-v17', 'lifeUnlocked-v16', 'lifeUnlocked-v15', 'lifeUnlocked-v13', 'lifeUnlocked-v12', 'lifeUnlocked-v11', 'lifeUnlocked-v10', 'lifeUnlocked-v09', 'lifeUnlocked-v08', 'lifeUnlocked-v07', 'lifeUnlocked-v06', 'lifeUnlocked-v05', 'lifeUnlocked-v04', 'lifeUnlocked-v03'];
   let raw = null; for (const k of keys) { const v = localStorage.getItem(k); if (v) { raw = JSON.parse(v); break; } }
   if (raw && Array.isArray(raw.owned) && Array.isArray(raw.equipped) && Array.isArray(raw.gear)) { s = { ...fresh(), ...raw }; migrateStatPoints(raw); }
 } catch { }
 // saves from before v0.12 get a stat point for every level already reached
 function migrateStatPoints(raw) { if (raw && !raw.attr) s.sp = Math.max(0, (raw.level || 1) - 1); }
-function sanitize() { if (!Number.isFinite(s.lp)) s.lp = 0;  if (s.seenDisc === undefined) s.seenDisc = s.discovered.filter(i => i > 0).length; s.pid ||= (crypto.randomUUID ? crypto.randomUUID() : 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2)); migrateBusinesses(); if (!s.famXP) { s.famXP = {}; for (const f in (s.degrees || {})) if (s.degrees[f] > 0) s.famXP[f] = DEG_XP[Math.min(s.degrees[f], 4)]; } if (s.legacy && !s.legacy.v18) { s.legacy.v18 = true; s.legacy.known ||= []; s.legacy.points += s.legacy.album.reduce((a, g) => a + Math.round(g.mastered * 2 / 3 + g.level / 30), 0); } s.version = 25;
+function sanitize() { if (!Number.isFinite(s.lp)) s.lp = 0;  if (s.seenDisc === undefined) s.seenDisc = s.discovered.filter(i => i > 0).length; s.pid ||= (crypto.randomUUID ? crypto.randomUUID() : 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2)); migrateBusinesses(); if (!s.famXP) { s.famXP = {}; for (const f in (s.degrees || {})) if (s.degrees[f] > 0) s.famXP[f] = DEG_XP[Math.min(s.degrees[f], 4)]; } if (s.legacy && !s.legacy.v18) { s.legacy.v18 = true; s.legacy.known ||= []; s.legacy.points += s.legacy.album.reduce((a, g) => a + Math.round(g.mastered * 2 / 3 + g.level / 30), 0); } s.version = 26;
   s.owned = s.owned.filter(id => nodeById[id]); if (!s.owned.includes('origin')) s.owned.unshift('origin');
   s.equipped = s.equipped.filter(n => abilities[n]);
   s.gear = s.gear.filter(i => items[i]);
@@ -2267,8 +2287,8 @@ function win() {
   if (s.summit && curSummit()) { s.wins++; loot(); loot(); gainXP(e[4]); s.money += e[5]; s.stats.earned += e[5]; const keep = hp; summitWin(); resetBattle(); if (s.summit) hp = Math.min(stats().h, keep + stats().h * .3); dirty = true; return; }
   if (s.rematch != null && s.rematch === s.track) {
     s.wins++; p.wins = (p.wins || 0) + 1; loot(); loot(); gainXP(e[4]); addFamXP(s.track, e[4] * 3); s.money += e[5]; s.stats.earned += e[5];
-    p.erank = expertRank(s.track) + 1; s.lp += 2; s.rematch = null; s.stats.experts = (s.stats.experts || 0) + 1;
-    log('Expert ' + RANK_NAMES[p.erank] + ' in ' + careers[s.track][0] + '! +2 skill points.'); notice('Expert ' + RANK_NAMES[p.erank] + ': ' + careers[s.track][0] + ' · +2 skill points'); resetBattle(); dirty = true; return;
+    p.erank = expertRank(s.track) + 1; const elp = 1 + p.erank; s.lp += elp; s.rematch = null; s.stats.experts = (s.stats.experts || 0) + 1; if (p.erank === 5) s.stats.expertV = (s.stats.expertV || 0) + 1;
+    log('Expert ' + RANK_NAMES[p.erank] + ' in ' + careers[s.track][0] + '! +' + elp + ' skill points.'); notice('Expert ' + RANK_NAMES[p.erank] + ': ' + careers[s.track][0] + ' · +' + elp + ' skill points'); if (typeof celebrate === 'function' && p.erank === 5) celebrate({ expert: s.track }); resetBattle(); dirty = true; return;
   }
   s.wins++; p.wins = (p.wins || 0) + 1; loot(); furnitureLoot(); gainXP(e[4]); addFamXP(s.track, e[4]); s.money += e[5]; s.stats.earned += e[5];
   if (hp < stats().h * .1) s.stats.clutch++;
@@ -2286,7 +2306,7 @@ function win() {
   if (s.stage === s.unlocked && s.unlocked < enemies.length - 1) {
     if (typeof sfx === 'function') sfx('stage'); const oldRank = careerRank(s.track), lp = stageLP(s.track, s.unlocked); s.unlocked++; p.unlocked = s.unlocked; s.lp += lp;
     if (s.track && careerRank(s.track) > oldRank) log(careers[s.track][0] + ' promoted to ' + rankNames[careerRank(s.track)] + '!');
-    log('Stage cleared!' + (lp ? ' +' + lp + ' skill point' + (lp > 1 ? 's' : '') + '.' : '') + ' Next: ' + enemies[s.unlocked][0]); notice('Stage cleared' + (lp ? ' · +' + lp + ' skill point' + (lp > 1 ? 's' : '') : '')); dirty = true;
+    log('Stage cleared!' + (lp ? ' +' + lp + ' skill point' + (lp > 1 ? 's' : '') + '.' : '') + ' Next: ' + enemies[s.unlocked][0]); notice('Stage cleared' + (lp ? ' · +' + lp + ' skill point' + (lp > 1 ? 's' : '') : '') + (isGated(s.track, s.unlocked) ? ' · the boss needs level ' + bossGate(s.track).lv : '')); dirty = true;
   }
   if (s.stage === enemies.length - 1 && !p.mastered) {
     p.mastered = true; justMastered = true; s.lastMasteryAt = s.playTime; logHistory('mastery:' + s.track); const lp = (s.track ? 0 : stageLP(0)) + (s.track ? BAL.masteryLP : BAL.lifeMasteryLP); s.lp += lp; dirty = true;
@@ -2981,14 +3001,13 @@ const GUIDE = [
 <p>That's it. There's no way to "lose". If something is too hard, you just aren't strong enough <i>yet</i>, and time fixes that.</p>
 ${rockySays('Think of it like a garden. You plant, you leave, you come back to tomatoes. I am, of course, the decorative rock in this garden.')}`],
 ['goal', '🏆', 'What am I trying to do?', `
-<p>You start as a nobody with a rock (hi). The goal is to live the <b>most impressive life you can</b>. In this game, that means four things:</p>
-<ol><li><b>Master careers.</b> Every career has six obstacles. Beat all six and you've mastered it. There are 186 to collect, plus more in later lives.</li>
-<li><b>Learn skills.</b> Skills live on the Life Grid. They unlock careers and make you stronger.</li>
-<li><b>Grow your stats.</b> Impact (how hard you hit), composure (how much you can take) and resistance (how little it hurts). The Life Grid is the biggest source.</li>
-<li><b>Earn degrees.</b> Each of the 14 career families has a degree, from Certificate all the way to Professor Emeritus.</li></ol>
-<p>All four add up to your <b>Life Score</b>. You can see it at the top of the Journal. When leaderboards arrive, Life Score is what they'll rank.</p>
+<p>You start as a nobody with a rock (hi). The goal is to build a <b>family legacy</b>, one life at a time. Each life has three parts:</p>
+<ol><li><b>Gain knowledge.</b> Master careers (there are 186), learn skills on the Life Grid, grow your stats, and earn a degree in each of the 14 career families.</li>
+<li><b>Build wealth.</b> Earn money, upgrade your home, and grow a whole neighborhood that pays you rent.</li>
+<li><b>Pass it on.</b> Raise a kid. When they're ready, you retire and they take over with everything you built, plus permanent bonuses. Then they do it all again, faster.</li></ol>
+<p>Your <b>Life Score</b> (top of the Journal) adds up your careers, skills, Life Grid stats and degrees. When leaderboards arrive, that's what they'll rank.</p>
 <div class="gscore">${'{{score}}'}</div>
-${rockySays('Is this a midlife crisis simulator? No. It\'s a whole-life crisis simulator. Much more efficient.')}`],
+${rockySays('Is this a midlife crisis simulator? No. It\'s a whole-family crisis simulator. Much more efficient.')}`],
 ['battle', '⚔️', 'Battles', `
 <p>Every career is a line of <b>obstacles</b>: "The Jammed Printer", "The Surprise Inspection", that sort of thing. You fight them automatically.</p>
 <ul><li>The <b>green bar</b> is your composure. The <b>red bar</b> is the obstacle's.</li>
@@ -3016,7 +3035,7 @@ ${rockySays('Follow the glow. It\'s not a cult. Probably.')}`],
 <ul><li>A career becomes <b>discovered</b> when you learn its skills. Then you can start it once you're strong enough.</li>
 <li>Beat its boss to <b>master</b> it. A mastery gives bonus skill points, a permanent perk, and moves a tenant into your neighborhood.</li>
 <li>Careers come in <b>tiers</b>. Tier 1 careers go fast, so you get a feel for things. Each tier after that takes longer, roughly twice as long per career.</li>
-<li>A mastered career can be fought again as an <b>Expert rematch</b> (I to V): a tougher boss for double loot.</li></ul>
+<li>A mastered career has <b>Expert bosses</b> (I to V). Tap the 👑 button under the fight. Each one is much tougher than the last, needs a higher level, and gives more skill points.</li></ul>
 <p>Stuck? Open the career card. "Not ready yet" tells you what's missing: a level, a number of skills, or a degree.</p>
 ${rockySays('Career advice from a rock: show up, stay solid, never lose your temper. That\'s it. That\'s the whole TED talk.')}`],
 ['life', '🏠', 'Money, gear and your life', `
@@ -3032,10 +3051,12 @@ ${rockySays('Money can\'t buy happiness. It can buy a really nice couch, which i
 <p>Careers are grouped into <b>14 families</b>: Science, Health, Law, Travel and so on. Each family is a tree:</p>
 <p><b>Base career → specialties → deep specialties → capstone</b> (the top job). Some branches go one step further to a <b>master specialty</b>.</p>
 <p>To climb a family, you need its <b>degree</b>:</p>
-<ol><li>Learn the family's three degree skills on the Life Grid. That's your <b>Certificate</b>.</li>
-<li>Win fights in that family's careers to earn <b>family XP</b>. Mastered careers count. Time away counts.</li>
-<li>Family XP plus a few masteries raise your rank: <b>Associate</b> opens specialties, <b>Bachelor's</b> opens deep specialties, <b>Master's</b> opens the capstone.</li>
+<ol><li><b>Certificate:</b> learn the family's three degree skills on the Life Grid. This opens the base career.</li>
+<li><b>Associate:</b> master the base career. This opens the specialties.</li>
+<li><b>Bachelor's:</b> earn family XP by winning in the family's careers (mastered ones count, and so does time away). This opens the deep specialties.</li>
+<li><b>Master's:</b> more family XP and a few more masteries. This opens the top job.</li>
 <li><b>Doctorate</b> and <b>Professor Emeritus</b> are bragging rights with big bonuses.</li></ol>
+<p>Each family screen shows these steps with checkmarks, plus a <b>Work there</b> button that picks the best career to earn its XP.</p>
 <p>Every rank adds impact in that family and adds to your Life Score. Track them under You → Degrees.</p>
 ${rockySays('Yes, you can get a doctorate by working the same job a lot. That\'s called tenure. Look it up. Actually, don\'t.')}`],
 ['town', '🏘️', 'Your neighborhood', `
@@ -3051,16 +3072,16 @@ ${rockySays('I\'d like a small rock garden on the corner lot. For research purpo
 <ul><li>Each Summit needs a degree rank in two or three families.</li><li>You fight three phases in a row and only recover a little in between.</li><li>The first win gives skill points, <b>+2% impact forever</b> and legacy points when you retire.</li><li>A harder tier opens every generation.</li></ul>
 <p>Find them under Careers → Families.</p>
 ${rockySays('Why climb a Summit? Because it\'s there. And because +2% impact forever is a very good reason.')}`],
-['retire', '👶', 'Retiring (why starting over is good)', `
-<p>This is the big one. Once you've mastered ${'{{retireAt}}'} careers, you can <b>retire</b>. Your kid takes over and starts a new life. Idle games call this <b>prestige</b>.</p>
-<p>Starting over sounds bad. It isn't. Here's what your kid gets:</p>
-<ul><li><b>Legacy points</b>, for everything you did. Spend them on heirlooms and the Legacy grid: permanent bonuses that never go away.</li>
-<li><b>Family fame</b>: more XP and money, automatically.</li>
-<li><b>Family know-how</b>: obstacles in careers you mastered get weaker, and their bosses open sooner.</li>
-<li>Your <b>home, pets and whole neighborhood</b>, plus part of your family XP.</li>
-<li>New things to do: <b>Heritage careers</b> and harder <b>Summit</b> tiers.</li></ul>
-<p><b>Every life goes faster than the one before.</b> In our tests, a first life takes about 40 minutes to master 20 careers. The second life does it in about 3 minutes and finishes everything in well under the time the first one took. After a few retirements, early careers fly by and you spend your time on the fun, hard stuff.</p>
-<p><b>When should I retire?</b> When new masteries slow down to a crawl. The Journal shows a "Your story so far" card when it's a good moment, plus how many legacy points you'd get. Leftover skill points, parts and money turn into legacy points too, so nothing goes to waste.</p>
+['retire', '👶', 'Passing it on (retiring)', `
+<p>This game is about a family, not just one life. Gain <b>knowledge</b>, build <b>wealth</b>, then pass it all to your kid so they can keep building your family's <b>legacy</b>. Idle games call this <b>prestige</b>.</p>
+<p><b>How to get there:</b> Life → People. Date someone (from level 40), move in, get married and have a kid. Hang out with your kid or give gifts until their bond reaches <b>10/10</b>. Then you can retire, and they take over.</p>
+<p>Starting over sounds bad. It isn't. Your kid gets:</p>
+<ul><li><b>Legacy points</b> for everything you did. Spend them on <b>heirlooms</b> (Journal) and the <b>Legacy grid</b> (a special grid that appears after your first retirement). Those bonuses last forever.</li>
+<li><b>Part of your money</b> (10% to start), your <b>home, pets and whole neighborhood</b>, and part of your family XP.</li>
+<li><b>Family fame</b> (more XP and money) and <b>family know-how</b> (careers you mastered get easier).</li>
+<li>New things to do: <b>Heritage careers</b> and harder <b>Summits</b>.</li></ul>
+<p><b>Every life goes faster than the one before.</b> In our tests, the first life takes about 40 minutes to master 20 careers; the second does it in a few minutes. Maxing out every heirloom and the whole Legacy grid takes several lives, so there's always a reason to raise the next kid.</p>
+<p><b>When should I retire?</b> When new masteries slow down to a crawl. The Journal shows a "Your story so far" card when it's a good moment. Leftover skill points, parts and money also turn into legacy points, so nothing goes to waste.</p>
 ${rockySays('Your first life is the slowest life you will ever live. That\'s not a sad thought. That\'s a promise.')}`],
 ['away', '🌙', 'While you\'re away', `
 <p>Close the game and your life keeps going: fights, XP, money, rent and research all continue for up to your <b>time away</b> limit (shown in the Welcome back report).</p>
@@ -3098,6 +3119,7 @@ const guideHtml = k => { const g = GUIDE.find(x => x[0] === k) || GUIDE[0], i = 
 // Rocky pops in once at big moments that the first-run tutorial can't cover yet
 const ROCKY_NOTES = [
 ['firstLoss', () => (s.stats.defeats || 0) > 0 && s.level < 40, 'You lost a fight. Good!', 'Seriously. Losing just sends you back a step to practice. Every win there still gives XP and money, so you get stronger and try again. In idle games, "stuck" just means "not yet".', 'battle'],
+['kidPath', () => s.level >= 40 && !s.people?.partner, 'Thinking about the future?', 'Your story continues through your kids. Life → People: date, move in, marry and have a kid. When your kid\'s bond reaches 10/10, you can retire and they take over with everything you built.', 'retire'],
 ['firstMastery', () => masteredCount() >= 1, 'Your first mastery!', 'You beat a career\'s boss, so it\'s mastered. That gave you bonus skill points and a permanent perk. Masteries are the main thing you collect in this game, and they add the most to your Life Score. Pick your next career and keep going.', 'careers'],
 ['town', () => lifeOpen('business') && masteredCount() >= 1, 'You own an empty lot', 'Life → Neighborhood. Put up a building, and every career you master moves in and pays rent, even while you\'re away. It\'s passive income, the favorite food of idle games.', 'town'],
 ['statpoints', () => s.level >= 6 && Object.values(s.attr || {}).reduce((a, b) => a + b, 0) === 0 && s.sp >= 3, 'Psst. Unspent stat points.', 'You have ' + '{{sp}}' + ' stat points doing nothing. Open the You tab and put them into Drive. Points in your pocket hit nobody.', 'level'],
@@ -3105,15 +3127,17 @@ const ROCKY_NOTES = [
 ['tier2', () => careers.some((c, i) => i && s.progress[i]?.mastered && careerTier(i) >= 2), 'Tier 2: things slow down a bit', 'Tier 1 was the warm-up. From here on, each tier takes longer per career. That\'s normal. Let fights run, spend your points, and check back later. The game is happiest when you come and go.', 'careers'],
 ['away', () => (s.stats.awayReports || 0) >= 1, 'Welcome back!', 'See? Your life kept going while you were gone. That report shows what you earned. Now spend it: skills, stat points, gear, buildings. Then pick a goal and go live your other life.', 'away'],
 ['summit', () => SUMMITS.some(summitOpen), 'A Summit opened!', 'You have the degrees for a Summit boss: a three-phase crossover fight under Careers → Families. It\'s tough. If it says "looks very tough", come back stronger. The reward is +2% impact forever.', 'summits'],
-['canRetire', () => masteredCount() >= RETIRE_AT, 'You can retire now', 'You mastered ' + RETIRE_AT + ' careers, so you can hand things to your kid. You don\'t have to yet. Keep going while masteries come quickly, and retire when they slow down. Every life after this one goes faster. Read "Retiring" in my guide; it\'s the most important page.', 'retire'],
-['gen2', () => s.legacy && s.legacy.gen >= 2, 'Hey, kid. Welcome to the family.', 'New life, same rock. Notice how fast the first careers go now? That\'s your parent\'s legacy. Spend legacy points on heirlooms and the Legacy grid (Journal), and look for Heritage careers and Summit II.', 'retire']];
+['expert', () => careers.some((c, i) => i && expertOpen(i)), 'Expert bosses unlocked', 'Mastered careers have tougher bosses: Expert I to V. Look for the 👑 button under the fight. Each one is much harder than the last and gives more skill points. Beating the Legendary (V) boss makes you a legend of that job.', 'careers'],
+['canRetire', () => canRetire(), 'Your kid is ready', 'One of your kids is fully bonded, so you can retire and hand them the family: your legacy points, part of your money, your home and your neighborhood. You don\'t have to yet. Keep going while things come quickly, and retire when they slow down. Every life after this one goes faster.', 'retire'],
+['legacyGrid', () => s.legacy && s.legacy.gen >= 2 && s.legacy.points >= 3, 'Your family has a Legacy grid', 'Retiring gave you legacy points. Spend them on the Legacy grid (and on heirlooms in the Journal). Those bonuses last forever: every future kid gets them too.', 'retire', ['Show me', 'famGrid', '-2']],
+  ['gen2', () => s.legacy && s.legacy.gen >= 2, 'Hey, kid. Welcome to the family.', 'New life, same rock. Notice how fast the first careers go now? That\'s your parent\'s legacy. Spend legacy points on heirlooms and the Legacy grid (Journal), and look for Heritage careers and Summit II.', 'retire']];
 function rockyCheck() {
   if (tutActive() || sheetKind || $('discovery').open || !$('trophy').hidden || !$('tipCard').hidden || !$('rocky') || !$('rocky').hidden) return;
   s.rocky ||= [];
-  for (const [k, when, title, text, ch] of ROCKY_NOTES) {
+  for (const [k, when, title, text, ch, extra] of ROCKY_NOTES) {
     if (s.rocky.includes(k)) continue; let ok = false; try { ok = when(); } catch { ok = false; } if (!ok) continue;
     s.rocky.push(k); const el = $('rocky');
-    el.innerHTML = `<div class="ch">${petArt(0).replace('width="65" height="65"', 'width="44" height="44"')}<div><small>Rocky says</small><b>${esc(title)}</b></div></div><p>${esc(text.replace('{{sp}}', s.sp))}</p><div class="row"><button class="skip" data-act="guide" data-arg="${ch}">Tell me more</button><button class="btn small primary" data-act="rockyClose">Got it</button></div>`;
+    el.innerHTML = `<div class="ch">${petArt(0).replace('width="65" height="65"', 'width="44" height="44"')}<div><small>Rocky says</small><b>${esc(title)}</b></div></div><p>${esc(text.replace('{{sp}}', s.sp))}</p><div class="row"><button class="skip" data-act="guide" data-arg="${ch}">Tell me more</button>${extra ? `<button class="btn small" data-act="${extra[1]}" data-arg="${extra[2]}">${extra[0]}</button>` : ''}<button class="btn small primary" data-act="rockyClose">Got it</button></div>`;
     el.hidden = false; dirty = true; return;
   }
 }
@@ -3128,7 +3152,7 @@ function playStatsText() {
   const hrs = x => (x / 3600).toFixed(2) + ' h';
   const ms = s.history.filter(x => x.k.startsWith('mastery')).map(x => `${hrs(x.t)}  lv ${x.lv}  ${x.mc} mastered  (${careers[+x.k.split(':')[1]]?.[0] || 'Everyday Life'})`);
   const tl = s.history.filter(x => x.k === 'tick').filter((x, i, a) => i % Math.max(1, Math.ceil(a.length / 24)) === 0).map(x => `${hrs(x.t)}  lv ${x.lv}  ${x.mc} mastered  ${x.disc} discovered  ${x.sk} skills`);
-  return [`Life, Unlocked v0.25 play stats`, `Played: ${hrs(s.playTime)} (plus time away)`, `Level ${s.level} · ${masteredCount()} of ${careers.length - 1} careers mastered · ${s.discovered.filter(i => i > 0).length} discovered · ${skillCount()} skills · ${s.achievements.length} achievements`, `Wins ${fmt(s.wins)} · defeats ${s.stats.defeats} · stages cleared while away ${s.stats.awayStages}`, `Current job: ${careers[s.career][0]}`, '', 'Masteries:', ...(ms.length ? ms : ['(none yet)']), '', 'Timeline:', ...(tl.length ? tl : ['(play 10 minutes for a timeline)'])].join('\n');
+  return [`Life, Unlocked v0.26 play stats`, `Played: ${hrs(s.playTime)} (plus time away)`, `Level ${s.level} · ${masteredCount()} of ${careers.length - 1} careers mastered · ${s.discovered.filter(i => i > 0).length} discovered · ${skillCount()} skills · ${s.achievements.length} achievements`, `Wins ${fmt(s.wins)} · defeats ${s.stats.defeats} · stages cleared while away ${s.stats.awayStages}`, `Current job: ${careers[s.career][0]}`, '', 'Masteries:', ...(ms.length ? ms : ['(none yet)']), '', 'Timeline:', ...(tl.length ? tl : ['(play 10 minutes for a timeline)'])].join('\n');
 }
 let awayReport = null, showPath = false, youView = 'points', ngArmed = false, ngTimer = null;
 function copyOut(text, ok, fallbackId) { const done = () => notice(ok), fail = () => { const t = $(fallbackId); if (t) { t.value = text; t.select(); } notice('Copy was blocked. The text is selected: press Ctrl+C or Cmd+C.'); }; try { navigator.clipboard ? navigator.clipboard.writeText(text).then(done, fail) : fail(); } catch { fail(); } }
@@ -3161,12 +3185,12 @@ function nextToast() { const el = $('toast'); if (toastQ.length) showToast(toast
 const TIPS = {
   battle: ['Battle', ['Fights happen by themselves. Your round ability buttons go off on their own whenever they\'re ready, and you can tap them too.', 'The dots at the top are the 6 stages of your career. Tap an earlier dot to go back to an easier fight, which is a safe way to earn XP.', '"Switch job" picks which career you work in.']],
   grid: ['Life Grid', ['Skills cost skill points (the gold diamonds). You can only learn a skill that\'s connected to one you already have.', 'What the shapes mean: ★ a new ability for battles · % a percent boost (more XP, money, speed…) · + more of a stat · ◆ a big skill that opens a new area · ⬢ an extra slot for an ability or a Library project.', 'Not sure where to go? Tap the "Next career" bar to light up a path, or search for any skill.', 'Each career family has its own small grid too. Switch grids with the buttons above the map.']],
-  careers: ['Careers', ['Each career has 6 stages. The last one is a boss. Beat it to master the career and get bonus skill points plus a permanent bonus (a "perk").', 'Careers come in 14 families, like Science or Law. Learn a family\'s three degree skills on the Life Grid to open its first career.', 'If a career says "Not ready yet", it tells you exactly what you\'re missing.', 'Mastered careers can be played again as Expert rematches: a tougher boss for double rewards.']],
+  careers: ['Careers', ['Each career has 6 stages. The last one is a boss. Beat it to master the career and get bonus skill points plus a permanent bonus (a "perk").', 'Careers come in 14 families, like Science or Law. Learn a family\'s three degree skills on the Life Grid to open its first career.', 'If a career says "Not ready yet", it tells you exactly what you\'re missing.', 'Mastered careers have Expert bosses (I to V). Tap the 👑 button under the fight. Each rank is much tougher, needs a higher level and gives more skill points.']],
   you: ['You', ['Every level gives you a stat point. Drive makes you hit harder, Resilience gives you more health (composure), Grit makes hits hurt less, and Luck gives more lucky hits.', 'Changing your mind is free: reset your stat points any time.', '"Sources" shows where all your stats come from. Your gear and your look are here too.']],
   'you:sources': ['Where your stats come from', ['Each row is one thing that makes you stronger.', 'Percent boosts (from perks and training) grow your total, so they get better the stronger you are.']],
   'you:gear': ['Gear', ['Items drop from fights at about your level, so new ones keep up with you.', 'The color shows how rare an item is: green Uncommon, blue Rare, gold Legendary. Rarer items are stronger and have extra bonuses.', 'Tap an item to see it. You can rank it up (+8% per rank, up to rank X) with parts or money.', 'Some items belong to a set. Wear 2 or 4 pieces of the same set for an extra bonus.', 'Don\'t need an item? Salvage it for parts.']],
   'life:people': ['People', ['Hang out with friends (once every 10 minutes) or give them gifts. Closer friends make you stronger in the careers they love.', 'You can date, move in together, get married and have kids. When you retire, the kid you\'re closest to takes over.']],
-  'you:degrees': ['Degrees', ['Every career family has a degree that goes up in ranks: Certificate, Associate, Bachelor\'s, Master\'s, Doctorate and Professor Emeritus.', 'To rank up, work in that family\'s careers. Every win there earns family XP, even in careers you\'ve already mastered and while you\'re away. Higher ranks also need a few masteries.', 'Higher ranks open better careers in the family and make you stronger there. They also add to your Life Score.']],
+  'you:degrees': ['Degrees', ['Every career family has a degree that goes up in ranks: Certificate, Associate, Bachelor\'s, Master\'s, Doctorate and Professor Emeritus.', 'Master a family\'s base career to become an Associate. That opens its specialties.', 'After that, every win in the family\'s careers earns family XP, even in careers you\'ve already mastered and while you\'re away. Family XP raises you to Bachelor\'s, Master\'s and beyond.', 'Tap a family to see exactly what each next step needs.']],
   'you:look': ['Your look', ['Just for fun: it doesn\'t change your stats.', '"Match career" dresses you for your current job.']],
   life: ['Your life', ['Your home, companions, neighborhood and more open up as you grow.', 'Rooms and furniture make you permanently stronger. Tap a room, then tap a piece of furniture to see it, place it, buy it or make it.', 'Got spare money? This is where it goes.']],
   'life:shop': ['Shop', ['The shop has 5 items for sale. New ones arrive every 3 hours.', 'In the Workshop you make your own item in three steps: pick a slot, pick a set, pick how rare. It costs parts (from salvaged gear) plus some money.']],
@@ -3174,7 +3198,7 @@ const TIPS = {
   'life:business': ['Neighborhood', ['Put up a building on your lot. Each building is for one career family, and every career you master in that family moves in and pays rent.', 'Rent comes in every minute, even while you\'re away.', 'Buy more lots and town bonuses on the Neighborhood grid. Your town stays when you retire.']],
   'life:research': ['Library', ['Start a study project and it keeps going on its own, even while you\'re away.', 'Each level you finish is a permanent bonus. Later levels take longer.', 'Library furniture and study skills make projects faster. Some skills on the Life Grid give you room for more projects at once.', 'Night classes turn money into skill points. They cost a bit more each time.']],
   'life:training': ['Training', ['Each course makes you a little stronger, for good.', 'Each course costs 20% more than the last, so this is a good place for spare money late in the game.']],
-  journal: ['Journal', ['Your Life Score at the top adds up your careers, skills, Life Grid stats and degrees. Leaderboards will rank it.', 'Achievements give 1 skill point each. Locked ones show how close you are.', 'A new weekly challenge starts every Monday and is worth 5 skill points.', 'After ' + RETIRE_AT + ' masteries you can retire. Your kid takes over with permanent bonuses, and every life goes faster than the last.', 'Rocky\'s Guide explains the whole game in plain language.', 'Settings has saving, sound, text size, feedback, the tutorial and starting over.']]};
+  journal: ['Journal', ['Your Life Score at the top adds up your careers, skills, Life Grid stats and degrees. Leaderboards will rank it.', 'Achievements give 1 skill point each. Locked ones show how close you are.', 'A new weekly challenge starts every Monday and is worth 5 skill points.', 'Raise a kid to bond 10/10 (Life → People) and you can retire. Your kid takes over with permanent bonuses and part of your money, and every life goes faster than the last.', 'Rocky\'s Guide explains the whole game in plain language.', 'Settings has saving, sound, text size, feedback, the tutorial and starting over.']]};
 let tipKeyShown = null;
 const TIP_GUIDE = { battle: 'battle', grid: 'grid', careers: 'careers', you: 'level', 'you:degrees': 'degrees', 'you:gear': 'life', life: 'life', 'life:business': 'town', 'life:shop': 'life', 'life:research': 'life', 'life:training': 'life', 'life:pets': 'life', 'life:people': 'life', journal: 'retire' };
 const tipKey = () => screen === 'life' ? (lifeView === 'home' ? 'life' : 'life:' + lifeView) : screen === 'you' ? (youView === 'points' ? 'you' : 'you:' + youView) : screen;
@@ -3190,7 +3214,7 @@ const tutActive = () => s.tut >= 0;
 const visibleEl = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight ? el : null; };
 const TUT = [
   { target: () => $('scene'), title: 'Hi! I\'m Rocky, your Support Rock.', text: () => 'Welcome to Life, Unlocked! This is an idle game: your character plays by themselves, even when the app is closed. Your job is to make smart choices so they grow faster. Watch, they\'re already fighting. You\'re doing great.', btn: 'Nice to meet you' },
-  { target: () => null, title: 'So what\'s the point?', text: () => 'Live the most impressive life you can. That means four things: master careers, learn skills, grow your stats and earn degrees. Together they make your Life Score, which is what leaderboards will rank. No pressure. Okay, a little pressure.', btn: 'Got it' },
+  { target: () => null, title: 'So what\'s the point?', text: () => 'Three things. Gain knowledge: master careers, learn skills, earn degrees. Build wealth: money, a home, a whole neighborhood. Then pass it all to your kid, who keeps building your family\'s legacy. Your Life Score keeps count, and leaderboards will rank it. No pressure. Okay, a little pressure.', btn: 'Got it' },
   { target: () => document.querySelector('.scene .bars'), title: 'Two bars, one lesson', text: () => 'Green is your Composure. Red is the obstacle\'s. Empty theirs to win XP and money. If yours empties, you step back and practice. Nothing is lost. No judgment. Okay, a little judgment.', btn: 'Got it' },
   { target: () => $('lvRing'), title: 'XP makes you level up', text: () => 'Every win gives XP. This ring fills up, and each new level gives you a stat point to make you stronger. Money (top right) buys gear and upgrades later.', btn: 'Next' },
   { target: () => $('lpChip'), title: 'Shiny diamonds!', text: () => `These are skill points, and you have ${s.lp}. Spend them on the Life Grid to learn skills and unlock careers.`, btn: () => isVisible('grid') ? 'Next' : 'Open the Grid', go: () => { if (!isVisible('grid')) setScreen('grid'); }, done: () => screen === 'grid' },
@@ -3201,7 +3225,7 @@ const TUT = [
   { target: () => visibleEl(document.querySelector('#nav [data-screen="you"]')), title: 'Level up = stat point', text: () => s.sp > 0 ? `You have ${s.sp} stat point${s.sp === 1 ? '' : 's'}. Open You and put one into Drive for more impact. Yes, Drive. Not Luck. Fine, maybe a little Luck.` : 'Every level gives a stat point. When you get one, put it into Drive on the You tab for more impact.', btn: 'Later', done: () => ATTRS.some(([k]) => s.attr[k] > 0) },
   { target: () => null, title: 'The whole game in one loop', text: () => 'Win fights → get XP, money and skill points → spend them to get stronger → start harder careers → repeat. If you hit a wall, let it run and come back later. Walls in idle games are made of patience, not rock. Trust me. I know rock.', btn: 'Next' },
   { target: () => null, title: 'Coming up later', text: () => 'As you grow, new things open: degrees for each career family, your own neighborhood, giant Summit bosses. I\'ll pop in to explain each one when it shows up, so you don\'t have to learn it all now.', btn: 'Next' },
-  { target: () => null, title: 'The secret: start over', text: () => `After ${RETIRE_AT} masteries you can retire, and your kid starts a new life with permanent bonuses. It sounds scary. It's the best part: every life goes much faster than the one before. Your first life is the slowest you'll ever live.`, btn: 'Next' },
+  { target: () => null, title: 'The secret: your kid', text: () => 'This game is about a family. Gain knowledge (skills, degrees, careers), build wealth (money, a neighborhood), then pass it all to your kid when they\'re ready. They start a new life with permanent bonuses, and every life goes much faster than the one before. Your first life is the slowest you\'ll ever live.', btn: 'Next' },
   { target: () => null, title: 'That\'s the basics!', text: () => 'The game keeps going while you\'re away, and you\'ll get a Welcome back report. Tips pop up the first time you open each tab. Tap ? at the top for tips, or open Rocky\'s Guide in the Journal for everything, explained simply. Go live your best life. I\'ll be here. Being a rock.', btn: 'Let\'s go!' }];
 function tutAdvance() { s.tut++; if (s.tut >= TUT.length) { s.tut = -1; ['battle', 'grid'].forEach(k => s.tipsSeen.includes(k) || s.tipsSeen.push(k)); } renderCoach(); save(); }
 function renderCoach() {
@@ -3282,6 +3306,7 @@ function nextTrophy() {
   if (trophyQueue[0].fact) { const i = trophyQueue.shift().fact; showFact(el, i); return; }
   if (trophyQueue[0].degree !== undefined) { showDegree(el, trophyQueue.shift()); return; }
   if (trophyQueue[0].summit) { showSummit(el, trophyQueue.shift()); return; }
+  if (trophyQueue[0].expert !== undefined) { const d = trophyQueue.shift(); el.innerHTML = `<div class="cup">${reduceMotion.matches ? '' : RAYS_SVG}${SUMMIT_SVG}</div><div class="txt"><span class="eyebrow">Expert V!</span><h3>${esc(careers[d.expert][0])} legend</h3><p>You beat the Legendary boss. Nobody does this job better.</p><span class="reward">+6 skill points</span></div><i class="timer" style="--t:6s"></i>`; el.classList.remove('fact'); el.classList.remove('out'); el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; clearTimeout(trophyTimer); trophyTimer = setTimeout(dismissTrophy, 6000); return; }
   const firstFact = trophyQueue.findIndex(x => x.fact || x.degree !== undefined), avail = firstFact < 0 ? trophyQueue.length : firstFact;
   const batch = avail > 3 ? trophyQueue.splice(0, avail) : [trophyQueue.shift()], a = batch[0], extra = batch.length - 1;
   const colors = ['#E07A5F', '#2F6F68', '#E9A23B', '#B9A7DB', '#8BC7BD'];
@@ -3430,7 +3455,7 @@ function renderBattle() {
     enemies.forEach((en, j) => {
       const boss = j === last, done = j < s.unlocked || (boss && p.mastered), cur = j === s.stage, can = j <= s.unlocked && !isGated(s.track, j);
       if (j) h += `<span class="seg ${j <= s.unlocked ? 'on' : ''}"></span>`;
-      h += `<button class="sdot ${done ? 'done' : ''} ${cur ? 'cur' : ''} ${boss ? 'boss' : ''} ${can ? '' : 'locked'}" ${can ? `data-act="stage" data-arg="${j}"` : 'disabled'} aria-label="Stage ${j + 1}: ${esc(en[0])}${cur ? ' (current)' : ''}${can ? '' : ' (locked)'}">${boss ? icon('crown', 16, done ? '#3D2604' : '#8A7F6C') : ''}</button>`;
+      const gl = boss && !done && isGated(s.track, j); h += `<button class="sdot ${done ? 'done' : ''} ${cur ? 'cur' : ''} ${boss ? 'boss' : ''} ${can ? '' : 'locked'} ${gl ? 'gated' : ''}" ${can ? `data-act="stage" data-arg="${j}"` : gl ? 'data-act="bossWhy"' : 'disabled'} aria-label="Stage ${j + 1}: ${esc(en[0])}${cur ? ' (current)' : ''}${gl ? ' (boss locked until level ' + bossGate(s.track).lv + ')' : can ? '' : ' (locked)'}">${boss ? (gl ? icon('lock', 15, '#8A7F6C') : icon('crown', 16, done ? '#3D2604' : '#8A7F6C')) : ''}</button>`;
     });
     $('stages').innerHTML = h;
   }
@@ -3447,12 +3472,12 @@ function renderBattle() {
     $('mech').innerHTML = (m === 'shield' || m === 'armored' ? icon('shield', 14) : m === 'burst' || m === 'enraged' ? icon('bolt', 14) : m === 'regenerate' || m === 'draining' ? icon('repeat', 14) : icon('target', 14)) + mechanicText[m]; $('mech').title = TRAITS[m][1] + ' Tip: ' + TRAITS[m][2];
   }
   if (changed('abil', [s.equipped, slots(), s.level])) {
-    const total = 5; let h = '';
+    const total = Math.max(5, slots() + (slots() < 7 ? 1 : 0)); let h = '';
     for (let k = 0; k < total; k++) {
       const name = s.equipped[k];
       if (name) { const d = nodeDiscipline(nodeOf(byName[name]) || { id: '' }), c = discColor(d); h += `<button class="abil" data-act="loadout" data-ab="${esc(name)}"><span class="ringwrap"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="${tint(c, .8)}"/><circle class="cd" cx="22" cy="22" r="19" fill="none" stroke="${shade(c)}" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg><span class="ic">${icon(DISC_ICON[d], 20, shade(c))}</span></span><span class="nm">${esc(name)}</span></button>`; }
       else if (k < slots()) h += `<button class="abil empty" data-act="loadout">${icon('plus', 22)}<span>Equip</span></button>`;
-      else if (k < slots() + 1) h += `<div class="abil empty" style="border-style:dotted">${icon('lock', 18)}<span>Level ${7 * k - 6}</span></div>`;
+      else if (k < slots() + 1) h += `<div class="abil empty" style="border-style:dotted">${icon('lock', 18)}<span>${7 * k - 6 <= 22 ? 'Level ' + (7 * k - 6) : 'Grid skill'}</span></div>`;
     }
     $('abilities').innerHTML = h;
     abilRefs = [...$('abilities').querySelectorAll('[data-ab]')].map(el => ({ el, name: el.dataset.ab, c: el.querySelector('.cd'), ic: el.querySelector('.ic'), icon: el.querySelector('.ic').innerHTML, left: 0 }));
@@ -3465,13 +3490,16 @@ function renderNudge() {
   let h = '';
   if (s.practice != null && s.unlocked === 0 && s.track && s.prevCareer != null && s.prevCareer !== s.track && careers[s.prevCareer]) h = `<div class="nudge teal">${icon('target', 28)}<div class="txt"><b>${esc(careers[s.track][0])} is a stretch right now</b><small>Warm-ups don't count as stages. Grow stronger in ${esc(s.prevCareer ? careers[s.prevCareer][0] : 'Everyday Life')} and come back${s.autoNext ? ' (auto-switches back after a few losses)' : ''}.</small></div><button class="btn primary small" data-act="work" data-arg="${s.prevCareer}">Go back</button></div>`;
   else if (s.practice != null) h = `<div class="nudge teal">${icon('target', 28)}<div class="txt"><b>Warming up for ${esc(enemies[s.retryTarget ?? 0][0])}</b><small>${s.retry ? s.retry + ' practice win' + (s.retry === 1 ? '' : 's') + ' to go' : s.auto ? 'Waiting until you are strong enough' : 'Auto advance is off'} · spend points to speed this up</small></div><button class="btn small" data-act="retryNow">Retry now</button></div>`;
+  else if (isGated(s.track, s.unlocked) && s.unlocked === enemies.length - 1 && !p.mastered) { const gt = bossGate(s.track), alt = sg && sg.t !== s.track ? sg.t : null; h = `<div class="nudge teal">${icon('lock', 28)}<div class="txt"><b>The boss is locked for now</b><small>It needs level ${gt.lv} (you're ${s.level}) and ${gt.sk} skills (you have ${skillCount()}). Stage 5 keeps earning XP until then${alt ? ', or try the next career above' : ''}.</small></div></div>`; }
   else if (s.sp > 0 && s.owned.length > 1) h = `<div class="nudge teal">${icon('up', 28)}<div class="txt"><b>${s.sp} stat point${s.sp === 1 ? '' : 's'} to spend</b><small>Boost Drive, Resilience, Grit or Luck</small></div><button class="btn primary small" data-act="nav" data-arg="you">Open You</button></div>`;
   else if (s.retryTarget != null && s.stage < s.retryTarget) h = `<div class="nudge teal">${icon('repeat', 28)}<div class="txt"><b>Training for ${esc(enemies[s.retryTarget][0])}</b><small>${s.retry ? s.retry + ' win' + (s.retry === 1 ? '' : 's') + ' to go' : 'Waiting until your build is strong enough'}${s.lossStreak > 1 ? ' · lost ' + s.lossStreak + ' times in a row' : ''}</small></div><button class="btn small" data-act="retryNow">Retry now</button></div>`;
   else if (s.owned.length === 1) h = `<div class="nudge">${lpIcon(30)}<div class="txt"><b>Spend your first skill points</b><small>Learn skills on the Grid to unlock a career</small></div><button class="btn primary small" data-act="nav" data-arg="grid">Open grid</button></div>`;
   else if (spend) h = `<div class="nudge">${lpIcon(30)}<div class="txt"><b>${s.lp} skill point${s.lp === 1 ? '' : 's'} to spend</b><small>${g ? esc(careers[g.career][0]) + ' is ' + g.count + ' skill' + (g.count === 1 ? '' : 's') + ' away' : 'Strengthen your build'}</small></div><button class="btn primary small" data-act="nav" data-arg="grid">Open grid</button></div>`;
-  else if (sg && sg.t !== s.track && p.mastered) h = `<div class="nudge teal">${careerTile(sg.t, 34)}<div class="txt"><b>${sg.boss ? 'Boss ready: ' : 'Next: '}${esc(sg.t ? careers[sg.t][0] : 'Everyday Life')}</b><small>Clears stage ${sg.j + 1} in about ${secs(sg.ttk)}</small></div><button class="btn primary small" data-act="work" data-arg="${sg.t}">Switch job</button></div>`;
-  else if (isGated(s.track, s.unlocked) && s.unlocked === enemies.length - 1) { const gt = bossGate(s.track); h = `<div class="nudge teal">${icon('crown', 28)}<div class="txt"><b>Boss locked</b><small>Needs level ${gt.lv} and ${gt.sk} skills (you have ${s.level} / ${skillCount()})</small></div></div>`; }
+  else if (sg && sg.t !== s.track && p.mastered) h = `<div class="nudge teal">${careerTile(sg.t, 34)}<div class="txt"><b>${sg.boss ? 'Boss ready: ' : 'Next: '}${esc(sg.t ? careers[sg.t][0] : 'Everyday Life')}</b><small>${sg.boss ? 'Its boss is ready for you' : 'Stage ' + (sg.j + 1) + ' is ready for you'}</small></div><button class="btn primary small" data-act="work" data-arg="${sg.t}">Switch job</button></div>`;
   if (changed('nudge', h)) $('nudge').innerHTML = h;
+  const nx = sg && sg.t !== s.track ? `<button class="btn small nextc" data-act="work" data-arg="${sg.t}">Next career: ${careers[sg.t][1]} ${esc(careers[sg.t][0])} →</button>` : g ? `<button class="btn small nextc" data-act="goGoal">Next career: ${careers[g.career][1]} ${esc(careers[g.career][0])} · ${g.count} skill${g.count === 1 ? '' : 's'} away →</button>` : '';
+  const ex = s.track && p.mastered && expertRank(s.track) < 5 && s.rematch == null ? (expertOpen(s.track) ? `<button class="btn small nextc expertc" data-act="rematch" data-arg="${s.track}">👑 Challenge the Expert ${RANK_NAMES[expertRank(s.track) + 1]} boss</button>` : `<button class="btn small nextc" data-act="rematch" data-arg="${s.track}" style="opacity:.7">👑 Expert ${RANK_NAMES[expertRank(s.track) + 1]} boss · level ${expertLevel(s.track)}</button>`) : '';
+  if (changed('nextc', ex + nx)) $('battleStats').innerHTML = ex + nx;
 }
 function hudTick() {
   luckyCheck(); lifeEventCheck(); rockyCheck(); { const bh = buffsHtml(); if (changed('buffs', bh)) $('buffs').innerHTML = bh; }
@@ -3489,7 +3517,6 @@ function hudTick() {
   }
   $('autoBtn').setAttribute('aria-pressed', s.auto); $('autoBtn').innerHTML = icon('repeat', 16) + 'Auto';
   if (changed('pause', s.paused)) { $('pauseBtn').innerHTML = icon(s.paused ? 'play' : 'pause', 18); $('pauseBtn').setAttribute('aria-label', s.paused ? 'Resume' : 'Pause'); }
-  $('battleStats').textContent = `${fmt(st.p)} impact/s · ${fmt(st.d)} resistance · ${fmt(s.wins)} solved · $${income().toFixed(1)}/min`;
 }
 
 // ---------------- life grid map ----------------
@@ -3614,14 +3641,11 @@ function bindMap() {
 function zoom(f) { MAP.view.w = clamp(MAP.view.w * f, 240, 6600); applyView(); }
 function groupOf(n) { const d = nodeDiscipline(n); return d < 8 ? Math.floor(d / 2) : -1; }
 function renderRegions() {
-  const legChip = s.legacy ? `<button class="region fam ${mapScope === -2 ? 'on' : ''}" data-act="famGrid" data-arg="-2" style="--fc:#B07A52">🌳 Legacy · ${s.legacy.points} pts</button>` : '';
+  const legNew = s.legacy && s.legacy.points >= 3 && s.legSeen !== s.legacy.gen, legChip = s.legacy ? `<button class="region fam ${mapScope === -2 ? 'on' : ''} ${legNew ? 'pulse' : ''}" data-act="famGrid" data-arg="-2" style="--fc:#B07A52">🌳 Legacy grid · ${s.legacy.points} pts${legNew ? ' · new!' : ''}</button>` : '';
   const tIds = nodes.filter(n => n.town && !n.hub), townChip = lifeOpen('business') ? `<button class="region fam ${mapScope === -3 ? 'on' : ''}" data-act="famGrid" data-arg="-3" style="--fc:#7A8F5A">🏘️ Neighborhood · ${tIds.filter(n => owned(n.id)).length}/${tIds.length}</button>` : '';
-  const famChips = townChip + legChip + FAMILIES.map((F, f) => { const ids = FAM_GRID[f].filter(id => !nodeById[id].hub), k = ids.filter(owned).length; return `<button class="region fam ${mapScope === f ? 'on' : ''} ${degreeEarned(f) ? '' : 'dim'}" data-act="famGrid" data-arg="${f}" style="--fc:${F.c}">${F.emoji} ${esc(F.name)}${degreeEarned(f) ? ' · ' + k + '/' + ids.length : ''}</button>`; }).join('');
-  let h;
-  if (mapScope === -1) {
-    const counts = REGIONS.map(R => { if (R.g < 0) return ''; const ns = nodes.filter(n => n.fam === undefined && !n.leg && !n.town && groupOf(n) === R.g); return ` · ${ns.filter(n => owned(n.id)).length}/${ns.length}`; });
-    h = REGIONS.map((R, i) => `<button class="region ${MAP.region === i ? 'on' : ''}" data-act="region" data-arg="${i}">${R.name}${counts[i]}</button>`).join('') + `<button class="region ${MAP.region === -1 ? 'on' : ''}" data-act="zoomAll">Whole grid</button><span class="rsep">Family grids</span>` + famChips;
-  } else h = `<button class="region" data-act="famGrid" data-arg="-1">${icon('chev', 14).replace('<svg', '<svg style="transform:rotate(180deg)"')} Life Grid</button>${mapScope <= -2 ? '' : `<button class="region on" data-act="zoomAll">Whole ${esc(FAMILIES[mapScope].name)} grid</button>`}` + famChips;
+  const lifeChip = `<button class="region ${mapScope === -1 ? 'on' : ''}" data-act="famGrid" data-arg="-1">🧭 Life Grid</button>`;
+  const whole = mapScope === -1 ? `<button class="region" data-act="zoomAll">Whole grid</button>` : mapScope >= 0 ? `<button class="region" data-act="zoomAll">Whole ${esc(FAMILIES[mapScope].name)} grid</button>` : '';
+  const h = lifeChip + townChip + legChip + whole + `<span class="rsep">Family grids</span>` + FAMILIES.map((F, f) => { const ids = FAM_GRID[f].filter(id => !nodeById[id].hub), k = ids.filter(owned).length; return `<button class="region fam ${mapScope === f ? 'on' : ''} ${degreeEarned(f) ? '' : 'dim'}" data-act="famGrid" data-arg="${f}" style="--fc:${F.c}">${F.emoji} ${esc(F.name)}${degreeEarned(f) ? ' · ' + k + '/' + ids.length : ''}</button>`; }).join('');
   if (changed('regions', h)) $('regions').innerHTML = h;
 }
 function renderGoal() {
@@ -3629,6 +3653,7 @@ function renderGoal() {
   if (g) h = `${careerTile(g.career, 36)}<span style="flex:1;min-width:0"><b>${s.goalCareer === g.career ? 'Target' : 'Next career'}: ${esc(careers[g.career][0])}</b><small>${g.count} skill${g.count === 1 ? '' : 's'} · ${g.cost} skill point${g.cost === 1 ? '' : 's'} away · ${showPath ? 'path shown · tap to hide' : 'tap to show the path'}</small></span>${icon('chev', 18, '#5B6B68')}`;
   else { const famLeft = careers.some((c, i) => FAM_NODE[i] && !qualifies(c)); h = famLeft ? `<span class="gi">${icon('careers', 20, '#7A4B07')}</span><span style="flex:1"><b>Every Grid career is open</b><small>Master careers in your families to open the rest, and grow your family grids</small></span>` : `<span class="gi">${icon('trophy', 20, '#7A4B07')}</span><span style="flex:1"><b>Every career is unlocked</b><small>Spend points on stats and perks in the outer rings</small></span>`; }
   if (changed('goal', h)) { $('goal').innerHTML = h; $('goal').setAttribute('aria-pressed', showPath); }
+  $('goal').hidden = mapScope <= -2;
 }
 function reqText(n) {
   if (!n.req.length) return 'Your starting point';
@@ -3653,7 +3678,7 @@ function renderNodeSheet() {
   if (changed('nodesheet', h)) $('nodeSheet').innerHTML = h;
 }
 function learnSelected() {
-  const n0 = nodeById[selected]; if (n0 && n0.leg) { if (buyLegacyNode(n0.id)) { notice(n0.name + ' added to your family legacy.'); delete sig.regions; renderRegions(); resetIfStatsChanged(); } return; }
+  const n0 = nodeById[selected]; if (n0 && n0.leg) { if (buyLegacyNode(n0.id)) { sfx('learn'); notice(n0.name + ' added to your family legacy.'); delete sig.regions; renderRegions(); updateMap(); renderNodeSheet(); resetIfStatsChanged(); } else sfx('nope'); return; }
   const n = nodeById[selected]; if (!n || !available(n) || s.lp < n.cost) return;
   const g = showPath ? nextGoal() : null, wasPath = g && g.path.includes(n.id);
   s.lp -= n.cost; s.owned.push(n.id);
@@ -3692,7 +3717,7 @@ function careerCard(i) {
   const acts = [];
   if (locked) acts.push(`<div class="ready"><span>${Math.floor(rd * 100)}% ready for ${esc(E[0][0])}</span><div class="achmeter"><i style="width:${(rd * 100).toFixed(1)}%"></i></div><small class="muted">You need ${readinessHint(i)}. ${careerTier(i) >= 2 ? tierNames[careerTier(i)] + ' jobs build on Entry careers, so master a few of those first.' : 'Level up, put stat points into Drive or upgrade gear.'}</small></div>`);
   else if (s.career !== i) acts.push(`<button class="btn small primary" data-act="work" data-arg="${i}">${icon('battle', 16)}Work here</button>`);
-  if (i && p.mastered && expertRank(i) < 5) { const re = rematchEnemy(i), f = battleForecast(re, 5); acts.push(`<button class="btn small ${f.ok ? '' : 'ghost'}" data-act="rematch" data-arg="${i}" title="${esc(re[0])}">${icon('crown', 16)}Expert ${RANK_NAMES[expertRank(i) + 1]} rematch${f.ok ? '' : ' · tough'}</button>`); }
+  if (i && p.mastered && expertRank(i) < 5) { const re = rematchEnemy(i), f = battleForecast(re, 5); acts.push(`<button class="btn small ${f.ok && expertOpen(i) ? '' : 'ghost'}" data-act="rematch" data-arg="${i}" title="${esc(re[0])}">${icon('crown', 16)}Expert ${RANK_NAMES[expertRank(i) + 1]} boss${!expertOpen(i) ? ' · level ' + expertLevel(i) : f.ok ? '' : ' · tough'}</button>`); }
   return `<article class="ccard ${s.career === i ? 'active' : ''}">${careerTile(i)}<div class="body"><div class="t"><b>${esc(name)}</b>${pills.join('')}</div><div class="meta">${esc(meta)}</div><div class="prog" style="grid-template-columns:repeat(${E.length},minmax(0,1fr))">${segs}</div>${i ? `<div class="meta" style="margin:6px 0 0">Mastery perk: ${careerPerk(i)[2]}${p.mastered ? ' (active)' : ''}</div>` : ''}${acts.length ? `<div class="acts">${acts.join('')}</div>` : ''}</div></article>`;
 }
 function renderCareers() {
@@ -3719,7 +3744,7 @@ function familiesHtml() {
   const S = SEASONS[seasonNow()], sIx = Object.keys(SEASONAL).map(Number), cur = sIx.filter(i => SEASONAL[i] === seasonNow());
   const seasonal = `<section class="card season" style="--sc:${S[2]};margin-bottom:10px"><div class="spread"><b>${S[1]} ${S[0]} careers</b><small class="muted">${seasonDaysLeft()} days left</small></div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${cur.map(i => `<button class="btn small ${s.career === i ? 'primary' : ''}" data-act="seasonalWork" data-arg="${i}">${careers[i][1]} ${esc(careers[i][0])}${s.progress[i]?.mastered ? ' ✓' : ''}</button>`).join('')}</div><small class="muted">Collected: ${sIx.filter(i => s.progress[i]?.mastered).map(i => careers[i][1]).join(' ') || 'none yet'} · ${sIx.filter(i => s.progress[i]?.mastered).length}/8 seasonal careers</small></section>`;
   const nOpen = SUMMITS.filter(summitOpen).length, summitCard = `<button class="card summitcard" data-act="summits" style="display:grid;gap:2px;text-align:left;width:100%;margin-bottom:10px"><div class="spread"><b>⛰️ Summit bosses</b><span class="chip small ${nOpen ? 'gold' : ''}">${nOpen}/${SUMMITS.length} open</span></div><small class="muted">${nOpen ? 'Crossover bosses for degree holders. ' + summitTiersCleared() + ' climbed so far.' : 'Earn Bachelor\'s degrees in two related families to open the first Summit.'}</small></button>`;
-  return seasonal + summitCard + `<p class="muted" style="font-size:13px;margin:0 0 10px">Learn a family's three degree skills on the Life Grid to earn its degree. Win in its careers to earn family XP and rank up: Associate opens specialties, Bachelor's deep specialties, Master's the capstone.</p><div class="famgrid">${FAMILIES.map((F, f) => famCard(f)).join('')}</div>
+  return seasonal + summitCard + `<p class="muted" style="font-size:13px;margin:0 0 10px">Learn a family's three degree skills on the Life Grid to open it. Master its base career to open the specialties. After that, wins in the family's careers earn family XP, which raises your degree and opens the deeper careers. Tap a family to see its unlock steps.</p><div class="famgrid">${FAMILIES.map((F, f) => famCard(f)).join('')}</div>
   <section class="card" style="margin-top:12px"><b>Careers found on the Life Grid · ${found}/${grid}</b><p class="muted" style="font-size:13px;margin:4px 0 8px">One-off and crossover careers outside the families. Explore the Grid to discover them.</p><button class="btn small" data-act="careerFilter" data-arg="all">See all careers</button></section>`;
 }
 function famNodeBtn(i, extra = '') {
@@ -3734,20 +3759,30 @@ function degCard(f, r) {
   <small class="muted">${nx > 5 ? 'Top rank. Professor Emeritus, no less.' : `Next: <b>${DEG_NAMES[nx]}</b>${gateFor.length ? ' (opens ' + gateFor.join(' and ') + ')' : ''}. ${need ? 'Still needed: ' + esc(need) + '.' : 'Ready!'}`}</small>
   ${nx <= 5 ? `<div class="fambar" title="${esc(F.name)} XP"><i style="width:${(degProgress(f, r) * 100).toFixed(0)}%"></i></div><small class="muted" style="font-size:12px">Earn ${esc(F.name)} XP by winning in any ${esc(F.name)} career, even ones you've mastered (also while away). You have ${fmtXP(famXPOf(f))}.</small>` : ''}</div>`;
 }
+// best career to earn a family's XP in right now: the highest open one you can beat at its top unlocked stage
+function workHere(f) { let best = null, bx = 0; for (const i of FAMILIES[f].all) { if (!s.progress[i] && !famOpen(i)) continue; const p = s.progress[i] || { unlocked: 0 }, E = trackEnemies(i), j = Math.min(p.unlocked || 0, E.length - 1) - (isGated(i, Math.min(p.unlocked || 0, E.length - 1)) ? 1 : 0); if (j < 0) continue; const f2 = battleForecast(E[j], j); if (f2.ok && E[j][4] / Math.max(1, f2.ttk) > bx) { bx = E[j][4] / Math.max(1, f2.ttk); best = i; } } return best; }
 function familySheetHtml(f) {
   const F = FAMILIES[f], r = degreeRank(f), m = famMastered(f);
   const deg = r < 0 ? `<div class="card" style="display:grid;gap:6px"><b>Earn the ${esc(F.name)} degree</b><small class="muted">Learn these ${F.degree.length} skills on the Life Grid.${s.legacy && s.legacy.trade === f ? ' (Family trade: you already hold it.)' : ''}</small><div class="row" style="flex-wrap:wrap;gap:6px">${F.degree.map(nm => `<span class="chip small ${owned(byName[nm]) ? 'gold' : ''}">${owned(byName[nm]) ? '✓ ' : ''}${esc(nm)}</span>`).join('')}</div><button class="btn small primary" data-act="famPath" data-arg="${f}" style="justify-self:start">${icon('grid', 16)}Show the path</button></div>`
     : degCard(f, r);
   const herit = (F.heritage || []).map(([si, di, tr]) => `<div class="fbranch"><span class="ftrait" style="color:#9C6B42">🌳 Heritage branch${s.legacy && s.legacy.gen >= 2 ? '' : ' · generation 2+'}</span><div class="frow">${famNodeBtn(si)}<span class="farrow">${icon('chev', 14)}</span>${famNodeBtn(di)}</div></div>`).join('');
-  const cols = F.branches.map((b, k) => `<div class="fbranch"><span class="ftrait">Branch ${k + 1} · ${({ regenerate: 'Regrowing', shield: 'Shielded', burst: 'Bursting', armored: 'Armored', evasive: 'Evasive', enraged: 'Enraged', draining: 'Draining' })[b[2]] || 'Steady'} obstacles</span><div class="frow">${famNodeBtn(F.specI[k])}<span class="farrow">${icon('chev', 14)}</span>${famNodeBtn(F.deepI[k])}</div>${F.deep2 && F.deep2[k] ? `<div class="frow"><span class="ftrait" style="justify-self:end;text-transform:none">Master specialty</span><span class="farrow">↳</span>${famNodeBtn(F.deep2[k])}</div>` : ''}</div>`).join('');
+  const cols = F.branches.map((b, k) => `<div class="fbranch"><span class="ftrait">Branch ${k + 1}</span><div class="frow">${famNodeBtn(F.specI[k])}<span class="farrow">${icon('chev', 14)}</span>${famNodeBtn(F.deepI[k])}</div>${F.deep2 && F.deep2[k] ? `<div class="frow"><span class="ftrait" style="justify-self:end;text-transform:none">Master specialty</span><span class="farrow">↳</span>${famNodeBtn(F.deep2[k])}</div>` : ''}</div>`).join('');
   const ab = FAM_ABILITY[F.key], abA = abilities[ab], abOpen = famAbilityOpen(f);
   const abCard = ab ? `<div class="card" style="display:grid;gap:2px;margin-top:10px"><div class="spread"><b>${abOpen ? '✓ ' : '🔒 '}Signature ability: ${esc(ab)}</b>${abOpen ? '<span class="chip small gold">Learned</span>' : ''}</div><small class="muted">${esc(abA.d)} Every ${abA.cd}s. ${abOpen ? 'Equip it under Abilities.' : 'Master any ' + esc(F.name) + ' deep specialty to learn it.'}</small></div>` : '';
-  const setCard = '';
+  const setCard = '', step = (ok, t, d) => `<div class="lstep ${ok ? 'ok' : ''}"><span>${ok ? '✓' : '○'}</span><div><b>${t}</b><small>${d}</small></div></div>`;
+  const ladder = `<div class="card ladder"><b>How this family unlocks</b>
+  ${step(r >= 0, 'Base career', 'Get the Certificate: learn the 3 degree skills on the Life Grid.')}
+  ${step(r >= 1, 'Specialties', 'Master the base career. That earns your Associate rank.')}
+  ${step(r >= 2, 'Deep specialties', `Master a specialty, then reach Bachelor's: ${fmtXP(DEG_XP[2])} ${esc(F.name)} XP.`)}
+  ${step(r >= 3, 'Top job and master specialties', `Master all three deep specialties and reach Master's (${fmtXP(DEG_XP[3])} XP), plus two Legend skills.`)}
+  <small class="muted">${esc(F.name)} XP comes from every win in a ${esc(F.name)} career, even ones you've already mastered, and keeps coming while you're away.</small></div>`;
+  const best = workHere(f), work = r >= 1 && r < 5 && degNeed(f, r + 1).some(n => n[0] === 'xp') && best != null ? `<button class="btn small primary" data-act="work" data-arg="${best}" style="justify-self:start">Earn ${esc(F.name)} XP: work as ${esc(careers[best][0])}</button>` : '';
   return `<div class="spread"><h2>${F.emoji} ${esc(F.name)} family</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div>${deg}
-  <div class="ftree" style="--fc:${F.c}"><span class="flabel">Base career</span>${famNodeBtn(F.baseI)}<span class="flabel">Specialty → deep specialty</span><div class="fcols">${cols}${herit}</div><span class="flabel">Capstone · needs every deep specialty</span>${famNodeBtn(F.capI)}<small class="muted" style="text-align:center">Also needs Legend skills: ${F.capReqs.map(nm => (owned(byName[nm]) ? '✓ ' : '') + esc(nm)).join(' · ')}</small></div>
+  ${work ? `<div style="margin:8px 0 0">${work}</div>` : ''}${ladder}
+  <div class="ftree" style="--fc:${F.c}"><span class="flabel">Base career</span>${famNodeBtn(F.baseI)}<span class="flabel">Specialty → deep specialty</span><div class="fcols">${cols}${herit}</div><span class="flabel">Top job · needs every deep specialty</span>${famNodeBtn(F.capI)}<small class="muted" style="text-align:center">Also needs Legend skills: ${F.capReqs.map(nm => (owned(byName[nm]) ? '✓ ' : '') + esc(nm)).join(' · ')}</small></div>
   <button class="btn wide" data-act="famGrid" data-arg="${f}" style="margin-top:10px">${icon('grid', 16)}Open the ${esc(F.name)} grid · ${FAM_GRID[f].filter(id => !nodeById[id].hub && owned(id)).length}/${FAM_GRID[f].length - 1} skills</button>
   ${abCard}${setCard}
-  <small class="muted" style="display:block;margin-top:8px">In specialties, stages 2, 4 and 6 have this branch's special move. Tap an open career to work there.</small>`;
+  <small class="muted" style="display:block;margin-top:8px">Tap any open career to work there.</small>`;
 }
 function diplomasHtml() {
   const docs = FAMILIES.filter((F, f) => degreeRank(f) >= 4).length, held = FAMILIES.filter((F, f) => degreeRank(f) >= 0).length;
@@ -3773,11 +3808,11 @@ function lifePeople() {
     + (!P.movedIn ? `<button class="btn wide" data-act="moveIn" ${b < 5 ? 'disabled' : ''}>Move in together${b < 5 ? ' · bond 5' : ''}</button>` : !P.married ? `<button class="btn wide primary" data-act="marry" ${b < 8 || s.money < weddingCost() ? 'disabled' : ''}>Get married · ${money$(weddingCost())}${b < 8 ? ' · bond 8' : ''}</button>` : P.kids.length < 3 ? `<button class="btn wide" data-act="haveKid" ${s.money < babyCost() || (P.kids.length && P.kids[P.kids.length - 1].bond < 3) ? 'disabled' : ''}>Start a family · ${money$(babyCost())}${P.kids.length && P.kids[P.kids.length - 1].bond < 3 ? ' · youngest needs bond 3' : ''}</button>` : '');
   } else if (P.dating) partner = `<p class="muted" style="font-size:13px">Three dating profiles. Pick one:</p><div class="list">${P.dating.map(n => `<button class="card dprof" data-act="choosePartner" data-arg="${n}"><span class="pface">${PARTNERS[n][1]}</span><span><b>${esc(PARTNERS[n][0])}</b><small>${esc(PARTNERS[n][2])}</small></span></button>`).join('')}</div>`;
   else partner = s.level >= PARTNER_AT ? `<button class="btn wide primary" data-act="startDating">${icon('heart', 16)}Try dating</button>` : `<p class="muted">Dating opens at level ${PARTNER_AT}.</p>`;
-  const kids = P.kids.map((p, k) => personCard('kid', k, p, ['👶', '🧒', '👧'][k] || '🧒', p.name, `Loves anything ${FAMILIES[p.fam].name.toLowerCase()}. Your heir candidate.`, `+${p.bond}% composure · talent: ${FAMILIES[p.fam].name}`)).join('');
+  const kids = P.kids.map((p, k) => personCard('kid', k, p, ['👶', '🧒', '👧'][k] || '🧒', p.name, `Loves anything ${FAMILIES[p.fam].name.toLowerCase()}. ${p.bond >= BOND_MAX ? 'Ready to take over the family! You can retire.' : 'At bond 10/10 they can take over the family.'}`, `+${p.bond}% composure · talent: ${FAMILIES[p.fam].name}`)).join('');
   const heir = heirOf();
-  return `${sub('People')}<p class="muted" style="font-size:13px;margin-top:-4px">Hang out every 10 minutes, or give gifts, to raise bonds. Bonds give permanent bonuses this generation.</p>
+  return `${sub('People')}<p class="muted" style="font-size:13px;margin-top:-4px">Hang out every 10 minutes, or give gifts, to raise bonds. Bonds give bonuses this generation. Your story continues through your kids: when one reaches bond 10/10, you can retire and they take over.</p>
   <div class="sechead"><h2>Friends · ${P.friends.length}/${slots}</h2></div>${friends}${P.friends.length < slots ? `<button class="btn wide" data-act="meetFriend">${icon('plus', 16)}Meet someone new</button>` : nextAt ? `<p class="muted" style="font-size:13px">Another friend slot opens at level ${nextAt}.</p>` : ''}
-  <div class="sechead"><h2>Partner</h2></div>${partner}
+  <div class="sechead"><h2>Partner</h2></div>${partner}${!P.married ? `<p class="muted" style="font-size:13px">The road to your heir: date (level ${PARTNER_AT}) → move in (bond 5) → marry (bond 8) → have a kid → raise their bond to 10.</p>` : ''}
   ${P.married ? `<div class="sechead"><h2>Kids · ${P.kids.length}/3</h2></div>${kids}${heir ? `<p class="muted" style="font-size:13px">Your heir is ${esc(heir.name)} (highest bond). When you retire they take over: +${heir.bond * 2} legacy points and a ${FAMILIES[heir.fam].name} degree from day one.</p>` : ''}` : ''}`;
 }
 
@@ -3967,15 +4002,14 @@ function storyCard() {
 const backupInfo = () => { try { const b = JSON.parse(localStorage.getItem(SAVE_KEY + '-backup') || 'null'); return b && b.last ? new Date(b.last).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + ' · level ' + b.level : ''; } catch { return ''; } };
 function whatsNewHtml() {
   const li = (e, t, d) => `<div class="item" style="align-items:flex-start"><span class="tile" style="width:40px;height:40px;background:var(--mint);font-size:22px">${e}</span><div class="body"><b>${t}</b><small>${d}</small></div></div>`;
-  return `<div class="spread"><h2>✨ What's new in v0.25</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><div class="list">
-  ${li('🛍️', 'A simpler shop', '5 items at a time, each with one price, and new ones every 3 hours.')}
-  ${li('🔨', 'The Workshop', 'Make your own item in three easy steps: pick a slot, pick a set, pick how rare.')}
-  ${li('⚔️', 'Simpler battles', 'Obstacle types are gone. Just you, the obstacle and your gear.')}
-  ${li('🔊', 'Lots more sounds', 'Buying, learning skills, clearing stages, rare drops, Lucky Breaks and more. Turn them off in Journal → Settings.')}
-  ${li('📝', 'Clearer words everywhere', 'Tips, rules and the guide were rewritten in plain language. "Crits" are now lucky hits.')}
-  ${li('🧑‍🤝‍🧑', 'Friends come sooner', 'Your second friend now shows up at level 45, and your third at 120.')}
-  ${li('🏠', 'Home fix', 'The Dream estate (a top floor with a game room and a music room) can finally be bought after the Dream home.')}</div>
-  <button class="btn wide" data-act="guide" data-arg="start" style="margin-top:10px">📖 Open Rocky's Guide</button><button class="btn primary wide" data-act="closeSheet" style="margin-top:8px">Let's go</button>`;
+  return `<div class="spread"><h2>✨ What's new in v0.26</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><div class="list">
+  ${li('👶', 'Your kid takes over', 'Retiring now happens when one of your kids reaches bond 10/10 (Life → People). They inherit part of your money too.')}
+  ${li('🌳', 'Legacy takes longer to max out', 'Heirlooms and the Legacy grid cost more, so they keep paying off over many lives. New: The Family Will.')}
+  ${li('🎓', 'Clearer degrees', 'Master a base career to become an Associate. Each family now shows its unlock steps and a "Work there" button.')}
+  ${li('👑', 'Real Expert bosses', 'Tougher, named bosses (Tougher → Legendary) with a 👑 button right under the fight.')}
+  ${li('⚔️', 'Cleaner battle screen', 'A "Next career" button, a clear lock on bosses you can\'t fight yet, and every ability slot shows.')}
+  ${li('🧭', 'Simpler grid buttons', 'Old area buttons are gone. Switch between the Life Grid, family grids, your Neighborhood and the Legacy grid.')}</div>
+  <button class="btn wide" data-act="guide" data-arg="retire" style="margin-top:10px">📖 Read: Passing it on</button><button class="btn primary wide" data-act="closeSheet" style="margin-top:8px">Let's go</button>`;
 }
 function renderJournal() {
   const rows = [['Degrees earned', FAMILIES.filter((F, f) => degreeRank(f) >= 0).length, FAMILIES.length], ['Careers discovered', s.discovered.filter(i => i > 0).length, careers.length - 1], ['Careers mastered', masteredCount(), careers.length - 1], ['Skills learned', skillCount(), nodes.length - 1], ['Equipment collected', s.collectedGear.length, items.length], ['Furniture collected', s.collectedFurniture.length, furniture.length], ['Companions adopted', Object.keys(s.pets).length, pets.length], ['Neighborhood buildings', townBuilt().length, FAMILIES.length], ['Summits climbed', Object.keys(s.summitBest || {}).length, SUMMITS.length], ['Expert ranks' + ((s.expertMs || 0) < EXPERT_MS.length ? ' · next: ' + EXPERT_MS[s.expertMs || 0][3] : ''), expertTotal(), (EXPERT_MS[s.expertMs || 0] || EXPERT_MS[EXPERT_MS.length - 1])[0]], ['Achievements', s.achievements.length, achievements.length]];
@@ -3991,7 +4025,7 @@ function renderJournal() {
   <button class="btn wide" data-act="guide" data-arg="start" style="margin-top:10px">📖 Rocky's Guide · how this game works</button></section>
   <section class="card" style="margin-bottom:12px"><div class="spread"><b>Weekly challenge</b><span class="chip small ${wk.done ? 'gold' : ''}">${wk.done ? 'Done · +5 skill points' : 'Resets Monday · +5 skill points'}</span></div><div style="margin-top:6px;font-weight:700">${esc(wk.w[0])}</div><div class="achmeter"><i style="width:${Math.min(100, wk.prog / wk.target * 100).toFixed(1)}%"></i></div><small class="muted">${fmt(Math.min(wk.prog, wk.target))} / ${fmt(wk.target)}</small></section>
   ${retireReady() ? storyCard() : ''}
-  <section class="card" style="margin-bottom:12px"><div class="spread"><b>The Next Generation${L ? ' · Generation ' + L.gen : ''}</b>${L ? `<span class="chip small gold">${L.points} legacy points</span>` : ''}</div><small class="muted">${mcN >= RETIRE_AT ? 'You can retire! Your kid takes over with heirlooms that make every generation stronger.' : `Master ${RETIRE_AT} careers to retire and pass the torch (${mcN}/${RETIRE_AT}). Your kid inherits the house, pets, neighborhood and a big head start, and every life goes faster than the last.`}</small><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn small ${mcN >= RETIRE_AT ? 'primary' : ''}" data-act="retireSheet" ${mcN >= RETIRE_AT ? '' : 'disabled'}>Retire · +${retireTotal()} legacy</button>${L ? '<button class="btn small" data-act="heirloomSheet">Heirlooms & family album</button><button class="btn small" data-act="legacyGrid">🌳 Legacy grid</button>' : ''}</div>${s.challenge ? `<small class="muted" style="display:block;margin-top:6px">Challenge: ${esc(CHALLENGES.find(c => c[0] === s.challenge)[1])} · ${challengeDone() ? 'on track' : 'missed'}</small>` : ''}</section>
+  <section class="card" style="margin-bottom:12px"><div class="spread"><b>The Next Generation${L ? ' · Generation ' + L.gen : ''}</b>${L ? `<span class="chip small gold">${L.points} legacy points</span>` : ''}</div><small class="muted">${canRetire() ? `${readyKid() ? esc(readyKid().name) + ' is ready to take over the family!' : 'You can retire!'} Your kid gets your legacy points, ${Math.round(inheritPct() * 100)}% of your money, your home and your whole neighborhood, and every life goes faster than the last.` : `To retire, one of your kids has to be fully bonded with you. ${esc(retireNeedText())}. Your kid then carries on your knowledge and wealth.`}</small><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn small ${canRetire() ? 'primary' : ''}" data-act="retireSheet" ${canRetire() ? '' : 'disabled'}>Retire · +${retireTotal()} legacy</button>${L ? '<button class="btn small" data-act="heirloomSheet">Heirlooms & family album</button><button class="btn small" data-act="legacyGrid">🌳 Legacy grid</button>' : ''}</div>${s.challenge ? `<small class="muted" style="display:block;margin-top:6px">Challenge: ${esc(CHALLENGES.find(c => c[0] === s.challenge)[1])} · ${challengeDone() ? 'on track' : 'missed'}</small>` : ''}</section>
   <section class="card">${rows.map(([n, a, b]) => `<div class="stat"><div class="spread"><span>${n}</span><b>${a} / ${b}</b></div><div class="meter"><i style="width:${(a / b * 100).toFixed(1)}%"></i></div></div>`).join('')}</section>
   <details class="card" style="margin-bottom:12px"><summary><b>Fun facts · ${(s.factsSeen || []).length}/${Object.keys(FACTS).length}</b> ${icon('chev', 16)}</summary><small class="muted">One real fact per career, learned on your first day there.</small><div class="factlist">${(s.factsSeen || []).slice().reverse().map(i => `<p><b>${esc(careers[i][0])}</b> ${esc(FACTS[careers[i][0]] || '')}</p>`).join('') || '<p class="muted">Start a new career to learn your first one.</p>'}</div></details>
   <div class="sechead"><h2>Achievements · ${s.achievements.length}/${achievements.length}</h2><span class="muted" style="font-size:12px;font-weight:700">+1 skill point each</span></div>
@@ -4003,11 +4037,11 @@ function renderJournal() {
    <li><b>Fights</b> happen by themselves and give XP and money. Every level gives a stat point for the You screen: Drive (hit harder), Resilience (more health), Grit (hits hurt less) or Luck (more lucky hits, which do ×${BAL.critMult} damage).</li>
    <li><b>Losing</b> sends you back one stage to practice. After three wins there, you try again on your own.</li>
    <li><b>Obstacles</b> have armor, which blocks a little of every hit. Your Grit and resistance do the same for you. Some obstacles have a special move, shown on a badge in battle. Tap it to see how to deal with it.</li>
-   <li><b>Skill points</b> (gold diamonds) come from new stages, masteries, every 3rd level, achievements, Expert rematches, the weekly challenge and night classes. Spend them on the Life Grid. You can only learn skills next to ones you have. The "Next career" bar lights up a path for you.</li>
+   <li><b>Skill points</b> (gold diamonds) come from new stages, masteries, every 3rd level, achievements, Expert bosses, the weekly challenge and night classes. Spend them on the Life Grid. You can only learn skills next to ones you have. The "Next career" bar lights up a path for you.</li>
    <li><b>Careers:</b> there are ${careers.length - 1}. Each has 6 stages and ends with a boss. A boss opens once you're strong enough (a level and a number of skills). Beat it to master the career: bonus skill points and a permanent bonus.</li>
    <li><b>Career tiers:</b> careers go from tier 1 (quick) to tier 5 (the hardest jobs, on the outer ring of the Grid). Each tier takes longer than the one before.</li>
    <li><b>Career families:</b> 14 families (Science, Law, Travel…) each start with a base career and branch out into specialties, deeper specialties and a top job (the capstone). Some branches go one step further.</li>
-   <li><b>Degrees:</b> learn a family's three degree skills to get a Certificate. Win in that family's careers to earn family XP. Family XP plus a few masteries raise your rank: Associate opens specialties, Bachelor's deeper specialties, Master's the top jobs, then Doctorate and Professor Emeritus. Each family also has its own small grid that opens rank by rank.</li>
+   <li><b>Degrees:</b> learn a family's three degree skills to get a Certificate (opens the base career). Master the base career to become an Associate (opens specialties). After that, every win in the family's careers earns family XP: Bachelor's opens deeper specialties, Master's opens the top job, then Doctorate and Professor Emeritus. Each family also has its own small grid that opens rank by rank.</li>
    <li><b>Family abilities:</b> master a deeper specialty in a family to learn that family's special ability. Equip it under Abilities.</li>
    <li><b>Abilities</b> go off on their own in battle. You get more ability slots at levels 8, 15 and 22, and you can make abilities stronger with skill points (+20% per rank).</li>
    <li><b>Gear</b> drops at about your level. Colors show rarity: green Uncommon, blue Rare, gold Legendary. Rank items up (I to X) with parts or money. Wear 2 or 4 pieces of the same set for a set bonus. Salvage spare items for parts.</li>
@@ -4016,8 +4050,8 @@ function renderJournal() {
    <li><b>People</b> (from level 15): make friends (more at levels 45 and 120), date, move in, marry and have kids. Closer bonds give bonuses.</li>
    <li><b>Neighborhood:</b> one building per career family. Every career you master moves in and pays rent. Buy lots and town bonuses on the Neighborhood grid with skill points. Upgrade buildings with money; levels 3, 6 and 9 add an extra wing.</li>
    <li><b>Summit bosses:</b> huge fights that need degrees in 2 or 3 families. Win three rounds in a row. The first win gives skill points, +2% impact forever and legacy points when you retire. A harder Summit opens every new generation.</li>
-   <li><b>Expert rematches:</b> fight a mastered career's boss again at Expert I to V for double rewards. Collecting Expert ranks unlocks milestone rewards.</li>
-   <li><b>Retiring:</b> after ${RETIRE_AT} masteries you can retire. Your kid starts over at level 1 but keeps your home, pets, neighborhood, part of your family XP, and gets legacy points for heirlooms and the Legacy grid. Every new life goes much faster. Leftover skill points, parts and money also turn into legacy points. Optional challenges give extra legacy points.</li>
+   <li><b>Expert bosses:</b> every mastered career has five tougher bosses, Expert I to V (the 👑 button under the fight). Each rank needs a higher level and gives more skill points; beating Expert V makes you a legend of that job. Collecting Expert ranks unlocks milestone rewards.</li>
+   <li><b>Retiring:</b> once one of your kids reaches bond 10/10 (Life → People), you can retire and they take over. They get ${Math.round(inheritPct() * 100)}% of your money too. Your kid starts over at level 1 but keeps your home, pets, neighborhood, part of your family XP, and gets legacy points for heirlooms and the Legacy grid. Every new life goes much faster. Leftover skill points, parts and money also turn into legacy points. Optional challenges give extra legacy points.</li>
    <li><b>From your second life:</b> eight families get an extra branch of Heritage careers, and harder Summits open.</li>
    <li><b>Seasons</b> follow the real calendar. Each one gives a small bonus and two careers you can only do in that season (from level 20). Holidays add +20% money and a special event.</li>
    <li><b>Little extras:</b> tap Lucky Break bubbles for a bonus. Your first day in each career shows a real fun fact and gives +10% XP for 10 minutes. "Life happens!" events offer funny choices with small rewards.</li>
@@ -4027,11 +4061,11 @@ function renderJournal() {
   <section class="card" style="display:grid;gap:10px">
    <label class="spread" style="font-weight:700;font-size:14px;min-height:44px"><span>Auto-switch careers after a mastery or when stuck</span><input type="checkbox" data-act="autoNext" ${s.autoNext ? 'checked' : ''} style="width:22px;height:22px;accent-color:#2F6F68"></label>
    <div class="row" style="flex-wrap:wrap"><button class="btn small" data-act="save">${icon('save', 16)}Save now</button><button class="btn small" data-act="export">${icon('download', 16)}Export</button><button class="btn small" data-act="copySave">${icon('save', 16)}Copy save</button><button class="btn small" data-act="import">${icon('upload', 16)}Import</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
-   <small class="muted">${esc(saveStatus)} · stored in this browser · v0.25</small>
+   <small class="muted">${esc(saveStatus)} · stored in this browser · v0.26</small>
    ${backupInfo() ? `<button class="btn small" style="justify-self:start" data-act="restoreBackup">${icon('repeat', 16)}Restore backup from ${esc(backupInfo())}</button>` : ''}
    <label class="spread" style="font-weight:700;font-size:14px;min-height:44px"><span>Sound effects</span><input type="checkbox" data-act="soundToggle" ${prefs.sound ? 'checked' : ''} style="width:22px;height:22px;accent-color:#2F6F68"></label>
    <div class="spread" style="font-weight:700;font-size:14px;min-height:44px"><span>Text size</span><div class="row" style="gap:6px">${[[1, 'A'], [1.15, 'A+'], [1.3, 'A++']].map(([v, l]) => `<button class="btn small ${prefs.text === v ? 'primary' : ''}" data-act="textSize" data-arg="${v}">${l}</button>`).join('')}</div></div>
-   <button class="btn small" style="justify-self:start" data-act="whatsNew">✨ What's new in v0.25</button>
+   <button class="btn small" style="justify-self:start" data-act="whatsNew">✨ What's new in v0.26</button>
    <div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><b style="font-size:14px">Cloud save</b><small class="muted">${esc(cloud.status)}</small>${!cloud.on ? '' : cloud.user ? `<div class="row" style="flex-wrap:wrap"><button class="btn small primary" data-act="cloudPush">${icon('upload', 16)}Save to cloud now</button><button class="btn small ghost" data-act="cloudSignOut">Sign out</button></div>` : cloud.ready ? `<button class="btn small primary" style="justify-self:start" data-act="cloudSignIn">Sign in with Google</button>` : ''}</div>
    <div class="row" style="flex-wrap:wrap"><button class="btn small" data-act="feedback">${icon('chat', 16)}Send feedback</button><button class="btn small" data-act="playStats">${icon('chart', 16)}Play stats</button><button class="btn small" data-act="tutReplay">${icon('repeat', 16)}Replay tutorial</button></div>
    <button class="btn small" style="color:#9A3412;justify-self:start" data-act="newgameSheet">Start a new game…</button>
@@ -4063,21 +4097,22 @@ function renderSheet() {
   } else if (sheetKind === 'guide') {
     h = guideHtml(sheetArg);
   } else if (sheetKind === 'whatsnew') {
-    s.seenNew = 25; h = whatsNewHtml();
+    s.seenNew = 26; h = whatsNewHtml();
   } else if (sheetKind === 'summits') {
     h = summitSheetHtml();
   } else if (sheetKind === 'retire') {
     const gain = legacyEarned(), inh = inheritance(), g = (s.legacy ? s.legacy.gen : 1) + 1, fame = Math.round(g * 20 - 20);
     const row = (k, v) => `<div class="inh"><span>${k}</span><b>${v}</b></div>`;
-    h = `<div class="spread"><h2>Retire to a beach chair?</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><p>You have mastered ${masteredCount()} careers. Time to hand the keys to your kid, who is already rolling their eyes at you.</p>
+    h = `<div class="spread"><h2>Retire to a beach chair?</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><p>You've gained a lot of knowledge (${masteredCount()} careers mastered) and built your wealth. Time to hand the keys to ${readyKid() ? esc(readyKid().name) : 'your kid'}, who is already rolling their eyes at you.</p>
     <div class="card" style="display:grid;gap:6px">${row('Your life title', esc(lifeTitle()))}${row('Your career', '+' + gain)}${(() => { const e = estateParts(); return row('Estate (leftovers)', '+' + (e.lp + e.parts + e.money) + ' · ' + s.lp + ' skill points, ' + fmt(s.parts) + ' parts, ' + money$(s.money)); })()}${s.summitLegacy ? row('Summits climbed', '+' + s.summitLegacy) : ''}${row('Total legacy points', '<strong style="color:#9A5B0B">+' + retireTotal() + '</strong>')}<small class="muted">Career: 1 per mastery, 1 per 15 levels, 1 per 3 achievements and 2 per Expert rank (×challenge, + heir bond). Estate: unspent skill points, parts and money are sold off for legacy points.</small></div>
     <div class="sechead"><h2>Your kid inherits</h2></div><div class="card" style="display:grid;gap:6px">
+     ${row('Family money', money$(Math.floor(Math.max(0, s.money) * inheritPct())) + ' (' + Math.round(inheritPct() * 100) + '% of your money)')}
      ${row('Family fame (automatic)', '+' + fame + '% XP and money')}
      ${row('Family know-how', inh.known + ' careers: obstacles −30% composure, boss opens 15% sooner')}
      ${row('The family home', inh.home ? homeNames[inh.home] + ' with all furniture' : 'none yet')}
      ${row('The family pets', inh.pets ? inh.pets + (inh.pets === 1 ? ' companion' : ' companions') + ', ranks kept' : 'none yet')}
      ${row('Your neighborhood', inh.nBiz ? inh.nBiz + ' building' + (inh.nBiz === 1 ? '' : 's') + ', lots and town skills, exactly as they are' : 'your lots and town skills')}
-     ${(() => { const hr = s.challenge === 'lonewolf' ? null : heirOf(); return row('Your heir', hr ? esc(hr.name) + ': +' + hr.bond * 2 + ' legacy points and a ' + FAMILIES[hr.fam].name + ' degree from day one' : 'no kids yet, so a surprise kid takes over'); })()}
+     ${(() => { const hr = s.challenge === 'lonewolf' ? null : (readyKid() || heirOf()); return row('Your heir', hr ? esc(hr.name) + ': +' + hr.bond * 2 + ' legacy points and a ' + FAMILIES[hr.fam].name + ' degree from day one' : 'no kids yet, so a surprise kid takes over'); })()}
      ${row('Family trade (a free degree)', inh.trade ? 'your kid starts with a ' + inh.trade + ' degree' : 'master careers in a family first')}
      ${row('Bedtime stories', '+' + inh.lp + ' starting skill points')}
      ${row('Also kept', 'achievements, heirlooms, fun facts, look')}</div>
@@ -4180,6 +4215,8 @@ function renderAll() {
 const ACT = {
   nav: a => setScreen(a),
   trophyClose: () => dismissTrophy(),
+  goGoal: () => { setScreen('grid'); showPath = false; ACT.goal(); },
+  bossWhy: () => { const gt = bossGate(s.track); notice(`Boss locked: needs level ${gt.lv} (you're ${s.level}) and ${gt.sk} skills (you have ${skillCount()}).`); },
   stage: a => { const j = +a; if (s.summit) { s.summit = null; resetBattle(); } if (j <= s.unlocked && !isGated(s.track, j)) { s.stage = j; s.retry = 0; s.retryTarget = null; s.lossStreak = 0; resetBattle(); } },
   trackSheet: () => openSheet('track'),
   work: a => { const i = +a; if (i && !careerOpen(i)) { notice(careers[i][0] + ' is not ready yet · ' + Math.floor(careerReadiness(i) * 100) + '% of the way there'); return; } if (setCareer(i)) { if (sheetKind === 'track') closeSheet(); firstDay(i); notice('Now working as ' + careers[i][0] + '. Skills, gear and stat points kept.'); if (!desktopMQ.matches && screen !== 'battle' && screen !== 'careers') setScreen('battle'); } },
@@ -4201,7 +4238,7 @@ const ACT = {
   search: () => { const f = $('searchRow'); f.hidden = !f.hidden; if (!f.hidden) $('skillSearch').focus(); },
   region: a => { const R = REGIONS[+a]; MAP.region = +a; Object.assign(MAP.view, { cx: R.cx, cy: R.cy, w: Math.max(R.w, $('mapwrap').getBoundingClientRect().width / 1.05) }); applyView(); },
   zoomIn: () => zoom(.75), zoomOut: () => zoom(1.33), zoomAll: () => { MAP.region = -1; Object.assign(MAP.view, mapScope === -3 ? { cx: 0, cy: 0, w: 1000 } : mapScope === -2 ? { cx: 0, cy: 0, w: 1400 } : mapScope < 0 ? { cx: 0, cy: 0, w: 5200 } : { cx: 0, cy: -160, w: 1000 }); applyView(); delete sig.regions; renderRegions(); },
-  famGrid: a => { closeSheet(); setScreen('grid'); setScope(+a); },
+  famGrid: a => { closeSheet(); if ($('rocky')) $('rocky').hidden = true; setScreen('grid'); setScope(+a); if (+a === -2 && s.legacy) { s.legSeen = s.legacy.gen; delete sig.regions; renderRegions(); } },
   goal: () => { showPath = !showPath; const g = nextGoal(); if (showPath && g && g.first) selectNode(g.first, true); else { updateMap(); renderNodeSheet(); } renderGoal(); },
   learn: () => learnSelected(),
   showPath: a => { s.goalCareer = +a; goalCache.key = ''; showPath = true; setScreen('grid'); const g = nextGoal(); if (g && g.first) selectNode(g.first, true); },
@@ -4231,11 +4268,11 @@ const ACT = {
   research: a => { if (startResearch(a)) notice('Research started.'); else notice(s.rActive.length >= researchSlots() ? 'All research slots are busy.' : 'Not enough money.'); },
   lucky: () => { sfx('lucky'); claimLucky(); },
   course: () => { if (takeCourse()) notice('Class complete! +1 skill point.'); },
-  rematch: a => { const i = +a; if (setCareer(i, true)) { s.rematch = i; resetBattle(); hp = stats().h; setScreen('battle'); notice('Expert rematch: ' + rematchEnemy(i)[0]); } },
+  rematch: a => { const i = +a; if (!expertOpen(i)) { sfx('nope'); notice(s.progress[i]?.mastered && expertRank(i) < 5 ? `Expert ${RANK_NAMES[expertRank(i) + 1]} opens at level ${expertLevel(i)}.` : 'Nothing to challenge here.'); return; } if (setCareer(i, true)) { s.rematch = i; resetBattle(); hp = stats().h; setScreen('battle'); notice('Expert rematch: ' + rematchEnemy(i)[0]); } },
   retireSheet: () => openSheet('retire'),
   legacyGrid: () => { closeSheet(); setScreen('grid'); setScope(-2); },
   heirloomSheet: () => openSheet('heirlooms'),
-  buyHeirloom: a => { if (buyHeirloom(a)) notice('Heirloom upgraded!'); },
+  buyHeirloom: a => { if (buyHeirloom(a)) { sfx('buy'); notice('Heirloom upgraded!'); sig.sheet = ''; renderSheet(); delete sig.journal; } else sfx('nope'); },
   doRetire: () => { const old = lifeTitle(), lv = s.level; if (retire()) { trophyQueue = []; hideTip(); closeSheet(); for (const k in sig) delete sig[k]; goalCache.key = ''; if (MAP.nodes) Object.values(MAP.nodes).forEach(r => r.cls = ''); MAP.edges.forEach(e => e.cls = ''); log('Generation ' + s.legacy.gen + ' begins. Your parent, ' + old + ', retired at level ' + lv + '.'); setScreen('battle'); renderAll(); save(); openSheet('heirlooms'); } },
   traitInfo: () => { const e = curEnemy(), m = mechanic(e, curMechIndex()); notice(TRAITS[m][0] + ': ' + TRAITS[m][1] + ' Tip: ' + TRAITS[m][2]); },
   equipItem: a => { const it = bagItem(+a); if (it) { sfx('equip'); s.equip[items[it.b][5]] = it.u; gearVer++; notice('Equipped ' + items[it.b][0] + '.'); } },
@@ -4347,7 +4384,7 @@ resetBattle(); log('Life begins. Try your best!');
 applyText();
 if (!s.rocky) { s.rocky = []; if (s.tut === -1 && s.level > 5) for (const n of ROCKY_NOTES) { try { if (n[1]()) s.rocky.push(n[0]); } catch { } } }
 setScreen('battle'); renderAll(); save();
-if (s.seenNew !== 25 && s.tut === -1) { let tries = 0; const wn = () => { if (s.seenNew === 25) return; if (!$('sheet').open && trophyQueue.length === 0) openSheet('whatsnew'); else if (tries++ < 20) setTimeout(wn, 3000); }; setTimeout(wn, 1500); } else s.seenNew = 25;
+if (s.seenNew !== 26 && s.tut === -1) { let tries = 0; const wn = () => { if (s.seenNew === 26) return; if (!$('sheet').open && trophyQueue.length === 0) openSheet('whatsnew'); else if (tries++ < 20) setTimeout(wn, 3000); }; setTimeout(wn, 1500); } else s.seenNew = 26;
 setInterval(tick, 1000);
 cloudInit();
 setInterval(() => { save(); if (!document.hidden) renderScreens(); }, 5000);
