@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F6F1E6">
-<title>Life, Unlocked • v0.26</title>
+<title>Life, Unlocked • v0.28</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -101,7 +101,7 @@ nav.tabs{flex:none;order:3;display:grid;grid-template-columns:repeat(6,minmax(0,
 .scene .floor{position:absolute;left:0;right:0;bottom:0;height:30%;background:#C9DCCF}
 .scene .backdrop{position:absolute;inset:0}.scene .backdrop svg{width:100%;height:100%}
 .fighter.pet{left:calc(8% + min(28vw,118px) - 14px);bottom:22px}.fighter.pet svg{width:54px;height:auto}
-.foestats{display:flex;flex-wrap:wrap;align-items:center;gap:4px;justify-content:flex-end;font-size:11px;font-weight:800;color:var(--coral-ink);margin-top:4px}.fsrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px;flex-basis:100%;min-width:0}.foestats svg{flex:none}
+.foestats{display:flex;flex-wrap:wrap;align-items:center;gap:4px;justify-content:flex-end;font-size:11px;font-weight:800;color:var(--coral-ink);margin-top:4px}.fsrow{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;justify-content:flex-end;gap:4px;flex-basis:100%;min-width:0}.foestats svg{flex:none}
 .fxn.crit{color:#B4442A;font-size:18px;font-weight:700}.fxn.crit.big{font-size:26px}
 .youtop{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:12px;margin-top:4px}
 .totals{flex:1 1 170px;display:grid;gap:10px;min-width:0}.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.big3>div{background:var(--bg);border-radius:12px;padding:8px}.big3 span{display:block;font-size:11px;font-weight:800;color:var(--muted)}.big3 b{font:600 18px var(--display)}
@@ -453,6 +453,11 @@ dialog::backdrop{background:#1F474466}
 .glv{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:10.5px;font-weight:800;color:var(--ink2)}
 .grank{position:absolute;top:3px;right:4px;font-size:10px;font-weight:800;background:#1F4744;color:#fff;border-radius:999px;padding:1px 5px}
 .gslot{position:absolute;top:3px;left:5px;font-size:9.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.glv.old{color:#9A3412}.quickbar{display:flex;gap:4px;margin:0 0 8px}.quickbar button{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:46px;padding:5px 1px;border-radius:12px;background:#fff;font-size:16px;line-height:1}.quickbar button span{font-size:10px;font-weight:800;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.quickbar button.lockd{opacity:.5}.quickbar button i{position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-bottom:10px}.eracard{border:0;font:inherit;color:inherit;text-align:left;display:flex;gap:10px;align-items:center;cursor:pointer;background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--ec) 14%,#fff));border-left:5px solid var(--ec)}.eracard.off{opacity:.7}.eracard .famemo{font-size:28px}
+.eratree{display:grid;gap:6px}.eranode{border:2px solid #E4DCCB;background:#fff;border-radius:14px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}.eranode span{grid-row:span 2;font-size:22px;align-self:center}.eranode small{color:var(--muted);font-size:11.5px}.eranode.open{border-color:var(--ec)}.eranode.done{background:color-mix(in srgb,var(--ec) 12%,#fff);border-color:var(--ec)}.eranode.lock{opacity:.6}.eranode.here{box-shadow:0 0 0 3px #E9A23B66}
+.lifebar{position:sticky;top:-2px;z-index:3;display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 8px;padding:4px 16px 8px;background:var(--bg)}.lifebar::-webkit-scrollbar{display:none}.lifebar button{flex:1 0 46px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;padding:6px 2px;border-radius:13px;background:#fff;font-size:17px;line-height:1}.lifebar button span{font-size:10.5px;font-weight:800;color:var(--ink2)}.lifebar button.on{background:var(--ink)}.lifebar button.on span{color:#fff}.lifebar button.lockd{opacity:.55}
+@media (min-width:980px){.lifebar{margin:0 0 8px;padding:4px 0 8px}}
 .gup{position:absolute;top:3px;left:4px;font-size:9px;font-weight:800;background:#2F8F5B;color:#fff;border-radius:999px;padding:1px 5px}
 .gset{position:absolute;bottom:16px;right:5px;width:8px;height:8px;border-radius:50%;background:#E9A23B}
 .rdot{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--ink2)}.rdot:before{content:'';width:10px;height:10px;border-radius:3px;border:2px solid #B9AE98;background:#F4EFE4}
@@ -480,6 +485,7 @@ dialog::backdrop{background:#1F474466}
   </nav>
   <main class="main" id="main" data-screen="battle">
     <section class="screen" id="scr-battle" aria-label="Battle">
+      <nav class="quickbar" id="quickbar" aria-label="Quick menu"></nav>
       <div class="stagehead"><span class="eyebrow" id="trackLabel"></span><button class="link" data-act="trackSheet">Switch job</button></div>
       <div class="stages" id="stages"></div>
       <div class="scene" id="scene">
@@ -532,6 +538,7 @@ dialog::backdrop{background:#1F474466}
   <div id="discoveryArt"></div><span class="eyebrow">New career discovered</span><h2 id="discoveryTitle"></h2><p id="discoveryFact"></p><p class="muted" id="discoveryReward"></p>
   <p class="dwarn" id="discoveryWarn" hidden></p><div class="acts"><button class="btn" id="discoveryKeepBtn" data-act="discoveryKeep">Keep exploring</button><button class="btn primary" id="discoverySwitchBtn" data-act="discoverySwitch">Start this career</button></div>
 </div></dialog>
+<script src="art/manifest.js" onerror="this.remove()"></script>
 <script>
 'use strict';
 function picture(kind,label='',size=48){let k=String(kind), ink='#454b58', c='#83b9ae', gold='#e4b45c';let shapes={
@@ -628,7 +635,13 @@ const gearSlots=['Head','Body','Tool','Accessory','Feet'];
 const rarity=i=>i>=16?'Legendary':i>=9?'Rare':i>=5?'Uncommon':'Common';
 const pets=[['Support Rock',40,'origin',1,0,0,0,'A solid emotional foundation.'],['Goldfish',100,'origin',0,20,1,0,'Reminds you to go with the flow.'],['Dog',250,byName['Animal Care'],3,35,1,12,'Brings enthusiasm and unsolicited fetch requests.'],['Cat',280,byName['Patience'],5,10,1,0,'Judges obstacles into submission.'],['Parrot',420,byName['Communication'],8,0,0,0,'Repeats your last questionable decision.'],['Turtle',450,byName['Endurance'],0,70,3,8,'Slow and steady wins the performance review.'],['Rabbit',550,byName['Animal Care'],6,25,1,8,'Hops over small problems.'],['Houseplant',180,byName['Compassion'],0,35,2,5,'Thrives on neglect. Allegedly.']];
 const businessNames=['','Research Consultancy','Software Studio','Office Services','Project Consultancy','Coffee Shop','Restaurant','Fitness Center','Care Agency','Pet Care Center','Design Studio','Comedy Club','Game Studio','Technology Consultancy','Caffeine Laboratory','Spreadsheet Solutions','Repair Workshop','Motivation Agency','Startup Incubator','Science Media Studio','Data Consultancy','UX Studio','Food Lab','Wellness Studio','Finance Automation Firm','Chaos Management Agency','Experimental Kitchen','Digital Magic Studio'];
-function petArt(i){let colors=['#a3a5ad','#edb66b','#b48a65','#a49ac3','#82ba99','#87ac80','#dfc3b0','#77ad83'];let c=colors[i];let body=['<path d="M24 62L38 30 70 24 88 57 76 79 35 80Z"/>','<ellipse cx="55" cy="55" rx="31" ry="22"/><path d="M27 55L8 34V76Z"/>','<ellipse cx="55" cy="55" rx="30" ry="30"/><ellipse cx="25" cy="44" rx="11" ry="24"/><ellipse cx="85" cy="44" rx="11" ry="24"/>','<path d="M25 48V15L47 31H67L87 15V48Q90 82 56 83Q22 82 25 48Z"/>','<ellipse cx="55" cy="56" rx="24" ry="34"/><path d="M77 34L95 44 77 52Z"/>','<ellipse cx="48" cy="58" rx="35" ry="23"/><circle cx="85" cy="53" r="14"/>','<ellipse cx="55" cy="62" rx="29" ry="25"/><ellipse cx="42" cy="27" rx="10" ry="24"/><ellipse cx="69" cy="27" rx="10" ry="24"/>','<path d="M35 63H80L72 90H43Z" fill="#bf8b6a"/><path d="M56 65Q15 47 25 15Q57 17 56 65Q57 17 91 15Q99 48 56 65Z"/>'][i];return `<svg class="art" width="65" height="65" viewBox="0 0 110 100" aria-hidden="true"><rect width="110" height="100" rx="18" fill="#f6eddc"/><g fill="${c}" stroke="#555b60" stroke-width="2">${body}</g>${i===7?'':`<circle cx="${i===5?84:48}" cy="51" r="3" fill="#454b58"/><circle cx="${i===5?92:65}" cy="51" r="3" fill="#454b58"/>`}</svg>`;}
+function eraPetArt(i){const k=i-8,ink='#555b60',eye=(x,y,c='#454b58')=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${c}"/>`;const bodies=[
+`<g fill="#B8C4D6" stroke="${ink}" stroke-width="2"><rect x="28" y="40" width="54" height="34" rx="10"/><rect x="62" y="24" width="28" height="24" rx="6"/><path d="M34 74v12M46 74v12M64 74v12M76 74v12" stroke-width="5" stroke-linecap="round"/><path d="M28 50l-10-8" stroke-width="4" stroke-linecap="round"/><path d="M76 24v-8" /><circle cx="76" cy="14" r="3" fill="#E07A5F"/></g>${eye(70,36,'#3BB3E0')}${eye(82,36,'#3BB3E0')}`,
+`<g stroke="${ink}" stroke-width="2"><rect x="34" y="30" width="42" height="56" rx="18" fill="#8E7CC3"/><path d="M38 34l-6-14 14 8M72 34l6-14-14 8" fill="#8E7CC3"/><path d="M40 62h30M40 70h30M40 78h30" stroke="#C9BEEA" stroke-width="2.5"/></g><circle cx="46" cy="46" r="7" fill="#FFF7D6" stroke="${ink}" stroke-width="2"/><circle cx="64" cy="46" r="7" fill="#FFF7D6" stroke="${ink}" stroke-width="2"/>${eye(46,46)}${eye(64,46)}<path d="M52 52l3 4 3-4" fill="#E9A23B" stroke="${ink}" stroke-width="1.5"/>`,
+`<g stroke="#5AB7E8" stroke-width="2" fill="#9BE3F7" fill-opacity=".55"><ellipse cx="55" cy="62" rx="28" ry="20"/><circle cx="55" cy="38" r="16"/><path d="M42 28l2-14 8 10M68 28l-2-14-8 10"/><path d="M83 62q14 -4 10 -18" fill="none" stroke-width="4"/></g><path d="M30 86h50" stroke="#5AB7E8" stroke-width="2" stroke-dasharray="4 4"/>${eye(49,38,'#1F4E79')}${eye(61,38,'#1F4E79')}`,
+`<defs><radialGradient id="neb${i}"><stop offset="0" stop-color="#FFE6A8"/><stop offset=".45" stop-color="#C37CE0"/><stop offset="1" stop-color="#3D3A8C"/></radialGradient></defs><circle cx="55" cy="52" r="30" fill="url(#neb${i})" stroke="${ink}" stroke-width="2"/><path d="M28 54q27 14 54 -4" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"/><circle cx="40" cy="34" r="1.8" fill="#fff"/><circle cx="72" cy="66" r="1.5" fill="#fff"/><circle cx="66" cy="30" r="1.2" fill="#fff"/>${eye(48,50,'#fff')}${eye(62,50,'#fff')}`][k]||'';
+return `<svg class="art" width="65" height="65" viewBox="0 0 110 100" aria-hidden="true"><rect width="110" height="100" rx="18" fill="${k<2?'#E6ECF5':'#EFE7F8'}"/>${bodies}</svg>`;}
+function petArt(i){if(i>=8)return eraPetArt(i);let colors=['#a3a5ad','#edb66b','#b48a65','#a49ac3','#82ba99','#87ac80','#dfc3b0','#77ad83'];let c=colors[i];let body=['<path d="M24 62L38 30 70 24 88 57 76 79 35 80Z"/>','<ellipse cx="55" cy="55" rx="31" ry="22"/><path d="M27 55L8 34V76Z"/>','<ellipse cx="55" cy="55" rx="30" ry="30"/><ellipse cx="25" cy="44" rx="11" ry="24"/><ellipse cx="85" cy="44" rx="11" ry="24"/>','<path d="M25 48V15L47 31H67L87 15V48Q90 82 56 83Q22 82 25 48Z"/>','<ellipse cx="55" cy="56" rx="24" ry="34"/><path d="M77 34L95 44 77 52Z"/>','<ellipse cx="48" cy="58" rx="35" ry="23"/><circle cx="85" cy="53" r="14"/>','<ellipse cx="55" cy="62" rx="29" ry="25"/><ellipse cx="42" cy="27" rx="10" ry="24"/><ellipse cx="69" cy="27" rx="10" ry="24"/>','<path d="M35 63H80L72 90H43Z" fill="#bf8b6a"/><path d="M56 65Q15 47 25 15Q57 17 56 65Q57 17 91 15Q99 48 56 65Z"/>'][i];return `<svg class="art" width="65" height="65" viewBox="0 0 110 100" aria-hidden="true"><rect width="110" height="100" rx="18" fill="#f6eddc"/><g fill="${c}" stroke="#555b60" stroke-width="2">${body}</g>${i===7?'':`<circle cx="${i===5?84:48}" cy="51" r="3" fill="#454b58"/><circle cx="${i===5?92:65}" cy="51" r="3" fill="#454b58"/>`}</svg>`;}
 // achievements are defined after the career list (see bottom of file)
 const lifestyleNames=[['Information Literacy','Critical Thinking','Research Ethics','Accelerated Learning','Memory Techniques','Academic Writing','Knowledge Sharing','Lifelong Learning'],['Digital Security','User Research','Automation Design','Resourceful Living','Network Design','Data Visualization','Digital Accessibility','Systems Integration'],['Savings Strategy','Investment Strategy','Market Research','Professional Networking','Business Analytics','Supply Chains','Financial Independence','Portfolio Management'],['Tool Mastery','Bargain Hunter','Repair Culture','Efficient Manufacturing','Sustainable Design','Furniture Restoration','Quality Assurance','Independent Living'],['Strength Training','Recovery Planning','Motor Skills','Movement Science','Sports Psychology','Physical Adaptation','Healthy Habits','Peak Conditioning'],['Animal Behavior','Animal Whisperer','Care Coordination','Community Support','Patient Advocacy','Conflict Care','Companion Training','Restorative Practice'],['Visual Communication','Interior Decorating','Creative Writing','Illustration Theory','Design Research','Art Direction','Music Theory','Creative Enterprise'],['Active Communication','Public Facilitation','Social Insight','Negotiation Practice','Mentoring','Community Building','Cultural Literacy','Collaborative Leadership']];
 const perks={'Accelerated Learning':['xp',.10],'Lifelong Learning':['xp',.10],'Investment Strategy':['business',.10],'Portfolio Management':['business',.15],'Professional Networking':['income',.10],'Resourceful Living':['loot',.08],'Animal Whisperer':['pet',.15],'Companion Training':['pet',.10],'Interior Decorating':['home',.15]};
@@ -758,7 +771,7 @@ const GEAR_SETS=[
 const SET_EMOJI={Head:'🧢',Body:'🧥',Tool:'🛠️',Accessory:'💍',Feet:'👞'};
 const SET_STATS={Head:[3,30,3],Body:[3,45,2],Tool:[9,0,2],Accessory:[5,15,2],Feet:[3,35,3]};
 GEAR_SETS.forEach((st,si)=>st[2].forEach((nm,k)=>{const slot=gearSlots[k],b=SET_STATS[slot];items.push([nm,400,b[0],b[1],b[2],slot,SET_EMOJI[slot],si]);}));
-const RARITY=['Common','Uncommon','Rare','Legendary'], RAR_MULT=[1,1.15,1.35,1.6], RAR_PARTS=[1,2,4,8];
+const RARITY=['Common','Uncommon','Rare','Legendary'], RAR_MULT=[1,1.3,1.75,2.4], RAR_PARTS=[1,2,4,8];
 const AFFIXES={crit:['lucky hit chance',.015,v=>'+'+(v*100).toFixed(1)+'% lucky hit chance'],speed:['attack speed',.03,v=>'+'+Math.round(v*100)+'% attack speed'],ability:['ability power',.05,v=>'+'+Math.round(v*100)+'% ability power'],heal:['healing',.08,v=>'+'+Math.round(v*100)+'% healing'],xp:['XP',.04,v=>'+'+Math.round(v*100)+'% XP'],money:['money',.04,v=>'+'+Math.round(v*100)+'% money'],loot:['drops',.02,v=>'+'+Math.round(v*100)+'% gear drops'],parts:['parts',.10,v=>'+'+Math.round(v*100)+'% parts']};
 const RANK_NAMES=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
 
@@ -1180,6 +1193,33 @@ HERITAGE.forEach(h=>{ const f=FAMILIES.findIndex(F=>F.key===h[0]), F=FAMILIES[f]
   (F.heritage ||= []).push([si,di,h[3]]); F.all.push(si,di);
   FAM_NODE[si]={f,role:'spec',parents:[F.baseI],trait:h[3],branch:F.branches.length,heritage:true}; FAM_NODE[di]={f,role:'deep',parents:[si],trait:h[3],branch:F.branches.length,heritage:true};
   careers[si][3]=[...F.degree]; careers[di][3]=[...F.degree]; });
+// ---------------- v0.27: new eras. Each new generation lives in a more futuristic world with its own careers and pets ----------------
+// [name, emoji, pay, power, tier, parent (local index, -1 = base, 'all' = the three deep careers), obstacles, warm-ups, joke, business, fun fact]
+const ERAS = [
+ { gen: 2, key: 'ai', name: 'AI Era', emoji: '🤖', c: '#5B7FCB', type: 'tech', blurb: 'Your kid grows up with robots, chatbots and self-driving cars.', careers: [
+  ['Prompt Engineer','💬',40,6,2,-1,'The Vague Prompt|The Confident Wrong Answer|The Token Limit|The Hallucinated Citation|The Prompt Injection|The Perfect Prompt Myth','The Typo in the Prompt|The Forgotten Context|The Robotic Disclaimer','Has said "please" to a computer more times than to people.','Prompt Studio','The word "robot" comes from the Czech "robota" (forced labor), from Karel Čapek\'s 1920 play R.U.R.'],
+  ['AI Trainer','🧑‍🏫',60,9,3,0,'The Mislabeled Cat Photo|The Lopsided Dataset|The Overfit Model|The Endless Labeling Queue|The Edge Case Pile|The Benchmark Exam','The Blurry Image|The Duplicate Row|The Coffee-Stained Label','Has looked at 40,000 pictures and labeled every single hot dog.','Data Label Co.','The ImageNet dataset, key to modern image recognition, has over 14 million labeled images.'],
+  ['Robot Wrangler','🦾',60,9,3,0,'The Escaped Vacuum Robot|The Stuck Delivery Bot|The Robot Arm Tantrum|The Low Battery Sprint|The Surprise Firmware Update|The Robot Dog Show','The Tangled Charging Cable|The Loose Robot Screw|The Beeping Error Light','Has chased a robot vacuum under a couch. Twice. Today.','Robot Repair Garage','Unimate, the first industrial robot, started work at a General Motors plant in 1961.'],
+  ['AI Ethicist','🧭',60,9,3,0,'The Trolley Problem Meeting|The Terms of Service Review|The Deepfake Debate|The Bias Audit|The Panel of Experts|The Rules for Robots','The Ambiguous Policy|The Endless Reply-All|The Hypothetical Question','Asks "but should we?" at every meeting. Is usually right.','Ethics Consultancy','Isaac Asimov\'s Three Laws of Robotics first appeared in his 1942 short story "Runaround".'],
+  ['Chatbot Whisperer','🗨️',90,13,4,1,'The Overly Polite Bot|The Rogue Help-Desk Bot|The Infinite Apology Loop|The Emoji Overload|The Bot That Wants a Raise|The Turing Test Interview','The Lost Conversation|The Echoing Reply|The Sudden French','Can calm down any chatbot. Humans, less so.','Chatbot Agency','ELIZA, one of the first chatbots, was created by Joseph Weizenbaum at MIT in the mid-1960s.'],
+  ['Self-Driving Car Tester','🚗',90,13,4,2,'The Confused Traffic Cone|The Four-Way Stop Standoff|The Parallel Parking Panic|The Plastic Bag Phantom|The Goose Crossing|The Cross-Country Drive','The Dirty Sensor|The Map Glitch|The Honking Neighbor','Has been politely stuck behind a goose for 45 minutes.','Test Track','In the 2005 DARPA Grand Challenge, Stanford\'s car Stanley drove 212 km of desert on its own to win.'],
+  ['AI Policy Advisor','📜',90,13,4,3,'The 300-Page Regulation|The Senate Hearing|The Global AI Summit|The Loophole Hunt|The Late-Night Amendment|The Treaty Signing','The Acronym Soup|The Missing Footnote|The Coffee-Fueled Draft','Has explained what an algorithm is to 40 politicians. Fondly.','Policy Institute','The European Union\'s AI Act, adopted in 2024, was the first broad law regulating artificial intelligence.'],
+  ['Chief AI Officer','🧠',140,18,5,'all','The Board Wants AI Everywhere|The Robot Union|The Superintelligence Rumor|The Server Farm Heat Wave|The Live Keynote Demo|The Machine That Asks Why','The Glitchy Keynote Slide|The Forgotten Admin Password|The Robot Coffee Order','Is the only person the robots call "boss". Mostly as a joke.','AI Lab','IBM\'s Deep Blue computer beat world chess champion Garry Kasparov in a match in 1997.']]},
+ { gen: 3, key: 'holo', name: 'Hologram Era', emoji: '🌌', c: '#9A6FCB', type: 'arts', blurb: 'A future of holograms, dream design and trips to other planets.', careers: [
+  ['Hologram Designer','🌈',40,6,2,-1,'The Flickering Projection|The Transparent Sandwich|The Glitchy Avatar|The Floating Text Bug|The Too-Bright Sunset|The Holo Showroom','The Smudged Lens|The Wobbly Pixel|The Missing Shadow','Makes things that look real enough to trip over. People do.','Holo Studio','Dennis Gabor invented holography in 1947 and won the 1971 Nobel Prize in Physics for it.'],
+  ['Virtual Pet Groomer','🐉',60,9,3,0,'The Shedding Pixel Cat|The Dragon With Hiccups|The Holo-Dog Bath|The Glowing Fur Tangle|The Invisible Hamster|The Best in Show Hologram','The Static Brush|The Floating Collar|The Purring Glitch','Has trimmed the claws of a dragon that does not exist.','Holo Pet Salon','The Tamagotchi virtual pet, released in 1996, sold more than 80 million units.'],
+  ['Memory Curator','🗃️',60,9,3,0,'The Fuzzy Birthday Memory|The Misplaced Vacation|The Overwritten Song|The Embarrassing Holo-Photo|The Family Reunion Archive|The Memory Museum','The Dusty Holo-Album|The Wrong Date Stamp|The Blurry Face','Keeps your best days safe and your worst haircut hidden.','Memory Vault','The oldest surviving camera photograph, by Nicéphore Niépce, was taken around 1826.'],
+  ['Time-Zone Diplomat','🕰️',60,9,3,0,'The 3 A.M. Call|The Moon Base Meeting|The Mars Calendar Mixup|The Daylight Saving Riot|The Leap Second|The Galactic Standard Time Treaty','The Jet Lag Fog|The Time-Zone Double Booking|The Wrong Alarm','Is always awake somewhere.','Time Zone Bureau','China spans about five geographic time zones but uses one official time for the whole country.'],
+  ['Holo-Zoo Keeper','🦣',90,13,4,1,'The Escaped Holo-Dinosaur|The Unicorn Traffic Jam|The Projector Feeding Time|The Shy Holo-Whale|The Night Safari Glitch|The Extinct Animal Parade','The Flickering Fence|The Lost Zoo Map|The Snoring Holo-Lion','Has walked a woolly mammoth through a shopping mall.','Holo Zoo','Scientists have recovered DNA from mammoth remains more than a million years old.'],
+  ['Dream Architect','🏰',90,13,4,2,'The Endless Staircase|The Upside-Down Kitchen|The Falling Dream|The Recurring Exam Dream|The Lucid Client|The Cloud Castle','The Forgotten Dream|The Snooze Button|The Soft Floor','Builds castles in the air. Professionally.','Dream Studio','Most people have several dreams each night, mostly during REM sleep.'],
+  ['Interplanetary Ambassador','🪐',90,13,4,3,'The Lost Translator|The Alien Handshake|The Space Buffet|The Asteroid Customs Line|The Zero-Gravity Toast|The First Contact Party','The Fogged Helmet|The Floating Notes|The Wrong Planet Flag','Can say "nice to meet you" in 40 languages and 3 beeps.','Space Embassy','The Voyager probes carry a golden record with greetings in 55 languages.'],
+  ['Architect of Reality','✨',140,18,5,'all','The Glitch in Everything|The Sky Color Vote|The Gravity Complaint|The Weekend That Lasts Forever|The Reality Patch Notes|The Grand Simulation','The Floating Coffee|The Rerendering Tree|The Missing Tuesday','Can change the color of the sky. Gets complaints either way.','Reality Works','The James Webb Space Telescope\'s mirror is 6.5 meters across, made of 18 gold-coated segments.']]}];
+const ERA_NODE = {};
+ERAS.forEach((E, ei) => { const ids = []; E.careers.forEach(([name, emoji, pay, power, tier, par, enc, prac, joke, biz, fact], k) => {
+  const index = careers.length; ids.push(index); careers.push([name, emoji, pay, [], power]); careerTierOf[index] = tier; tracks.push(enc.split('|')); PRACTICE_MORE.push(prac.split('|')); jokes.push(joke); businessNames.push(biz); FACTS[name] = fact;
+  ERA_NODE[index] = { era: ei, k, parents: par === -1 ? [] : par === 'all' ? [ids[4], ids[5], ids[6]] : [ids[par]] }; }); E.ids = ids; });
+// era pets: [name, price, requirement, impact, composure, resistance, heal, joke, generation]
+pets.push(['Robo-Pup',900,'origin',10,60,3,10,'Fetches. Also fetches software updates.',2],['Smart Speaker Owl',1100,'origin',12,40,4,0,'Hoots the weather when nobody asked.',2],['Holo-Cat',1600,'origin',14,70,4,12,'Knocks holograms off tables.',3],['Pocket Nebula',2000,'origin',16,90,5,14,'A tiny galaxy that purrs.',3]);
 Object.assign(FACTS,{
 'Ski Instructor':'The oldest known skis, found in Russia, are about 8,000 years old.',
 'Snowplow Driver':'No two snowflakes are likely to be exactly alike, but they almost all have six sides.',
@@ -1504,7 +1544,9 @@ function makeItem(b, l, r) {
   for (let n = r === 3 ? 2 : r === 2 ? 1 : 0; n > 0; n--) { let key; do key = keys[Math.floor(Math.random() * keys.length)]; while (it.a.some(x => x[0] === key)); it.a.push([key, +(AFFIXES[key][1] * (.7 + Math.random() * .6) * (1 + it.l / 150)).toFixed(4)]); }
   return it;
 }
-function itemStats(it) { const b = items[it.b], m = (1 + BAL.gearLvl * Math.log(1 + (it.l - 1) / 5)) * RAR_MULT[it.r] * (1 + BAL.rankStep * it.k) * (1 + research('gear')); return { p: b[2] * m, h: b[3] * m, d: b[4] * m }; }
+// v0.27: gear grows with item level about as fast as you do, so a new drop at your level is a real upgrade
+const gearLvlMult = l => 1 + BAL.gearLvl * Math.pow(Math.max(0, l - 1), BAL.gearExp);
+function itemStats(it) { const b = items[it.b], m = gearLvlMult(it.l) * RAR_MULT[it.r] * (1 + BAL.rankStep * it.k) * (1 + research('gear')); return { p: b[2] * m, h: b[3] * m, d: b[4] * m }; }
 const itemScore = it => { const x = itemStats(it); return x.p / 2 + x.h / 12 + x.d + it.a.length * 3; };
 const itemSet = it => items[it.b][7] ?? null;
 const bagItem = u => s.bag.find(it => it.u === u);
@@ -1608,6 +1650,17 @@ const EXPERT_NAMES = ['', 'Tougher', 'Seasoned', 'Veteran', 'Elite', 'Legendary'
 function rematchEnemy(t) { const E = trackEnemies(t), b = E[E.length - 1], r = expertRank(t) + 1; return [EXPERT_NAMES[r] + ' ' + b[0].replace(/^The /, ''), '', Math.round(b[2] * Math.pow(2.6, r)), Math.round(b[3] * Math.pow(1.45, r) * 10) / 10, Math.round(b[4] * (1 + 2 * r)), Math.round(b[5] * (1 + 2 * r)), careers[t][0], 'Expert ' + RANK_NAMES[r] + ' boss']; }
 const expertLevel = t => { const g = bossGate(t), r = expertRank(t) + 1; return g ? Math.round(g.lv * (1 + .15 * r)) + 5 * r : 0; };
 const expertOpen = t => !!(t && s.progress[t]?.mastered && expertRank(t) < 5 && s.level >= expertLevel(t));
+// v0.27: the best Expert boss you can win right now, in any career (most XP per second); cached for a few seconds
+let expertCache = { key: '', t: -99, v: null };
+function bestExpert() {
+  const key = s.level + ':' + masteredCount() + ':' + s.owned.length + ':' + Object.values(s.progress).reduce((a, p) => a + (p.erank || 0), 0) + ':' + (typeof gearVer !== 'undefined' ? gearVer : 0);
+  if (expertCache.key === key && clock - expertCache.t < 15) return expertCache.v;
+  let best = null, bx = 0;
+  for (const i in s.progress) { const t = +i; if (!expertOpen(t)) continue; const e = rematchEnemy(t), f = battleForecast(e, 5); if (f.ok && f.ttk < 150 && e[4] / Math.max(1, f.ttk) > bx) { bx = e[4] / Math.max(1, f.ttk); best = t; } }
+  expertCache = { key, t: clock, v: best }; return best;
+}
+// the next Expert boss to aim for when none is winnable yet: the one that opens at the lowest level
+function nextExpertSoon() { let best = null; for (const i in s.progress) { const t = +i; if (!t || !s.progress[t].mastered || expertRank(t) >= 5 || expertOpen(t)) continue; if (best == null || expertLevel(t) < expertLevel(best)) best = t; } return best; }
 
 // ---------- v0.17: The Next Generation (prestige) ----------
 const HEIRLOOMS = [ // [key, name, bonus key, per rank, max, joke]  (v0.18: roughly 2.5x stronger)
@@ -1623,17 +1676,20 @@ const legacyRank = k => (s.legacy && s.legacy.perks && s.legacy.perks[k]) || 0;
 const legacyBonus = key => HEIRLOOMS.reduce((v, h) => h[2] === key ? v + legacyRank(h[0]) * h[3] : v, 0);
 const heirloomCost = k => 3 * (legacyRank(k) + 1); // v0.26: 3x steeper, so maxing heirlooms takes several lives
 const RETIRE_AT = 45; // v0.26: only used by the Lone Wolf challenge; everyone else retires when a child is ready
-// v0.26: you retire once one of your kids is fully bonded (10/10): that kid takes over the family
-const readyKid = () => (s.people?.kids || []).find(k => k.bond >= BOND_MAX) || null;
+// v0.27: you retire once one of your kids reaches bond 6 (HEIR_AT); a full 10/10 bond pays more legacy points
+const HEIR_AT = 6, FAMILY_TIME = 1800, heirPts = k => k.bond + (k.bond >= BOND_MAX ? 5 : 0); // v0.28: halved with the rest of legacy
+const readyKid = () => (s.people?.kids || []).filter(k => k.bond >= HEIR_AT).sort((a, b) => b.bond - a.bond)[0] || null;
+// family time: your partner and kids grow closer on their own, about +1 bond every 30 minutes of play (also while away)
+function familyTime(sec) { const P = s.people; if (!P || !(P.partner || P.kids.length)) return; s.bondT = (s.bondT || 0) + sec; let up = false; while (s.bondT >= FAMILY_TIME) { s.bondT -= FAMILY_TIME; for (const p of [P.partner, ...P.kids]) if (p && p.bond < BOND_MAX) { p.bond++; up = true; } } if (up) { bonusMemo.t = ''; dirty = true; } }
 const canRetire = () => s.challenge === 'lonewolf' ? masteredCount() >= RETIRE_AT : !!readyKid();
-const retireNeedText = () => s.challenge === 'lonewolf' ? `Master ${RETIRE_AT} careers (Lone Wolf challenge)` : !s.people?.kids?.length ? 'Have a child, then raise their bond to 10/10 (Life → People)' : `Raise a child's bond to 10/10 (best so far: ${Math.max(...s.people.kids.map(k => k.bond))}/10)`;
+const retireNeedText = () => s.challenge === 'lonewolf' ? `Master ${RETIRE_AT} careers (Lone Wolf challenge)` : !s.people?.kids?.length ? 'Have a child, then raise their bond to ' + HEIR_AT + '/10 (Life → People)' : `Raise a child's bond to ${HEIR_AT}/10 (best so far: ${Math.max(...s.people.kids.map(k => k.bond))}/10)`;
 // v0.26: part of your money passes to your kid
 const inheritPct = () => .1 + legacyTree('inherit');
 
 // v0.23 estate: leftovers become legacy points when you retire (nothing you saved up is wasted)
-const estateParts = () => ({ lp: Math.floor((s.lp || 0) / 4), parts: 3 * Math.floor(Math.log10((s.parts || 0) + 1)), money: 3 * Math.floor(Math.log10(Math.max(0, s.money || 0) + 1)) });
+const estateParts = () => ({ lp: Math.floor((s.lp || 0) / 8), parts: Math.floor(1.5 * Math.floor(Math.log10((s.parts || 0) + 1))), money: Math.floor(1.5 * Math.floor(Math.log10(Math.max(0, s.money || 0) + 1))) });
 const estate = () => { const e = estateParts(); return e.lp + e.parts + e.money; };
-function retireTotal() { const ch = s.challenge && challengeDone() ? CHALLENGES.find(c => c[0] === s.challenge) : null, heir = s.challenge === 'lonewolf' ? null : heirOf(); return Math.round(legacyEarned() * (ch ? ch[3] : 1) + (heir ? heir.bond * 2 * (1 + legacyTree('heir')) : 0)) + estate() + (s.summitLegacy || 0); }
+function retireTotal() { const ch = s.challenge && challengeDone() ? CHALLENGES.find(c => c[0] === s.challenge) : null, heir = s.challenge === 'lonewolf' ? null : heirOf(); return Math.round(legacyEarned() * (ch ? ch[3] : 1) + (heir ? heirPts(heir) * (1 + legacyTree('heir')) : 0)) + estate() + (s.summitLegacy || 0); }
 // v0.23: nudge to retire once new masteries dry up
 const nothingLeft = () => !careers.some((c, i) => i && !s.progress[i]?.mastered && qualifies(c));
 const retireReady = () => canRetire() && (nothingLeft() || (s.playTime - (s.lastMasteryAt ?? s.playTime)) > 3 * 3600);
@@ -1641,7 +1697,9 @@ const retireReady = () => canRetire() && (nothingLeft() || (s.playTime - (s.last
 const EXPERT_MS = [[10, 'lp', 5, '+5 skill points'], [25, 'pPct', .03, '+3% impact'], [50, 'lp', 10, '+10 skill points'], [100, 'hpPct', .05, '+5% composure'], [175, 'speed', .05, '+5% attack speed'], [250, 'lp', 25, '+25 skill points'], [400, 'pPct', .08, '+8% impact'], [600, 'xp', .15, '+15% XP']];
 const expertTotal = () => Object.values(s.progress).reduce((a, p) => a + (p.erank || 0), 0);
 function checkExpertMs() { s.expertMs ||= 0; const n = expertTotal(); while (s.expertMs < EXPERT_MS.length && n >= EXPERT_MS[s.expertMs][0]) { const m = EXPERT_MS[s.expertMs++]; if (m[1] === 'lp') s.lp += m[2]; bonusMemo.t = ''; log(`Expert milestone: ${m[0]} Expert ranks! ${m[3]}.`); if (typeof notice === 'function') notice(`👑 Expert milestone · ${m[0]} ranks · ${m[3]}`); dirty = true; } }
-function legacyEarned() { return masteredCount() + Math.floor(s.level / 15) + Math.floor(s.achievements.length / 3) + Object.values(s.progress).reduce((a, p) => a + (p.erank || 0), 0); }
+// v0.28: about half as many legacy points per life as v0.27, so maxing heirlooms and the Legacy grid takes many lives
+const LEGACY_RATE = .5;
+function legacyEarned() { return Math.round(LEGACY_RATE * (masteredCount() + Math.floor(s.level / 15) + Math.floor(s.achievements.length / 3) + Object.values(s.progress).reduce((a, p) => a + (p.erank || 0), 0))); }
 // automatic, no shopping needed: every past generation makes the family name a little more famous
 const familyFame = () => s.legacy ? (s.legacy.gen - 1) * .2 : 0;
 // careers any ancestor mastered: obstacles have 30% less composure and the mastery boss opens at a 15% lower level
@@ -1749,7 +1807,7 @@ function checkDegrees(silent) {
 }
 
 // careerType: which family a career belongs to (family careers, or by discipline). Used by the Neighborhood.
-function careerType(t) { if (!t) return -1; const f = famOf(t); if (f >= 0) return f; const d = careerDiscipline(t); const k = (DISC_FAMS[d] || [])[0]; return k ? FAMILIES.findIndex(F => F.key === k) : -1; }
+function careerType(t) { if (!t) return -1; if (typeof ERA_NODE !== 'undefined' && ERA_NODE[t]) return FAMILIES.findIndex(F => F.key === ERAS[ERA_NODE[t].era].type); const f = famOf(t); if (f >= 0) return f; const d = careerDiscipline(t); const k = (DISC_FAMS[d] || [])[0]; return k ? FAMILIES.findIndex(F => F.key === k) : -1; }
 
 // ---------- v0.20: life events and timed buffs ----------
 const BUFF_LABEL = { xp: 'XP', money: 'money', pPct: 'impact', hpPct: 'composure', crit: 'lucky hit chance', speed: 'attack speed', loot: 'gear drops', parts: 'parts' };
@@ -1850,7 +1908,7 @@ function summitWin() {
   const S = curSummit(), sm = s.summit; sm.phase++;
   if (sm.phase < 3) { if (typeof sfx === 'function') sfx('stage'); log(`${S[5][sm.phase - 1]} solved! Phase ${sm.phase + 1}: ${S[5][sm.phase]}.`); notice(`Phase ${sm.phase}/3 cleared · next: ${S[5][sm.phase]}`); return; }
   s.summit = null; s.stats.summits = (s.stats.summits || 0) + 1; s.summitBest ||= {}; const first = sm.tier > summitBest(S[0]);
-  const lp = 4 * sm.tier, leg = (S[4] + 1) * 2 * sm.tier;
+  const lp = 4 * sm.tier, leg = (S[4] + 1) * sm.tier;
   if (first) { s.summitBest[S[0]] = sm.tier; s.lp += lp; s.summitLegacy = (s.summitLegacy || 0) + leg; gearVer++; bonusMemo.t = ''; }
   log(`${S[2]} ${S[1]} ${ROMAN[sm.tier]} conquered!` + (first ? ` +${lp} skill points, +${leg} legacy points at retirement, +2% impact forever.` : ''));
   if (typeof celebrate === 'function') celebrate({ summit: S[0], tier: sm.tier, first, lp, leg }); dirty = true;
@@ -1980,7 +2038,7 @@ const BAL = {
   masteryLP: 2, lifeMasteryLP: 2,
   stageLP: [1, 1, 1, 1, 1, 1], clearLP: [1, 0, 1, 0, 0], spPerLevel: 1, lpEveryLevels: 3, maxFight: 180, autoTtk: 60,
   armorK: .5, armorCap: .6, critBase: .05, critPerLuck: .004, critCap: .6, critMult: 1.75, foeCrit: .05, spread: .15,
-  trainBase: 150, trainGrowth: 1.2, offlineBase: 2, gearLvl: .6, rankStep: .08, bagMax: 30, attrSoft: 250, resCost: 150, resCostG: 1.7, resTime: 240, resTimeG: 1.4, speedCap: 1,
+  trainBase: 150, trainGrowth: 1.2, offlineBase: 2, gearLvl: .12, gearExp: .8, rankStep: .08, bagMax: 30, attrSoft: 250, resCost: 150, resCostG: 1.7, resTime: 240, resTimeG: 1.4, speedCap: 1,
 };
 // every career you can unlock with core skills alone is Entry tier, so nothing you can discover early starts at Specialist difficulty
 function careerTier(i) { if (!i) return 0; if (careerTierOf[i]) return careerTierOf[i]; if (i >= 20) return 4; if (i >= 13 && i <= 17) return 3; return 1; }
@@ -1999,17 +2057,17 @@ const lifeOpen = k => LIFE_UNLOCKS[k][2](s);
 const offlineCap = () => (BAL.offlineBase + s.owned.filter(id => nodeById[id]?.offline).length + bonus('away')) * 3600;
 
 // ---------------- state ----------------
-const SAVE_KEY = 'lifeUnlocked-v26';
-const fresh = () => ({ xp: 0, level: 1, lp: 4, money: 0, owned: ['origin'], equipped: [], career: 0, stage: 0, unlocked: 0, auto: true, autoNext: true, paused: false, gear: [], home: 0, inventory: {}, parts: 0, wins: 0, track: 0, progress: {}, retry: 0, last: Date.now(), discovered: [], rooms: [], furniture: {}, decor: {}, furnitureFinds: 0, pets: {}, activePet: null, businesses: {}, town: { b: {} }, collectedGear: [], collectedFurniture: [], achievements: [], presets: [null, null, null], gearLv: {}, goalCareer: 0, training: { p: 0, h: 0, d: 0 }, retryTarget: null, lossStreak: 0, patience: 24, look: { skin: 1, hair: 0, hairColor: 0, outfit: -1 }, sp: 0, attr: { drive: 0, resil: 0, grit: 0, luck: 0 }, practice: null, practiceEnemy: null, stats: { crits: 0, bigHit: 0, bosses: 0, clutch: 0, practice: 0, defeats: 0, earned: 0, look: 0, awayStages: 0 }, playTime: 0, history: [], lifeSeen: null, tut: 0, tipsSeen: [], bag: [], equip: {}, research: {}, rActive: [], lifeClock: 0, abilRank: {}, interviewed: [], uid: 0, autoEquip: true, courses: 0, factsSeen: [], rematch: null, legacy: null, weekly: null, version: 26 });
+const SAVE_KEY = 'lifeUnlocked-v28';
+const fresh = () => ({ xp: 0, level: 1, lp: 4, money: 0, owned: ['origin'], equipped: [], career: 0, stage: 0, unlocked: 0, auto: true, autoNext: true, paused: false, gear: [], home: 0, inventory: {}, parts: 0, wins: 0, track: 0, progress: {}, retry: 0, last: Date.now(), discovered: [], rooms: [], furniture: {}, decor: {}, furnitureFinds: 0, pets: {}, activePet: null, businesses: {}, town: { b: {} }, collectedGear: [], collectedFurniture: [], achievements: [], presets: [null, null, null], gearLv: {}, goalCareer: 0, training: { p: 0, h: 0, d: 0 }, retryTarget: null, lossStreak: 0, patience: 24, look: { skin: 1, hair: 0, hairColor: 0, outfit: -1 }, sp: 0, attr: { drive: 0, resil: 0, grit: 0, luck: 0 }, practice: null, practiceEnemy: null, stats: { crits: 0, bigHit: 0, bosses: 0, clutch: 0, practice: 0, defeats: 0, earned: 0, look: 0, awayStages: 0 }, playTime: 0, history: [], lifeSeen: null, tut: 0, tipsSeen: [], bag: [], equip: {}, research: {}, rActive: [], lifeClock: 0, abilRank: {}, interviewed: [], uid: 0, autoEquip: true, courses: 0, factsSeen: [], rematch: null, legacy: null, weekly: null, version: 28 });
 let s = fresh();
 try {
-  const keys = [SAVE_KEY, 'lifeUnlocked-v25', 'lifeUnlocked-v24', 'lifeUnlocked-v23', 'lifeUnlocked-v22', 'lifeUnlocked-v21', 'lifeUnlocked-v20', 'lifeUnlocked-v19', 'lifeUnlocked-v18', 'lifeUnlocked-v17', 'lifeUnlocked-v16', 'lifeUnlocked-v15', 'lifeUnlocked-v13', 'lifeUnlocked-v12', 'lifeUnlocked-v11', 'lifeUnlocked-v10', 'lifeUnlocked-v09', 'lifeUnlocked-v08', 'lifeUnlocked-v07', 'lifeUnlocked-v06', 'lifeUnlocked-v05', 'lifeUnlocked-v04', 'lifeUnlocked-v03'];
+  const keys = [SAVE_KEY, 'lifeUnlocked-v27', 'lifeUnlocked-v26', 'lifeUnlocked-v25', 'lifeUnlocked-v24', 'lifeUnlocked-v23', 'lifeUnlocked-v22', 'lifeUnlocked-v21', 'lifeUnlocked-v20', 'lifeUnlocked-v19', 'lifeUnlocked-v18', 'lifeUnlocked-v17', 'lifeUnlocked-v16', 'lifeUnlocked-v15', 'lifeUnlocked-v13', 'lifeUnlocked-v12', 'lifeUnlocked-v11', 'lifeUnlocked-v10', 'lifeUnlocked-v09', 'lifeUnlocked-v08', 'lifeUnlocked-v07', 'lifeUnlocked-v06', 'lifeUnlocked-v05', 'lifeUnlocked-v04', 'lifeUnlocked-v03'];
   let raw = null; for (const k of keys) { const v = localStorage.getItem(k); if (v) { raw = JSON.parse(v); break; } }
   if (raw && Array.isArray(raw.owned) && Array.isArray(raw.equipped) && Array.isArray(raw.gear)) { s = { ...fresh(), ...raw }; migrateStatPoints(raw); }
 } catch { }
 // saves from before v0.12 get a stat point for every level already reached
 function migrateStatPoints(raw) { if (raw && !raw.attr) s.sp = Math.max(0, (raw.level || 1) - 1); }
-function sanitize() { if (!Number.isFinite(s.lp)) s.lp = 0;  if (s.seenDisc === undefined) s.seenDisc = s.discovered.filter(i => i > 0).length; s.pid ||= (crypto.randomUUID ? crypto.randomUUID() : 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2)); migrateBusinesses(); if (!s.famXP) { s.famXP = {}; for (const f in (s.degrees || {})) if (s.degrees[f] > 0) s.famXP[f] = DEG_XP[Math.min(s.degrees[f], 4)]; } if (s.legacy && !s.legacy.v18) { s.legacy.v18 = true; s.legacy.known ||= []; s.legacy.points += s.legacy.album.reduce((a, g) => a + Math.round(g.mastered * 2 / 3 + g.level / 30), 0); } s.version = 26;
+function sanitize() { if (!Number.isFinite(s.lp)) s.lp = 0;  if (s.seenDisc === undefined) s.seenDisc = s.discovered.filter(i => i > 0).length; s.pid ||= (crypto.randomUUID ? crypto.randomUUID() : 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2)); migrateBusinesses(); if (!s.famXP) { s.famXP = {}; for (const f in (s.degrees || {})) if (s.degrees[f] > 0) s.famXP[f] = DEG_XP[Math.min(s.degrees[f], 4)]; } if (s.legacy && !s.legacy.v18) { s.legacy.v18 = true; s.legacy.known ||= []; s.legacy.points += s.legacy.album.reduce((a, g) => a + Math.round(g.mastered * 2 / 3 + g.level / 30), 0); } s.version = 28;
   s.owned = s.owned.filter(id => nodeById[id]); if (!s.owned.includes('origin')) s.owned.unshift('origin');
   s.equipped = s.equipped.filter(n => abilities[n]);
   s.gear = s.gear.filter(i => items[i]);
@@ -2034,7 +2092,10 @@ sanitize();
 const owned = id => id === 'town-hub' ? lifeOpen('business') : id.startsWith('famhub-') ? degreeEarned(+id.slice(7)) : id.startsWith('leg-') ? legOwned(id) : s.owned.includes(id);
 const skillCount = () => s.owned.length - 1;
 const CAREER_IX = new Map(), careerIndexOf = c => { if (!CAREER_IX.size) careers.forEach((x, i) => CAREER_IX.set(x, i)); return CAREER_IX.get(c); };
-const qualifies = c => { const i = careerIndexOf(c); if (FAM_NODE[i]) return famOpen(i); if (SEASONAL[i] !== undefined) return seasonalOpen(i); return c[3].every(n => owned(byName[n])); };
+const genNow = () => s.legacy ? s.legacy.gen : 1;
+const eraOpen = i => { const N = ERA_NODE[i]; return !!s.progress[i]?.mastered || (genNow() >= ERAS[N.era].gen && N.parents.every(q => s.progress[q]?.mastered)); };
+const eraNeed = i => { const N = ERA_NODE[i], E = ERAS[N.era]; if (genNow() < E.gen) return `Opens in generation ${E.gen} (the ${E.name})`; const miss = N.parents.filter(q => !s.progress[q]?.mastered); return miss.length ? 'Master ' + miss.map(q => careers[q][0]).join(', ') : ''; };
+const qualifies = c => { const i = careerIndexOf(c); if (ERA_NODE[i]) return eraOpen(i); if (FAM_NODE[i]) return famOpen(i); if (SEASONAL[i] !== undefined) return seasonalOpen(i); return c[3].every(n => owned(byName[n])); };
 const slots = () => Math.min(5, 2 + Math.floor((s.level - 1) / 7)) + Math.round(bonus('slots'));
 const rankOk = n => n.fam === undefined || !n.minRank || degreeRank(n.fam) >= n.minRank;
 const available = n => n.leg ? (!legOwned(n.id) && !!s.legacy && n.req.some(legOwned)) : !n.hub && rankOk(n) && !owned(n.id) && (!n.master || s.progress[n.master]?.mastered) && (n.all ? n.req.every(owned) : n.req.some(owned));
@@ -2211,8 +2272,8 @@ function nextGoal() {
   const pathTo = id => { const out = []; let cur = id; while (cur !== undefined && !own.has(cur)) { out.push(cur); cur = prev[cur]; } return out.reverse(); };
   const planFor = i => { const targets = careers[i][3].flatMap(nm => expand(byName[nm])); return { career: i, cost: unionCost(careers[i][3], { own, dist, prev }), targets }; };
   let plan = null;
-  if (s.goalCareer && careers[s.goalCareer] && !qualifies(careers[s.goalCareer]) && SEASONAL[s.goalCareer] === undefined && !(FAM_NODE[s.goalCareer] && FAM_NODE[s.goalCareer].role !== 'base')) { const p = planFor(s.goalCareer); if (p.cost < Infinity) plan = p; }
-  if (!plan) careers.forEach((c, i) => { if (!i || qualifies(c) || SEASONAL[i] !== undefined || (FAM_NODE[i] && (FAM_NODE[i].role !== 'base' || degreeEarned(FAM_NODE[i].f)))) return; const p = planFor(i); if (p.cost < Infinity && (!plan || p.cost < plan.cost)) plan = p; });
+  if (s.goalCareer && careers[s.goalCareer] && !qualifies(careers[s.goalCareer]) && SEASONAL[s.goalCareer] === undefined && !ERA_NODE[s.goalCareer] && !(FAM_NODE[s.goalCareer] && FAM_NODE[s.goalCareer].role !== 'base')) { const p = planFor(s.goalCareer); if (p.cost < Infinity) plan = p; }
+  if (!plan) careers.forEach((c, i) => { if (!i || qualifies(c) || SEASONAL[i] !== undefined || ERA_NODE[i] || (FAM_NODE[i] && (FAM_NODE[i].role !== 'base' || degreeEarned(FAM_NODE[i].f)))) return; const p = planFor(i); if (p.cost < Infinity && (!plan || p.cost < plan.cost)) plan = p; });
   let val = null;
   if (plan) {
     const path = new Set();
@@ -2331,7 +2392,7 @@ function tick() {
   const now = Date.now(), gap = s.lastActive ? (now - s.lastActive) / 1000 : 0; s.lastActive = now;
   if (gap > 5 && !s.paused) s.awayBank = (s.awayBank || 0) + gap - 1; // throttled background tab or sleeping device
   if (s.paused) return;
-  const e = curEnemy(), st = stats(), A = armorOf(e), sp = 1 + (st.speed || 0); clock++; s.lifeClock++; if (s.rActive.length && clock % 5 === 0) tickResearch();
+  const e = curEnemy(), st = stats(), A = armorOf(e), sp = 1 + (st.speed || 0); clock++; s.lifeClock++; familyTime(1); if (s.rActive.length && clock % 5 === 0) tickResearch();
   const pay = income() / 60; s.money += pay; s.stats.earned += pay; s.playTime++; if (s.playTime % 600 === 0) logHistory('tick');
   const pb = petBonus();
   if (clock % 10 === 0 && pb.heal && hp < st.h) { const h = Math.round(pb.heal * (1 + perkValue('pet'))); hp = Math.min(st.h, hp + h); fx('heal', h); }
@@ -2403,7 +2464,7 @@ function retryNow() { if (s.retryTarget == null) return; const t = s.retryTarget
 // ---------------- v0.15 time away: money always, stages advance while the next one is safely winnable ----------------
 function awayProgress(seconds) {
   const cap = offlineCap(), t = Math.min(seconds, cap), r = { seconds, used: t, cap, money: 0, xp: 0, wins: 0, stages: 0, mastered: null, from: s.unlocked, career: s.track, lv0: s.level };
-  s.lifeClock += seconds; tickResearch();
+  s.lifeClock += seconds; familyTime(seconds); tickResearch();
   if (t < 60) return null;
   const m0 = s.money; s.money += t * income() / 60;
   leavePractice(); s.retry = 0; s.retryTarget = null; s.lossStreak = 0;
@@ -2532,7 +2593,16 @@ const FOE_RULES = [
   ['chart', /chart|budget|market|supply|shipping|business|statistic|plateau|routine|meeting|committee|project|creep|scope|feature|plan|executive|boardroom|cut|shop|squeeze|maze|color|wrong|to-do|shift|coordination|puzzle/],
 ];
 function foeShapeV17(name) { const n = name.toLowerCase(); for (const [k, re] of FOE_RULES) if (re.test(n)) return k; if (/hydra|kraken|leviathan|colossus|behemoth|monster|singularity|apocalypse|vortex|dimension|swamp|avalanche|tsunami|black hole/.test(n)) return 'blob'; return ['blob', 'cloud', 'box', 'critter'][hashStr(n) % 4]; }
+// v0.27: hand-made monster art. Put pictures in an art/ folder next to index.html and list them in art/manifest.js:
+//   window.LU_ART = { 'The Jammed Printer': 'art/jammed-printer.png', 'shape:clock': 'art/clock.svg' };
+// A picture for an obstacle's exact name wins; otherwise one for its shape; otherwise the built-in drawing is used.
+const LU_ART = (typeof window !== 'undefined' && window.LU_ART) || {};
 function enemySVG(name, j, boss, size = 124, fam = -1) {
+  const custom = LU_ART[name] || LU_ART['shape:' + foeShape(name)];
+  if (custom) return `<img src="${esc(custom)}" width="${size}" height="${size}" alt="${esc(name)}" style="object-fit:contain${boss ? ';filter:drop-shadow(0 0 6px #E9A23B)' : ''}" onerror="this.replaceWith(document.createRange().createContextualFragment(enemySVGDrawn(${JSON.stringify(name).replace(/"/g, '&quot;')}, ${j}, ${!!boss}, ${size}, ${fam})))">`;
+  return enemySVGDrawn(name, j, boss, size, fam);
+}
+function enemySVGDrawn(name, j, boss, size = 124, fam = -1) {
   const C = FOE_COLORS[hashStr(name) % 8], ink = '#1F4744', sw = 3;
   const shape = foeShape(name);
   const bodies = {
@@ -3040,7 +3110,7 @@ ${rockySays('Follow the glow. It\'s not a cult. Probably.')}`],
 ${rockySays('Career advice from a rock: show up, stay solid, never lose your temper. That\'s it. That\'s the whole TED talk.')}`],
 ['life', '🏠', 'Money, gear and your life', `
 <p><b>Money</b> comes from wins, your job and your neighborhood's rent. Spend it on:</p>
-<ul><li><b>Gear</b> (You → Gear): items that drop from fights, or that you buy or make in the shop. Rarer is better. Wear 2 or 4 pieces of the same set for a bonus.</li>
+<ul><li><b>Gear</b> (You → Gear): items that drop from fights, or that you buy or make in the shop. Gear is a big part of your strength: the higher an item's level and the rarer it is, the stronger it is, so swap in new drops as you level up. Wear 2 or 4 pieces of the same set for a bonus.</li>
 <li><b>Home</b>: rooms and furniture give permanent stats.</li>
 <li><b>Training</b>: permanent percent boosts. Prices go up each time, so this soaks up late-game money.</li>
 <li><b>Library</b>: research projects that tick along on their own.</li>
@@ -3074,12 +3144,12 @@ ${rockySays('I\'d like a small rock garden on the corner lot. For research purpo
 ${rockySays('Why climb a Summit? Because it\'s there. And because +2% impact forever is a very good reason.')}`],
 ['retire', '👶', 'Passing it on (retiring)', `
 <p>This game is about a family, not just one life. Gain <b>knowledge</b>, build <b>wealth</b>, then pass it all to your kid so they can keep building your family's <b>legacy</b>. Idle games call this <b>prestige</b>.</p>
-<p><b>How to get there:</b> Life → People. Date someone (from level 40), move in, get married and have a kid. Hang out with your kid or give gifts until their bond reaches <b>10/10</b>. Then you can retire, and they take over.</p>
+<p><b>How to get there:</b> Life → People. Date someone (from level 40), move in, get married and have a kid. Your partner and kids grow closer by themselves (about +1 bond every 30 minutes, even while you're away); hanging out and gifts speed it up. When your kid's bond reaches <b>6/10</b>, you can retire. A full 10/10 bond pays more legacy points. Then you can retire, and they take over.</p>
 <p>Starting over sounds bad. It isn't. Your kid gets:</p>
 <ul><li><b>Legacy points</b> for everything you did. Spend them on <b>heirlooms</b> (Journal) and the <b>Legacy grid</b> (a special grid that appears after your first retirement). Those bonuses last forever.</li>
 <li><b>Part of your money</b> (10% to start), your <b>home, pets and whole neighborhood</b>, and part of your family XP.</li>
 <li><b>Family fame</b> (more XP and money) and <b>family know-how</b> (careers you mastered get easier).</li>
-<li>New things to do: <b>Heritage careers</b> and harder <b>Summits</b>.</li></ul>
+<li>New things to do: <b>Heritage careers</b>, harder <b>Summits</b>, and a whole new era of careers and pets. Generation 2 lives in the <b>AI Era</b>, generation 3 in the <b>Hologram Era</b>.</li></ul>
 <p><b>Every life goes faster than the one before.</b> In our tests, the first life takes about 40 minutes to master 20 careers; the second does it in a few minutes. Maxing out every heirloom and the whole Legacy grid takes several lives, so there's always a reason to raise the next kid.</p>
 <p><b>When should I retire?</b> When new masteries slow down to a crawl. The Journal shows a "Your story so far" card when it's a good moment. Leftover skill points, parts and money also turn into legacy points, so nothing goes to waste.</p>
 ${rockySays('Your first life is the slowest life you will ever live. That\'s not a sad thought. That\'s a promise.')}`],
@@ -3119,7 +3189,7 @@ const guideHtml = k => { const g = GUIDE.find(x => x[0] === k) || GUIDE[0], i = 
 // Rocky pops in once at big moments that the first-run tutorial can't cover yet
 const ROCKY_NOTES = [
 ['firstLoss', () => (s.stats.defeats || 0) > 0 && s.level < 40, 'You lost a fight. Good!', 'Seriously. Losing just sends you back a step to practice. Every win there still gives XP and money, so you get stronger and try again. In idle games, "stuck" just means "not yet".', 'battle'],
-['kidPath', () => s.level >= 40 && !s.people?.partner, 'Thinking about the future?', 'Your story continues through your kids. Life → People: date, move in, marry and have a kid. When your kid\'s bond reaches 10/10, you can retire and they take over with everything you built.', 'retire'],
+['kidPath', () => s.level >= 40 && !s.people?.partner, 'Thinking about the future?', 'Your story continues through your kids. Life → People: date, move in, marry and have a kid. When your kid\'s bond reaches 6/10 (it grows by itself over time), you can retire and they take over with everything you built.', 'retire'],
 ['firstMastery', () => masteredCount() >= 1, 'Your first mastery!', 'You beat a career\'s boss, so it\'s mastered. That gave you bonus skill points and a permanent perk. Masteries are the main thing you collect in this game, and they add the most to your Life Score. Pick your next career and keep going.', 'careers'],
 ['town', () => lifeOpen('business') && masteredCount() >= 1, 'You own an empty lot', 'Life → Neighborhood. Put up a building, and every career you master moves in and pays rent, even while you\'re away. It\'s passive income, the favorite food of idle games.', 'town'],
 ['statpoints', () => s.level >= 6 && Object.values(s.attr || {}).reduce((a, b) => a + b, 0) === 0 && s.sp >= 3, 'Psst. Unspent stat points.', 'You have ' + '{{sp}}' + ' stat points doing nothing. Open the You tab and put them into Drive. Points in your pocket hit nobody.', 'level'],
@@ -3128,9 +3198,10 @@ const ROCKY_NOTES = [
 ['away', () => (s.stats.awayReports || 0) >= 1, 'Welcome back!', 'See? Your life kept going while you were gone. That report shows what you earned. Now spend it: skills, stat points, gear, buildings. Then pick a goal and go live your other life.', 'away'],
 ['summit', () => SUMMITS.some(summitOpen), 'A Summit opened!', 'You have the degrees for a Summit boss: a three-phase crossover fight under Careers → Families. It\'s tough. If it says "looks very tough", come back stronger. The reward is +2% impact forever.', 'summits'],
 ['expert', () => careers.some((c, i) => i && expertOpen(i)), 'Expert bosses unlocked', 'Mastered careers have tougher bosses: Expert I to V. Look for the 👑 button under the fight. Each one is much harder than the last and gives more skill points. Beating the Legendary (V) boss makes you a legend of that job.', 'careers'],
-['canRetire', () => canRetire(), 'Your kid is ready', 'One of your kids is fully bonded, so you can retire and hand them the family: your legacy points, part of your money, your home and your neighborhood. You don\'t have to yet. Keep going while things come quickly, and retire when they slow down. Every life after this one goes faster.', 'retire'],
+['canRetire', () => canRetire(), 'Your kid is ready', 'One of your kids is close enough (bond 6) to take over, so you can retire and hand them the family: your legacy points, part of your money, your home and your neighborhood. You don\'t have to yet. Keep going while things come quickly, and retire when they slow down. Every life after this one goes faster.', 'retire'],
 ['legacyGrid', () => s.legacy && s.legacy.gen >= 2 && s.legacy.points >= 3, 'Your family has a Legacy grid', 'Retiring gave you legacy points. Spend them on the Legacy grid (and on heirlooms in the Journal). Those bonuses last forever: every future kid gets them too.', 'retire', ['Show me', 'famGrid', '-2']],
-  ['gen2', () => s.legacy && s.legacy.gen >= 2, 'Hey, kid. Welcome to the family.', 'New life, same rock. Notice how fast the first careers go now? That\'s your parent\'s legacy. Spend legacy points on heirlooms and the Legacy grid (Journal), and look for Heritage careers and Summit II.', 'retire']];
+  ['gen2', () => s.legacy && s.legacy.gen >= 2, 'Hey, kid. Welcome to the family.', 'New life, same rock. Notice how fast the first careers go now? That\'s your parent\'s legacy. Spend legacy points on heirlooms and the Legacy grid (Journal). Also new: the AI Era (robots, chatbots, self-driving cars) under Careers → Families, and two robot pets. Generation 3 brings the Hologram Era.', 'retire'],
+  ['gen3', () => s.legacy && s.legacy.gen >= 3, 'Welcome to the Hologram Era', 'Generation 3 lives in the future: holograms, dream design and trips to other planets. Find the Hologram Era under Careers → Families, and adopt a Holo-Cat or a Pocket Nebula.', 'retire']];
 function rockyCheck() {
   if (tutActive() || sheetKind || $('discovery').open || !$('trophy').hidden || !$('tipCard').hidden || !$('rocky') || !$('rocky').hidden) return;
   s.rocky ||= [];
@@ -3152,7 +3223,7 @@ function playStatsText() {
   const hrs = x => (x / 3600).toFixed(2) + ' h';
   const ms = s.history.filter(x => x.k.startsWith('mastery')).map(x => `${hrs(x.t)}  lv ${x.lv}  ${x.mc} mastered  (${careers[+x.k.split(':')[1]]?.[0] || 'Everyday Life'})`);
   const tl = s.history.filter(x => x.k === 'tick').filter((x, i, a) => i % Math.max(1, Math.ceil(a.length / 24)) === 0).map(x => `${hrs(x.t)}  lv ${x.lv}  ${x.mc} mastered  ${x.disc} discovered  ${x.sk} skills`);
-  return [`Life, Unlocked v0.26 play stats`, `Played: ${hrs(s.playTime)} (plus time away)`, `Level ${s.level} · ${masteredCount()} of ${careers.length - 1} careers mastered · ${s.discovered.filter(i => i > 0).length} discovered · ${skillCount()} skills · ${s.achievements.length} achievements`, `Wins ${fmt(s.wins)} · defeats ${s.stats.defeats} · stages cleared while away ${s.stats.awayStages}`, `Current job: ${careers[s.career][0]}`, '', 'Masteries:', ...(ms.length ? ms : ['(none yet)']), '', 'Timeline:', ...(tl.length ? tl : ['(play 10 minutes for a timeline)'])].join('\n');
+  return [`Life, Unlocked v0.28 play stats`, `Played: ${hrs(s.playTime)} (plus time away)`, `Level ${s.level} · ${masteredCount()} of ${careers.length - 1} careers mastered · ${s.discovered.filter(i => i > 0).length} discovered · ${skillCount()} skills · ${s.achievements.length} achievements`, `Wins ${fmt(s.wins)} · defeats ${s.stats.defeats} · stages cleared while away ${s.stats.awayStages}`, `Current job: ${careers[s.career][0]}`, '', 'Masteries:', ...(ms.length ? ms : ['(none yet)']), '', 'Timeline:', ...(tl.length ? tl : ['(play 10 minutes for a timeline)'])].join('\n');
 }
 let awayReport = null, showPath = false, youView = 'points', ngArmed = false, ngTimer = null;
 function copyOut(text, ok, fallbackId) { const done = () => notice(ok), fail = () => { const t = $(fallbackId); if (t) { t.value = text; t.select(); } notice('Copy was blocked. The text is selected: press Ctrl+C or Cmd+C.'); }; try { navigator.clipboard ? navigator.clipboard.writeText(text).then(done, fail) : fail(); } catch { fail(); } }
@@ -3188,7 +3259,7 @@ const TIPS = {
   careers: ['Careers', ['Each career has 6 stages. The last one is a boss. Beat it to master the career and get bonus skill points plus a permanent bonus (a "perk").', 'Careers come in 14 families, like Science or Law. Learn a family\'s three degree skills on the Life Grid to open its first career.', 'If a career says "Not ready yet", it tells you exactly what you\'re missing.', 'Mastered careers have Expert bosses (I to V). Tap the 👑 button under the fight. Each rank is much tougher, needs a higher level and gives more skill points.']],
   you: ['You', ['Every level gives you a stat point. Drive makes you hit harder, Resilience gives you more health (composure), Grit makes hits hurt less, and Luck gives more lucky hits.', 'Changing your mind is free: reset your stat points any time.', '"Sources" shows where all your stats come from. Your gear and your look are here too.']],
   'you:sources': ['Where your stats come from', ['Each row is one thing that makes you stronger.', 'Percent boosts (from perks and training) grow your total, so they get better the stronger you are.']],
-  'you:gear': ['Gear', ['Items drop from fights at about your level, so new ones keep up with you.', 'The color shows how rare an item is: green Uncommon, blue Rare, gold Legendary. Rarer items are stronger and have extra bonuses.', 'Tap an item to see it. You can rank it up (+8% per rank, up to rank X) with parts or money.', 'Some items belong to a set. Wear 2 or 4 pieces of the same set for an extra bonus.', 'Don\'t need an item? Salvage it for parts.']],
+  'you:gear': ['Gear', ['Gear is a big part of your strength. Items drop at about your level, and a higher-level item is much stronger, so new drops are often big upgrades. The green +% on a tile shows how much better it is than what you wear.', 'The color shows how rare an item is: green Uncommon, blue Rare, gold Legendary. Rarer items are stronger and have extra bonuses.', 'Tap an item to see it. You can rank it up (+8% per rank, up to rank X) with parts or money.', 'Some items belong to a set. Wear 2 or 4 pieces of the same set for an extra bonus.', 'Don\'t need an item? Salvage it for parts.']],
   'life:people': ['People', ['Hang out with friends (once every 10 minutes) or give them gifts. Closer friends make you stronger in the careers they love.', 'You can date, move in together, get married and have kids. When you retire, the kid you\'re closest to takes over.']],
   'you:degrees': ['Degrees', ['Every career family has a degree that goes up in ranks: Certificate, Associate, Bachelor\'s, Master\'s, Doctorate and Professor Emeritus.', 'Master a family\'s base career to become an Associate. That opens its specialties.', 'After that, every win in the family\'s careers earns family XP, even in careers you\'ve already mastered and while you\'re away. Family XP raises you to Bachelor\'s, Master\'s and beyond.', 'Tap a family to see exactly what each next step needs.']],
   'you:look': ['Your look', ['Just for fun: it doesn\'t change your stats.', '"Match career" dresses you for your current job.']],
@@ -3198,7 +3269,7 @@ const TIPS = {
   'life:business': ['Neighborhood', ['Put up a building on your lot. Each building is for one career family, and every career you master in that family moves in and pays rent.', 'Rent comes in every minute, even while you\'re away.', 'Buy more lots and town bonuses on the Neighborhood grid. Your town stays when you retire.']],
   'life:research': ['Library', ['Start a study project and it keeps going on its own, even while you\'re away.', 'Each level you finish is a permanent bonus. Later levels take longer.', 'Library furniture and study skills make projects faster. Some skills on the Life Grid give you room for more projects at once.', 'Night classes turn money into skill points. They cost a bit more each time.']],
   'life:training': ['Training', ['Each course makes you a little stronger, for good.', 'Each course costs 20% more than the last, so this is a good place for spare money late in the game.']],
-  journal: ['Journal', ['Your Life Score at the top adds up your careers, skills, Life Grid stats and degrees. Leaderboards will rank it.', 'Achievements give 1 skill point each. Locked ones show how close you are.', 'A new weekly challenge starts every Monday and is worth 5 skill points.', 'Raise a kid to bond 10/10 (Life → People) and you can retire. Your kid takes over with permanent bonuses and part of your money, and every life goes faster than the last.', 'Rocky\'s Guide explains the whole game in plain language.', 'Settings has saving, sound, text size, feedback, the tutorial and starting over.']]};
+  journal: ['Journal', ['Your Life Score at the top adds up your careers, skills, Life Grid stats and degrees. Leaderboards will rank it.', 'Achievements give 1 skill point each. Locked ones show how close you are.', 'A new weekly challenge starts every Monday and is worth 5 skill points.', 'Raise a kid to bond 6/10 (Life → People) and you can retire. Your kid takes over with permanent bonuses and part of your money, and every life goes faster than the last.', 'Rocky\'s Guide explains the whole game in plain language.', 'Settings has saving, sound, text size, feedback, the tutorial and starting over.']]};
 let tipKeyShown = null;
 const TIP_GUIDE = { battle: 'battle', grid: 'grid', careers: 'careers', you: 'level', 'you:degrees': 'degrees', 'you:gear': 'life', life: 'life', 'life:business': 'town', 'life:shop': 'life', 'life:research': 'life', 'life:training': 'life', 'life:pets': 'life', 'life:people': 'life', journal: 'retire' };
 const tipKey = () => screen === 'life' ? (lifeView === 'home' ? 'life' : 'life:' + lifeView) : screen === 'you' ? (youView === 'points' ? 'you' : 'you:' + youView) : screen;
@@ -3497,8 +3568,13 @@ function renderNudge() {
   else if (spend) h = `<div class="nudge">${lpIcon(30)}<div class="txt"><b>${s.lp} skill point${s.lp === 1 ? '' : 's'} to spend</b><small>${g ? esc(careers[g.career][0]) + ' is ' + g.count + ' skill' + (g.count === 1 ? '' : 's') + ' away' : 'Strengthen your build'}</small></div><button class="btn primary small" data-act="nav" data-arg="grid">Open grid</button></div>`;
   else if (sg && sg.t !== s.track && p.mastered) h = `<div class="nudge teal">${careerTile(sg.t, 34)}<div class="txt"><b>${sg.boss ? 'Boss ready: ' : 'Next: '}${esc(sg.t ? careers[sg.t][0] : 'Everyday Life')}</b><small>${sg.boss ? 'Its boss is ready for you' : 'Stage ' + (sg.j + 1) + ' is ready for you'}</small></div><button class="btn primary small" data-act="work" data-arg="${sg.t}">Switch job</button></div>`;
   if (changed('nudge', h)) $('nudge').innerHTML = h;
+  // v0.28: a quick menu at the top of the battle screen for the parts of your life you visit most
+  const P = s.people, hangReady = peopleOpen() && P && [...P.friends, P.partner, ...P.kids].some(q => q && q.bond < BOND_MAX && canHang(q)), wing = s.town && townBuilt().some(f => wingsDue(f) > 0);
+  const qb = LIFE_TABS.map(([k, e, n, open]) => { const ok = open(), dot = (k === 'people' && (hangReady || canRetire())) || (k === 'business' && wing); return `<button class="${ok ? '' : 'lockd'}" data-act="quick" data-arg="${k}" aria-label="${n}${ok ? '' : ' (locked)'}">${ok ? e : '🔒'}<span>${n}</span>${dot ? '<i></i>' : ''}</button>`; }).join('');
+  if (changed('quickbar', qb)) $('quickbar').innerHTML = qb;
   const nx = sg && sg.t !== s.track ? `<button class="btn small nextc" data-act="work" data-arg="${sg.t}">Next career: ${careers[sg.t][1]} ${esc(careers[sg.t][0])} →</button>` : g ? `<button class="btn small nextc" data-act="goGoal">Next career: ${careers[g.career][1]} ${esc(careers[g.career][0])} · ${g.count} skill${g.count === 1 ? '' : 's'} away →</button>` : '';
-  const ex = s.track && p.mastered && expertRank(s.track) < 5 && s.rematch == null ? (expertOpen(s.track) ? `<button class="btn small nextc expertc" data-act="rematch" data-arg="${s.track}">👑 Challenge the Expert ${RANK_NAMES[expertRank(s.track) + 1]} boss</button>` : `<button class="btn small nextc" data-act="rematch" data-arg="${s.track}" style="opacity:.7">👑 Expert ${RANK_NAMES[expertRank(s.track) + 1]} boss · level ${expertLevel(s.track)}</button>`) : '';
+  const bx = s.rematch == null && !(s.track && p.mastered && expertOpen(s.track)) ? bestExpert() : null;
+  const ex = bx != null ? `<button class="btn small nextc expertc" data-act="rematch" data-arg="${bx}">👑 Expert fight ready: ${careers[bx][1]} ${esc(careers[bx][0])} · Expert ${RANK_NAMES[expertRank(bx) + 1]} →</button>` : s.track && p.mastered && expertRank(s.track) < 5 && s.rematch == null ? (expertOpen(s.track) ? `<button class="btn small nextc expertc" data-act="rematch" data-arg="${s.track}">👑 Challenge the Expert ${RANK_NAMES[expertRank(s.track) + 1]} boss</button>` : `<button class="btn small nextc" data-act="rematch" data-arg="${s.track}" style="opacity:.7">👑 Expert ${RANK_NAMES[expertRank(s.track) + 1]} boss · level ${expertLevel(s.track)}</button>`) : '';
   if (changed('nextc', ex + nx)) $('battleStats').innerHTML = ex + nx;
 }
 function hudTick() {
@@ -3739,12 +3815,22 @@ function famCard(f) {
   const F = FAMILIES[f], r = degreeRank(f), m = famMastered(f), n = F.all.length, here = F.all.includes(s.career), k = F.degree.filter(nm => owned(byName[nm])).length;
   return `<button class="famcard ${r < 0 ? 'off' : ''}" data-act="famSheet" data-arg="${f}" style="--fc:${F.c}"><span class="famemo">${F.emoji}</span><span class="famtxt"><b>${esc(F.name)}</b><small>${r < 0 ? (degreeEarned(f) ? 'Degree ready' : k + '/' + F.degree.length + ' degree skills') : DEG_NAMES[r]} · ${m}/${n} mastered</small><span class="fambar"><i style="width:${((r < 0 ? 0 : degProgress(f, r)) * 100).toFixed(0)}%"></i></span></span>${here ? '<span class="famhere">Here</span>' : ''}</button>`;
 }
+function eraSheetHtml(ei) {
+  const E = ERAS[ei], open = genNow() >= E.gen;
+  const btn = i => { const p = s.progress[i] || {}, ok = qualifies(careers[i]), here = s.track === i; return `<button class="eranode ${p.mastered ? 'done' : ok ? 'open' : 'lock'} ${here ? 'here' : ''}" data-act="${ok ? 'work' : 'eraWhy'}" data-arg="${i}"><span>${careers[i][1]}</span><b>${esc(careers[i][0])}</b><small>${p.mastered ? '✓ Mastered' : ok ? (here ? 'Working here' : 'Tap to work here') : esc(eraNeed(i))}</small></button>`; };
+  const ids = E.ids;
+  return `<div class="spread"><h2>${E.emoji} ${E.name}</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div>
+  <p class="muted" style="font-size:13px;margin:0 0 10px">${esc(E.blurb)} ${open ? 'Master the first job to open three specialties, master each specialty to open its expert job, and master all three experts for the top job.' : `Every new generation lives a little further in the future. The ${E.name} opens when generation ${E.gen} starts.`}</p>
+  <div class="eratree" style="--ec:${E.c}"><span class="flabel">First job</span>${btn(ids[0])}<span class="flabel">Specialties → expert jobs</span><div class="fcols">${[1, 2, 3].map(k => `<div class="fbranch"><div class="frow">${btn(ids[k])}<span class="farrow">${icon('chev', 14)}</span>${btn(ids[k + 3])}</div></div>`).join('')}</div><span class="flabel">Top job · needs all three expert jobs</span>${btn(ids[7])}</div>
+  <small class="muted" style="display:block;margin-top:8px">${E.name} careers count toward your Life Score, and their masteries move into your ${FAMILIES.find(F => F.key === E.type).name} building in the Neighborhood.</small>`;
+}
 function familiesHtml() {
   const grid = careers.filter((c, i) => i && !FAM_NODE[i]).length, found = s.discovered.filter(i => i > 0 && !FAM_NODE[i]).length;
   const S = SEASONS[seasonNow()], sIx = Object.keys(SEASONAL).map(Number), cur = sIx.filter(i => SEASONAL[i] === seasonNow());
   const seasonal = `<section class="card season" style="--sc:${S[2]};margin-bottom:10px"><div class="spread"><b>${S[1]} ${S[0]} careers</b><small class="muted">${seasonDaysLeft()} days left</small></div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${cur.map(i => `<button class="btn small ${s.career === i ? 'primary' : ''}" data-act="seasonalWork" data-arg="${i}">${careers[i][1]} ${esc(careers[i][0])}${s.progress[i]?.mastered ? ' ✓' : ''}</button>`).join('')}</div><small class="muted">Collected: ${sIx.filter(i => s.progress[i]?.mastered).map(i => careers[i][1]).join(' ') || 'none yet'} · ${sIx.filter(i => s.progress[i]?.mastered).length}/8 seasonal careers</small></section>`;
   const nOpen = SUMMITS.filter(summitOpen).length, summitCard = `<button class="card summitcard" data-act="summits" style="display:grid;gap:2px;text-align:left;width:100%;margin-bottom:10px"><div class="spread"><b>⛰️ Summit bosses</b><span class="chip small ${nOpen ? 'gold' : ''}">${nOpen}/${SUMMITS.length} open</span></div><small class="muted">${nOpen ? 'Crossover bosses for degree holders. ' + summitTiersCleared() + ' climbed so far.' : 'Earn Bachelor\'s degrees in two related families to open the first Summit.'}</small></button>`;
-  return seasonal + summitCard + `<p class="muted" style="font-size:13px;margin:0 0 10px">Learn a family's three degree skills on the Life Grid to open it. Master its base career to open the specialties. After that, wins in the family's careers earn family XP, which raises your degree and opens the deeper careers. Tap a family to see its unlock steps.</p><div class="famgrid">${FAMILIES.map((F, f) => famCard(f)).join('')}</div>
+  const eraCard = ERAS.map((E, ei) => { const m = E.ids.filter(i => s.progress[i]?.mastered).length, open = genNow() >= E.gen; return `<button class="card eracard ${open ? '' : 'off'}" data-act="eraSheet" data-arg="${ei}" style="--ec:${E.c}"><span class="famemo">${E.emoji}</span><span class="famtxt"><b>${E.name}</b><small>${open ? m + '/' + E.ids.length + ' mastered · ' + esc(E.blurb) : 'Opens in generation ' + E.gen + '. ' + esc(E.blurb)}</small></span></button>`; }).join('');
+  return seasonal + summitCard + `<div class="eras">${eraCard}</div>` + `<p class="muted" style="font-size:13px;margin:0 0 10px">Learn a family's three degree skills on the Life Grid to open it. Master its base career to open the specialties. After that, wins in the family's careers earn family XP, which raises your degree and opens the deeper careers. Tap a family to see its unlock steps.</p><div class="famgrid">${FAMILIES.map((F, f) => famCard(f)).join('')}</div>
   <section class="card" style="margin-top:12px"><b>Careers found on the Life Grid · ${found}/${grid}</b><p class="muted" style="font-size:13px;margin:4px 0 8px">One-off and crossover careers outside the families. Explore the Grid to discover them.</p><button class="btn small" data-act="careerFilter" data-arg="all">See all careers</button></section>`;
 }
 function famNodeBtn(i, extra = '') {
@@ -3808,12 +3894,12 @@ function lifePeople() {
     + (!P.movedIn ? `<button class="btn wide" data-act="moveIn" ${b < 5 ? 'disabled' : ''}>Move in together${b < 5 ? ' · bond 5' : ''}</button>` : !P.married ? `<button class="btn wide primary" data-act="marry" ${b < 8 || s.money < weddingCost() ? 'disabled' : ''}>Get married · ${money$(weddingCost())}${b < 8 ? ' · bond 8' : ''}</button>` : P.kids.length < 3 ? `<button class="btn wide" data-act="haveKid" ${s.money < babyCost() || (P.kids.length && P.kids[P.kids.length - 1].bond < 3) ? 'disabled' : ''}>Start a family · ${money$(babyCost())}${P.kids.length && P.kids[P.kids.length - 1].bond < 3 ? ' · youngest needs bond 3' : ''}</button>` : '');
   } else if (P.dating) partner = `<p class="muted" style="font-size:13px">Three dating profiles. Pick one:</p><div class="list">${P.dating.map(n => `<button class="card dprof" data-act="choosePartner" data-arg="${n}"><span class="pface">${PARTNERS[n][1]}</span><span><b>${esc(PARTNERS[n][0])}</b><small>${esc(PARTNERS[n][2])}</small></span></button>`).join('')}</div>`;
   else partner = s.level >= PARTNER_AT ? `<button class="btn wide primary" data-act="startDating">${icon('heart', 16)}Try dating</button>` : `<p class="muted">Dating opens at level ${PARTNER_AT}.</p>`;
-  const kids = P.kids.map((p, k) => personCard('kid', k, p, ['👶', '🧒', '👧'][k] || '🧒', p.name, `Loves anything ${FAMILIES[p.fam].name.toLowerCase()}. ${p.bond >= BOND_MAX ? 'Ready to take over the family! You can retire.' : 'At bond 10/10 they can take over the family.'}`, `+${p.bond}% composure · talent: ${FAMILIES[p.fam].name}`)).join('');
+  const kids = P.kids.map((p, k) => personCard('kid', k, p, ['👶', '🧒', '👧'][k] || '🧒', p.name, `Loves anything ${FAMILIES[p.fam].name.toLowerCase()}. ${p.bond >= HEIR_AT ? 'Ready to take over the family! You can retire' + (p.bond < BOND_MAX ? ' (a full 10/10 bond pays more)' : '') + '.' : 'At bond ' + HEIR_AT + '/10 they can take over the family.'}`, `+${p.bond}% composure · talent: ${FAMILIES[p.fam].name}`)).join('');
   const heir = heirOf();
-  return `${sub('People')}<p class="muted" style="font-size:13px;margin-top:-4px">Hang out every 10 minutes, or give gifts, to raise bonds. Bonds give bonuses this generation. Your story continues through your kids: when one reaches bond 10/10, you can retire and they take over.</p>
+  return `${sub('People')}<p class="muted" style="font-size:13px;margin-top:-4px">Your partner and kids grow closer on their own (+1 bond about every 30 minutes, even while you're away). Hanging out (every 10 minutes) and gifts speed it up. Your story continues through your kids: when one reaches bond ${HEIR_AT}/10, you can retire and they take over.</p>
   <div class="sechead"><h2>Friends · ${P.friends.length}/${slots}</h2></div>${friends}${P.friends.length < slots ? `<button class="btn wide" data-act="meetFriend">${icon('plus', 16)}Meet someone new</button>` : nextAt ? `<p class="muted" style="font-size:13px">Another friend slot opens at level ${nextAt}.</p>` : ''}
-  <div class="sechead"><h2>Partner</h2></div>${partner}${!P.married ? `<p class="muted" style="font-size:13px">The road to your heir: date (level ${PARTNER_AT}) → move in (bond 5) → marry (bond 8) → have a kid → raise their bond to 10.</p>` : ''}
-  ${P.married ? `<div class="sechead"><h2>Kids · ${P.kids.length}/3</h2></div>${kids}${heir ? `<p class="muted" style="font-size:13px">Your heir is ${esc(heir.name)} (highest bond). When you retire they take over: +${heir.bond * 2} legacy points and a ${FAMILIES[heir.fam].name} degree from day one.</p>` : ''}` : ''}`;
+  <div class="sechead"><h2>Partner</h2></div>${partner}${!P.married ? `<p class="muted" style="font-size:13px">The road to your heir: date (level ${PARTNER_AT}) → move in (bond 5) → marry (bond 8) → have a kid → their bond reaches ${HEIR_AT}. Bonds grow by themselves over time, and faster when you hang out.</p>` : ''}
+  ${P.married ? `<div class="sechead"><h2>Kids · ${P.kids.length}/3</h2></div>${kids}${heir ? `<p class="muted" style="font-size:13px">Your heir is ${esc(heir.name)} (highest bond). When you retire they take over: +${heirPts(heir)} legacy points and a ${FAMILIES[heir.fam].name} degree from day one.</p>` : ''}` : ''}`;
 }
 
 // ---------------- life ----------------
@@ -3824,7 +3910,10 @@ function renderLife() {
   if (!changed('life', [JSON.stringify(s.town), s.owned.length, Math.floor(s.money / 100), s.courses, lifeView, lifeView === 'research' ? Math.floor(s.lifeClock / 5) : 0, s.rActive.length, JSON.stringify(s.research), affordKey(prices), s.parts, s.bag.length, gearVer, s.home, s.rooms, s.furniture, s.decor, s.pets, s.activePet, s.businesses, s.owned.length, masteredCount(), s.training, s.look, s.career, JSON.stringify(s.people), Math.floor(s.lifeClock / 30), seasonNow(), !!holidayNow()])) return;
   keepScroll(el, () => el.innerHTML = lifeView === 'research' ? lifeResearch() : lifeView === 'home' ? lifeHome() : lifeView === 'gear' ? lifeGear() : lifeView === 'shop' ? lifeShop() : lifeView === 'pets' ? lifePets() : lifeView === 'people' ? lifePeople() : lifeView === 'training' ? lifeTraining() : lifeView === 'look' ? lifeLook() : lifeBusiness());
 }
-const sub = title => `<div class="subhead"><button class="iconbtn" data-act="life" data-arg="home" aria-label="Back to Life">${icon('back', 20)}</button><h1>${title}</h1></div>`;
+// v0.27: a menu across the top of the Life tab, so People, Pets and the Neighborhood are one tap away
+const LIFE_TABS = [['home', '🏠', 'Home', () => true, 'Always open'], ['people', '💞', 'People', () => peopleOpen(), s => s.challenge === 'lonewolf' ? 'Not this generation (Lone Wolf)' : 'Reach level 15'], ['pets', '🐾', 'Pets', () => lifeOpen('pets'), () => 'Reach level 10'], ['business', '🏘️', 'Town', () => lifeOpen('business'), () => 'Master your first career'], ['shop', '🛍️', 'Shop', () => true, ''], ['research', '📚', 'Library', () => libraryOpen(), () => 'Build the Library room in your home'], ['training', '🏋️', 'Training', () => lifeOpen('training'), () => 'Reach level 30']];
+const lifeBar = () => `<nav class="lifebar" aria-label="Life">${LIFE_TABS.map(([k, e, n, open]) => { const ok = open(), on = lifeView === k; return `<button class="${on ? 'on' : ''} ${ok ? '' : 'lockd'}" data-act="${ok ? 'life' : 'lifeLocked'}" data-arg="${k}" aria-current="${on}">${ok ? e : '🔒'}<span>${n}</span></button>`; }).join('')}</nav>`;
+const sub = title => `${lifeBar()}<div class="subhead"><h1>${title}</h1></div>`;
 const statLine = (p, h, d, extra = []) => [p && '+' + fmt(p) + ' impact', h && '+' + fmt(h) + ' composure', d && '+' + fmt(d) + ' resistance', ...extra].filter(Boolean).join(' · ');
 function lifeHome() {
   const i = s.home || 0, b = homeBonus(), hm = 1 + perkValue('home');
@@ -3832,7 +3921,7 @@ function lifeHome() {
   const spare = s.bag.filter(it => { const cur = bagItem(s.equip[items[it.b][5]]); return !cur || (cur !== it && itemScore(it) > itemScore(cur)); }).length;
   const lockTile = (k, title) => `<div class="ltile locked"><h2>${title}</h2>${icon('lock', 28, '#8A7F6C')}<small>Unlocks: ${esc(LIFE_UNLOCKS[k][1].toLowerCase())}</small></div>`;
   const ev = s.progress[0] || {};
-  return `<div class="gridhead"><h1>Your life</h1></div>${lifeOpen('home') ? `<div class="muted" style="font-size:13px;font-weight:700;margin-top:-6px">${homeNames[i]} · ${s.rooms.length} of ${rooms.filter(r => r[1] <= (s.home || 0)).length} rooms · tap a room to build or furnish it</div>
+  return `${lifeBar()}<div class="gridhead"><h1>Your life</h1></div>${lifeOpen('home') ? `<div class="muted" style="font-size:13px;font-weight:700;margin-top:-6px">${homeNames[i]} · ${s.rooms.length} of ${rooms.filter(r => r[1] <= (s.home || 0)).length} rooms · tap a room to build or furnish it</div>
   <section class="house">${houseSVG()}
   <div class="bonuses"><span class="chip">${statLine(Math.round(i * 2 + b.p * hm), Math.round(i * 25 + b.h * hm), Math.round(i + b.d * hm)) || 'No home bonuses yet'}</span>${b.xp ? `<span class="chip">+${Math.round(b.xp * 100)}% XP</span>` : ''}${b.income ? `<span class="chip">+${Math.round(b.income * 100)}% income</span>` : ''}</div>
   ${i < homePrices.length ? `<div style="text-align:center;margin-top:10px"><button class="btn primary" data-act="homeUp" ${s.money < homePrices[i] ? 'disabled' : ''}>${icon('up', 18)}Move to ${homeNames[i + 1]} · $${fmt(homePrices[i])}</button><div class="muted" style="font-size:12px;font-weight:700;margin-top:6px">${['Adds a second floor and three rooms', 'Adds two floors and the gym', 'Unlocks the art studio, a blue roof and a garden', 'Adds a top floor with a game room and a music room'][i]}</div></div>` : ''}</section>
@@ -3859,15 +3948,14 @@ function lifeLook() {
 // compact gear tiles: colour = rarity, badges = rank and level; tap for details
 function itemTile(it, opts = {}) {
   const b = items[it.b], cur = bagItem(s.equip[b[5]]), better = !opts.equipped && (!cur || itemScore(it) > itemScore(cur));
-  return `<button class="gtile r${it.r}${opts.equipped ? ' eq' : ''}" data-act="itemSheet" data-arg="${it.u}" aria-label="${esc(b[0])}, ${RARITY[it.r]}, level ${it.l}${it.k ? ', rank ' + it.k : ''}">${opts.equipped ? `<span class="gslot">${b[5] === "Accessory" ? "Acc." : b[5]}</span>` : ''}${it.k ? `<span class="grank">${RANK_NAMES[it.k]}</span>` : ''}${better ? `<span class="gup">▲</span>` : ''}${itemSet(it) != null ? '<span class="gset"></span>' : ''}${picture(itemArt[it.b] || 'bag', b[0], 40)}<span class="glv">Lv ${it.l}</span></button>`;
+  return `<button class="gtile r${it.r}${opts.equipped ? ' eq' : ''}" data-act="itemSheet" data-arg="${it.u}" aria-label="${esc(b[0])}, ${RARITY[it.r]}, level ${it.l}${it.k ? ', rank ' + it.k : ''}">${opts.equipped ? `<span class="gslot">${b[5] === "Accessory" ? "Acc." : b[5]}</span>` : ''}${it.k ? `<span class="grank">${RANK_NAMES[it.k]}</span>` : ''}${better ? `<span class="gup">${cur ? '+' + Math.min(999, Math.round((itemScore(it) / Math.max(1e-9, itemScore(cur)) - 1) * 100)) + '%' : 'new'}</span>` : ''}${itemSet(it) != null ? '<span class="gset"></span>' : ''}${picture(itemArt[it.b] || 'bag', b[0], 40)}<span class="glv ${it.l < s.level - 15 ? 'old' : ''}">Lv ${it.l}</span></button>`;
 }
 function lifeGear() {
   const sc = setCounts(), sets = Object.entries(sc).map(([si, n]) => { const st = GEAR_SETS[si]; return `<span class="chip small ${n >= 2 ? 'gold' : ''}">${esc(st[0])} ${n}/5${n >= 2 ? ' · ' + st[3][0][2] : ''}${n >= 4 ? ' · ' + st[3][1][2] : ''}</span>`; }).join('');
   const eqRow = gearSlots.map(sl => { const it = bagItem(s.equip[sl]); return it ? itemTile(it, { equipped: true }) : `<div class="gtile empty"><span class="gslot">${sl === "Accessory" ? "Acc." : sl}</span><small>Empty</small></div>`; }).join('');
   const bag = s.bag.filter(it => !Object.values(s.equip).includes(it.u)).sort((a, b) => gearSlots.indexOf(items[a.b][5]) - gearSlots.indexOf(items[b.b][5]) || itemScore(b) - itemScore(a));
   const worse = bag.filter(it => { const cur = bagItem(s.equip[items[it.b][5]]); return cur && itemScore(it) <= itemScore(cur) && !it.lock; });
-  return `<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${RARITY.map((r, i) => `<span class="rdot r${i}">${r}</span>`).join('')}<span class="muted" style="font-size:12px;font-weight:700">· tap an item for details</span></div>
-  <div class="ggrid eqrow">${eqRow}</div>${sets ? `<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${sets}</div>` : ''}
+  return `<div class="ggrid eqrow">${eqRow}</div>
   <div class="sechead"><h2>Bag · ${s.bag.length}/${BAL.bagMax}</h2><span class="chip">${fmt(s.parts)} parts</span></div>
   <div class="row" style="flex-wrap:wrap;margin-bottom:10px"><button class="btn small" data-act="equipBest">Equip best</button><button class="btn small ghost" data-act="salvageWorse" ${worse.length ? '' : 'disabled'}>Salvage ${worse.length} weaker · +${fmt(worse.reduce((v, it) => v + salvageValue(it), 0))}</button><button class="btn small" data-act="openShop">${icon('shop', 16)}Shop</button></div>
   ${bag.length ? `<div class="ggrid">${bag.map(it => itemTile(it)).join('')}</div>` : '<p class="muted">Nothing spare. When the bag is full, the weakest spare item is salvaged automatically.</p>'}`;
@@ -3878,7 +3966,7 @@ function itemSheetHtml(u) {
   const line = (lab, v, cv) => `<div class="spread"><span>${lab}</span><b>${fmt(Math.round(v))}${cx ? ` <small style="color:${v >= cv ? '#2F6F68' : '#9A3412'}">${v >= cv ? '+' : ''}${fmt(Math.round(v - cv))}</small>` : ''}</b></div>`;
   return `<div class="spread"><h2>${esc(b[0])}</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div>
   <div class="row" style="gap:14px;align-items:center"><div class="gtile r${it.r} big">${picture(itemArt[it.b] || 'bag', b[0], 56)}</div><div><span class="rdot r${it.r}">${RARITY[it.r]}</span> <b>${b[5]}</b><br><small class="muted" style="font-weight:700">Level ${it.l}${it.k ? ' · Rank ' + RANK_NAMES[it.k] : ' · Unranked'}${eq ? ' · Equipped' : ''}</small></div></div>
-  <div class="card" style="display:grid;gap:4px;margin-top:10px">${line('Impact', x.p, cx && cx.p)}${line('Composure', x.h, cx && cx.h)}${line('Resistance', x.d, cx && cx.d)}${cx ? `<small class="muted">Compared with your ${esc(items[cur.b][0])}</small>` : ''}</div>
+  ${it.l < s.level - 5 ? `<p class="muted" style="font-size:13px;margin:8px 0 0">This item is level ${it.l}; you're level ${s.level}. The same item at your level would be about <b>+${Math.round((gearLvlMult(s.level) / gearLvlMult(it.l) - 1) * 100)}%</b> stronger.</p>` : ''}<div class="card" style="display:grid;gap:4px;margin-top:10px">${line('Impact', x.p, cx && cx.p)}${line('Composure', x.h, cx && cx.h)}${line('Resistance', x.d, cx && cx.d)}${cx ? `<small class="muted">Compared with your ${esc(items[cur.b][0])}</small>` : ''}</div>
   ${it.a.length || si != null ? `<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${it.a.map(([k, v]) => `<span class="chip small">${AFFIXES[k][2](v)}</span>`).join('')}${si != null ? `<span class="chip small gold">${esc(GEAR_SETS[si][0])}: 2 = ${GEAR_SETS[si][3][0][2]}, 4 = ${GEAR_SETS[si][3][1][2]}</span>` : ''}</div>` : ''}
   ${it.k < 10 ? `<p class="muted" style="font-size:13px;margin:10px 0 6px">Rank up for +${Math.round(BAL.rankStep * 100)}% stats. Pay with parts <b>or</b> money.</p><div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="rankUp" data-arg="${it.u}:parts" ${s.parts < c.parts ? 'disabled' : ''}>Rank up · ${fmt(c.parts)} parts</button><button class="btn" data-act="rankUp" data-arg="${it.u}:money" ${s.money < c.money ? 'disabled' : ''}>Rank up · ${money$(c.money)}</button></div>` : '<p class="muted">Max rank reached. Impressive dedication to one item.</p>'}
   <div class="row" style="flex-wrap:wrap;margin-top:10px">${eq ? '<span class="chip">Equipped</span>' : `<button class="btn primary" data-act="equipItem" data-arg="${it.u}">Equip</button><button class="btn ghost" data-act="salvageItem" data-arg="${it.u}" ${it.lock ? 'disabled' : ''}>Salvage · +${salvageValue(it)} parts</button>`}<button class="btn ghost" data-act="lockItem" data-arg="${it.u}">${it.lock ? 'Unlock' : 'Lock'}</button></div>`;
@@ -3912,13 +4000,13 @@ function lifeShop() {
   const result = `<div class="cresult"><div class="gtile r${craftR} big">${pickB >= 0 ? picture(itemArt[pickB] || 'bag', items[pickB][0], 48) : `<span style="font-size:30px">${SET_EMOJI[craftSlot]}</span>`}</div><div><b>${pickB >= 0 ? esc(items[pickB][0]) : 'A surprise ' + craftSlot.toLowerCase() + ' item'}</b><small class="muted">${RARITY[craftR]} · level ${s.level}</small><small class="muted">Costs ${fmt(cc.parts)} parts + ${money$(cc.money)} · you have ${fmt(s.parts)} parts</small></div></div>
   <button class="btn primary wide" data-act="craftGo" ${can ? '' : 'disabled'} style="min-height:48px">${can ? '🔨 Make it' : s.parts < cc.parts ? 'Not enough parts yet' : 'Not enough money yet'}</button>`;
   return sub('Shop') + `<div class="sechead" style="margin-top:0"><h2>Today's shop</h2><span class="chip small">New items in ${hm(shopRestockIn())}</span></div>
-  <div class="list">${offers.map(o => { const a = items[o.b]; return `<div class="item ${o.sold ? 'sold' : ''}">${picture(itemArt[o.b] || 'bag', a[0], 42)}<div class="body"><b>${esc(a[0])}</b><small><span class="rdot r${o.r}">${RARITY[o.r]}</span> ${a[5]} · level ${s.level}</small></div><div class="acts"><button class="btn small ${o.r >= 2 ? 'primary' : ''}" data-act="buyOffer" data-arg="${o.k}" ${o.sold || s.money < o.price ? 'disabled' : ''}>${o.sold ? 'Sold' : money$(o.price)}</button></div></div>`; }).join('')}</div>
+  <div class="list">${offers.map(o => { const a = items[o.b]; return `<div class="item ${o.sold ? 'sold' : ''}">${picture(itemArt[o.b] || 'bag', a[0], 42)}<div class="body"><b>${esc(a[0])}</b><small><span class="rdot r${o.r}">${RARITY[o.r]}</span> ${a[5]} · level ${s.level}${(() => { const cur = bagItem(s.equip[a[5]]), cand = { b: o.b, l: s.level, r: o.r, k: 0, a: Array(o.r === 3 ? 2 : o.r === 2 ? 1 : 0).fill(['xp', 0]) }, d = cur ? Math.round((itemScore(cand) / Math.max(1e-9, itemScore(cur)) - 1) * 100) : 100; return ` · <b style="color:${d > 0 ? '#2F6F68' : '#9A3412'}">${cur ? (d > 0 ? '+' : '') + d + '% vs yours' : 'fills an empty slot'}</b>`; })()}</small></div><div class="acts"><button class="btn small ${o.r >= 2 ? 'primary' : ''}" data-act="buyOffer" data-arg="${o.k}" ${o.sold || s.money < o.price ? 'disabled' : ''}>${o.sold ? 'Sold' : money$(o.price)}</button></div></div>`; }).join('')}</div>
   <div class="sechead"><h2>Workshop</h2><span class="chip small">Make your own item</span></div>
   <div class="card craft">${step(1, 'Pick a slot', `<div class="ctiles">${slotTiles}</div>`)}<div class="carrow">↓</div>${step(2, 'Pick a set', `<div class="ctiles">${setTiles}</div>${setInfo}`)}<div class="carrow">↓</div>${step(3, 'Pick a quality', `<div class="ctiles">${rTiles}</div>`)}<div class="carrow">↓</div>${result}</div>
   <small class="muted" style="display:block;margin-top:6px">Parts come from salvaging gear you don't need (You → Gear).</small>`;
 }
 function lifePets() {
-  return sub('Companions') + `<p class="muted" style="font-size:13px;margin-bottom:8px">Adopt companions, train them to rank 5 and pick one to bring along.</p><div class="list">${pets.map((p, i) => { const l = s.pets[i] || 0, c = p[1] * (l + 1), locked = !owned(p[2]); return `<div class="item">${petArt(i).replace('width="65" height="65"', 'width="52" height="48"')}<div class="body"><b>${esc(p[0])}${l ? ' · Rank ' + l + '/5' : ''}</b><small>${esc(p[7])}</small><small>Per rank: ${statLine(p[3], p[4], p[5], [p[6] && 'heals ' + p[6] + ' every 10s'])}${locked ? ' · requires ' + esc(nodeById[p[2]]?.name) : ''}</small></div><div class="acts"><button class="btn small" data-act="petbuy" data-arg="${i}" ${locked || l >= 5 || s.money < c ? 'disabled' : ''}>${l >= 5 ? 'Max rank' : (l ? 'Train' : 'Adopt') + ' · ' + money$(c)}</button>${l ? `<button class="btn small ${s.activePet === i ? 'primary' : 'ghost'}" data-act="petsel" data-arg="${i}">${s.activePet === i ? 'With you' : 'Bring along'}</button>` : ''}</div></div>`; }).join('')}</div>`;
+  return sub('Companions') + `<p class="muted" style="font-size:13px;margin-bottom:8px">Adopt companions, train them to rank 5 and pick one to bring along.</p><div class="list">${pets.map((p, i) => { const l = s.pets[i] || 0, c = p[1] * (l + 1), locked = !owned(p[2]) || (p[8] || 1) > genNow(); return `<div class="item">${petArt(i).replace('width="65" height="65"', 'width="52" height="48"')}<div class="body"><b>${esc(p[0])}${l ? ' · Rank ' + l + '/5' : ''}</b><small>${esc(p[7])}</small><small>Per rank: ${statLine(p[3], p[4], p[5], [p[6] && 'heals ' + p[6] + ' every 10s'])}${(p[8] || 1) > genNow() ? ' · arrives in generation ' + p[8] + (p[8] === 2 ? ' (AI Era)' : ' (Hologram Era)') : locked ? ' · requires ' + esc(nodeById[p[2]]?.name) : ''}</small></div><div class="acts"><button class="btn small" data-act="petbuy" data-arg="${i}" ${locked || l >= 5 || s.money < c ? 'disabled' : ''}>${l >= 5 ? 'Max rank' : (l ? 'Train' : 'Adopt') + ' · ' + money$(c)}</button>${l ? `<button class="btn small ${s.activePet === i ? 'primary' : 'ghost'}" data-act="petsel" data-arg="${i}">${s.activePet === i ? 'With you' : 'Bring along'}</button>` : ''}</div></div>`; }).join('')}</div>`;
 }
 function lifeTraining() {
   return sub('Training') + `<p class="muted" style="font-size:13px;margin-bottom:8px">Each course is permanent. Costs rise by 20% per course, so this is where late-game money goes.</p><div class="list">${TRAINING.map(([k, name, v, what]) => { const lv = s.training[k] || 0, c = trainingCost(k); return `<div class="item"><span class="tile" style="width:42px;height:42px;background:var(--gold-soft)">${icon(k === 'p' ? 'bolt' : k === 'h' ? 'heart' : 'shield', 22, '#7A4B07')}</span><div class="body"><b>${name} · ${lv}</b><small>+${Math.round(v * 100)}% ${what} per course · now +${Math.round(v * 100 * lv)}%</small></div><div class="acts"><button class="btn small primary" data-act="train" data-arg="${k}" ${s.money < c ? 'disabled' : ''}>${money$(c)}</button></div></div>`; }).join('')}</div>`;
@@ -4002,14 +4090,12 @@ function storyCard() {
 const backupInfo = () => { try { const b = JSON.parse(localStorage.getItem(SAVE_KEY + '-backup') || 'null'); return b && b.last ? new Date(b.last).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + ' · level ' + b.level : ''; } catch { return ''; } };
 function whatsNewHtml() {
   const li = (e, t, d) => `<div class="item" style="align-items:flex-start"><span class="tile" style="width:40px;height:40px;background:var(--mint);font-size:22px">${e}</span><div class="body"><b>${t}</b><small>${d}</small></div></div>`;
-  return `<div class="spread"><h2>✨ What's new in v0.26</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><div class="list">
-  ${li('👶', 'Your kid takes over', 'Retiring now happens when one of your kids reaches bond 10/10 (Life → People). They inherit part of your money too.')}
-  ${li('🌳', 'Legacy takes longer to max out', 'Heirlooms and the Legacy grid cost more, so they keep paying off over many lives. New: The Family Will.')}
-  ${li('🎓', 'Clearer degrees', 'Master a base career to become an Associate. Each family now shows its unlock steps and a "Work there" button.')}
-  ${li('👑', 'Real Expert bosses', 'Tougher, named bosses (Tougher → Legendary) with a 👑 button right under the fight.')}
-  ${li('⚔️', 'Cleaner battle screen', 'A "Next career" button, a clear lock on bosses you can\'t fight yet, and every ability slot shows.')}
-  ${li('🧭', 'Simpler grid buttons', 'Old area buttons are gone. Switch between the Life Grid, family grids, your Neighborhood and the Legacy grid.')}</div>
-  <button class="btn wide" data-act="guide" data-arg="retire" style="margin-top:10px">📖 Read: Passing it on</button><button class="btn primary wide" data-act="closeSheet" style="margin-top:8px">Let's go</button>`;
+  return `<div class="spread"><h2>✨ What's new in v0.28</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><div class="list">
+  ${li('🧭', 'Quick menu on the battle screen', 'Home, People, Pets, Town, Shop, Library and Training are now one tap away at the top of the battle screen. A gold dot means something is waiting.')}
+  ${li('🌳', 'Legacy takes longer', 'Each life now gives about half as many legacy points, so heirlooms and the Legacy grid keep paying off over many generations.')}
+  ${li('🛡️', 'Cleaner gear screen', 'Just your items. Tap one to see its stats and details.')}
+  ${li('🤖', 'Still new from v0.27', 'Faster family bonds, stronger level-based gear, Expert fight suggestions and the AI and Hologram eras.')}</div>
+  <button class="btn primary wide" data-act="closeSheet" style="margin-top:10px">Let's go</button>`;
 }
 function renderJournal() {
   const rows = [['Degrees earned', FAMILIES.filter((F, f) => degreeRank(f) >= 0).length, FAMILIES.length], ['Careers discovered', s.discovered.filter(i => i > 0).length, careers.length - 1], ['Careers mastered', masteredCount(), careers.length - 1], ['Skills learned', skillCount(), nodes.length - 1], ['Equipment collected', s.collectedGear.length, items.length], ['Furniture collected', s.collectedFurniture.length, furniture.length], ['Companions adopted', Object.keys(s.pets).length, pets.length], ['Neighborhood buildings', townBuilt().length, FAMILIES.length], ['Summits climbed', Object.keys(s.summitBest || {}).length, SUMMITS.length], ['Expert ranks' + ((s.expertMs || 0) < EXPERT_MS.length ? ' · next: ' + EXPERT_MS[s.expertMs || 0][3] : ''), expertTotal(), (EXPERT_MS[s.expertMs || 0] || EXPERT_MS[EXPERT_MS.length - 1])[0]], ['Achievements', s.achievements.length, achievements.length]];
@@ -4025,7 +4111,7 @@ function renderJournal() {
   <button class="btn wide" data-act="guide" data-arg="start" style="margin-top:10px">📖 Rocky's Guide · how this game works</button></section>
   <section class="card" style="margin-bottom:12px"><div class="spread"><b>Weekly challenge</b><span class="chip small ${wk.done ? 'gold' : ''}">${wk.done ? 'Done · +5 skill points' : 'Resets Monday · +5 skill points'}</span></div><div style="margin-top:6px;font-weight:700">${esc(wk.w[0])}</div><div class="achmeter"><i style="width:${Math.min(100, wk.prog / wk.target * 100).toFixed(1)}%"></i></div><small class="muted">${fmt(Math.min(wk.prog, wk.target))} / ${fmt(wk.target)}</small></section>
   ${retireReady() ? storyCard() : ''}
-  <section class="card" style="margin-bottom:12px"><div class="spread"><b>The Next Generation${L ? ' · Generation ' + L.gen : ''}</b>${L ? `<span class="chip small gold">${L.points} legacy points</span>` : ''}</div><small class="muted">${canRetire() ? `${readyKid() ? esc(readyKid().name) + ' is ready to take over the family!' : 'You can retire!'} Your kid gets your legacy points, ${Math.round(inheritPct() * 100)}% of your money, your home and your whole neighborhood, and every life goes faster than the last.` : `To retire, one of your kids has to be fully bonded with you. ${esc(retireNeedText())}. Your kid then carries on your knowledge and wealth.`}</small><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn small ${canRetire() ? 'primary' : ''}" data-act="retireSheet" ${canRetire() ? '' : 'disabled'}>Retire · +${retireTotal()} legacy</button>${L ? '<button class="btn small" data-act="heirloomSheet">Heirlooms & family album</button><button class="btn small" data-act="legacyGrid">🌳 Legacy grid</button>' : ''}</div>${s.challenge ? `<small class="muted" style="display:block;margin-top:6px">Challenge: ${esc(CHALLENGES.find(c => c[0] === s.challenge)[1])} · ${challengeDone() ? 'on track' : 'missed'}</small>` : ''}</section>
+  <section class="card" style="margin-bottom:12px"><div class="spread"><b>The Next Generation${L ? ' · Generation ' + L.gen : ''}</b>${L ? `<span class="chip small gold">${L.points} legacy points</span>` : ''}</div><small class="muted">${canRetire() ? `${readyKid() ? esc(readyKid().name) + ' is ready to take over the family!' : 'You can retire!'} Your kid gets your legacy points, ${Math.round(inheritPct() * 100)}% of your money, your home and your whole neighborhood, and every life goes faster than the last.` : `To retire, one of your kids has to be close to you (bond ${HEIR_AT}/10). ${esc(retireNeedText())}. Your kid then carries on your knowledge and wealth.`}</small><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn small ${canRetire() ? 'primary' : ''}" data-act="retireSheet" ${canRetire() ? '' : 'disabled'}>Retire · +${retireTotal()} legacy</button>${L ? '<button class="btn small" data-act="heirloomSheet">Heirlooms & family album</button><button class="btn small" data-act="legacyGrid">🌳 Legacy grid</button>' : ''}</div>${s.challenge ? `<small class="muted" style="display:block;margin-top:6px">Challenge: ${esc(CHALLENGES.find(c => c[0] === s.challenge)[1])} · ${challengeDone() ? 'on track' : 'missed'}</small>` : ''}</section>
   <section class="card">${rows.map(([n, a, b]) => `<div class="stat"><div class="spread"><span>${n}</span><b>${a} / ${b}</b></div><div class="meter"><i style="width:${(a / b * 100).toFixed(1)}%"></i></div></div>`).join('')}</section>
   <details class="card" style="margin-bottom:12px"><summary><b>Fun facts · ${(s.factsSeen || []).length}/${Object.keys(FACTS).length}</b> ${icon('chev', 16)}</summary><small class="muted">One real fact per career, learned on your first day there.</small><div class="factlist">${(s.factsSeen || []).slice().reverse().map(i => `<p><b>${esc(careers[i][0])}</b> ${esc(FACTS[careers[i][0]] || '')}</p>`).join('') || '<p class="muted">Start a new career to learn your first one.</p>'}</div></details>
   <div class="sechead"><h2>Achievements · ${s.achievements.length}/${achievements.length}</h2><span class="muted" style="font-size:12px;font-weight:700">+1 skill point each</span></div>
@@ -4051,7 +4137,7 @@ function renderJournal() {
    <li><b>Neighborhood:</b> one building per career family. Every career you master moves in and pays rent. Buy lots and town bonuses on the Neighborhood grid with skill points. Upgrade buildings with money; levels 3, 6 and 9 add an extra wing.</li>
    <li><b>Summit bosses:</b> huge fights that need degrees in 2 or 3 families. Win three rounds in a row. The first win gives skill points, +2% impact forever and legacy points when you retire. A harder Summit opens every new generation.</li>
    <li><b>Expert bosses:</b> every mastered career has five tougher bosses, Expert I to V (the 👑 button under the fight). Each rank needs a higher level and gives more skill points; beating Expert V makes you a legend of that job. Collecting Expert ranks unlocks milestone rewards.</li>
-   <li><b>Retiring:</b> once one of your kids reaches bond 10/10 (Life → People), you can retire and they take over. They get ${Math.round(inheritPct() * 100)}% of your money too. Your kid starts over at level 1 but keeps your home, pets, neighborhood, part of your family XP, and gets legacy points for heirlooms and the Legacy grid. Every new life goes much faster. Leftover skill points, parts and money also turn into legacy points. Optional challenges give extra legacy points.</li>
+   <li><b>Retiring:</b> once one of your kids reaches bond ${HEIR_AT}/10 (Life → People; bonds also grow by themselves over time), you can retire and they take over. They get ${Math.round(inheritPct() * 100)}% of your money too. Your kid starts over at level 1 but keeps your home, pets, neighborhood, part of your family XP, and gets legacy points for heirlooms and the Legacy grid. Every new life goes much faster. Leftover skill points, parts and money also turn into legacy points. Optional challenges give extra legacy points.</li>
    <li><b>From your second life:</b> eight families get an extra branch of Heritage careers, and harder Summits open.</li>
    <li><b>Seasons</b> follow the real calendar. Each one gives a small bonus and two careers you can only do in that season (from level 20). Holidays add +20% money and a special event.</li>
    <li><b>Little extras:</b> tap Lucky Break bubbles for a bonus. Your first day in each career shows a real fun fact and gives +10% XP for 10 minutes. "Life happens!" events offer funny choices with small rewards.</li>
@@ -4061,11 +4147,11 @@ function renderJournal() {
   <section class="card" style="display:grid;gap:10px">
    <label class="spread" style="font-weight:700;font-size:14px;min-height:44px"><span>Auto-switch careers after a mastery or when stuck</span><input type="checkbox" data-act="autoNext" ${s.autoNext ? 'checked' : ''} style="width:22px;height:22px;accent-color:#2F6F68"></label>
    <div class="row" style="flex-wrap:wrap"><button class="btn small" data-act="save">${icon('save', 16)}Save now</button><button class="btn small" data-act="export">${icon('download', 16)}Export</button><button class="btn small" data-act="copySave">${icon('save', 16)}Copy save</button><button class="btn small" data-act="import">${icon('upload', 16)}Import</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
-   <small class="muted">${esc(saveStatus)} · stored in this browser · v0.26</small>
+   <small class="muted">${esc(saveStatus)} · stored in this browser · v0.28</small>
    ${backupInfo() ? `<button class="btn small" style="justify-self:start" data-act="restoreBackup">${icon('repeat', 16)}Restore backup from ${esc(backupInfo())}</button>` : ''}
    <label class="spread" style="font-weight:700;font-size:14px;min-height:44px"><span>Sound effects</span><input type="checkbox" data-act="soundToggle" ${prefs.sound ? 'checked' : ''} style="width:22px;height:22px;accent-color:#2F6F68"></label>
    <div class="spread" style="font-weight:700;font-size:14px;min-height:44px"><span>Text size</span><div class="row" style="gap:6px">${[[1, 'A'], [1.15, 'A+'], [1.3, 'A++']].map(([v, l]) => `<button class="btn small ${prefs.text === v ? 'primary' : ''}" data-act="textSize" data-arg="${v}">${l}</button>`).join('')}</div></div>
-   <button class="btn small" style="justify-self:start" data-act="whatsNew">✨ What's new in v0.26</button>
+   <button class="btn small" style="justify-self:start" data-act="whatsNew">✨ What's new in v0.28</button>
    <div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><b style="font-size:14px">Cloud save</b><small class="muted">${esc(cloud.status)}</small>${!cloud.on ? '' : cloud.user ? `<div class="row" style="flex-wrap:wrap"><button class="btn small primary" data-act="cloudPush">${icon('upload', 16)}Save to cloud now</button><button class="btn small ghost" data-act="cloudSignOut">Sign out</button></div>` : cloud.ready ? `<button class="btn small primary" style="justify-self:start" data-act="cloudSignIn">Sign in with Google</button>` : ''}</div>
    <div class="row" style="flex-wrap:wrap"><button class="btn small" data-act="feedback">${icon('chat', 16)}Send feedback</button><button class="btn small" data-act="playStats">${icon('chart', 16)}Play stats</button><button class="btn small" data-act="tutReplay">${icon('repeat', 16)}Replay tutorial</button></div>
    <button class="btn small" style="color:#9A3412;justify-self:start" data-act="newgameSheet">Start a new game…</button>
@@ -4097,14 +4183,16 @@ function renderSheet() {
   } else if (sheetKind === 'guide') {
     h = guideHtml(sheetArg);
   } else if (sheetKind === 'whatsnew') {
-    s.seenNew = 26; h = whatsNewHtml();
+    s.seenNew = 28; h = whatsNewHtml();
+  } else if (sheetKind === 'era') {
+    h = eraSheetHtml(+sheetArg);
   } else if (sheetKind === 'summits') {
     h = summitSheetHtml();
   } else if (sheetKind === 'retire') {
     const gain = legacyEarned(), inh = inheritance(), g = (s.legacy ? s.legacy.gen : 1) + 1, fame = Math.round(g * 20 - 20);
     const row = (k, v) => `<div class="inh"><span>${k}</span><b>${v}</b></div>`;
     h = `<div class="spread"><h2>Retire to a beach chair?</h2><button class="iconbtn" data-act="closeSheet" aria-label="Close">${icon('close', 18)}</button></div><p>You've gained a lot of knowledge (${masteredCount()} careers mastered) and built your wealth. Time to hand the keys to ${readyKid() ? esc(readyKid().name) : 'your kid'}, who is already rolling their eyes at you.</p>
-    <div class="card" style="display:grid;gap:6px">${row('Your life title', esc(lifeTitle()))}${row('Your career', '+' + gain)}${(() => { const e = estateParts(); return row('Estate (leftovers)', '+' + (e.lp + e.parts + e.money) + ' · ' + s.lp + ' skill points, ' + fmt(s.parts) + ' parts, ' + money$(s.money)); })()}${s.summitLegacy ? row('Summits climbed', '+' + s.summitLegacy) : ''}${row('Total legacy points', '<strong style="color:#9A5B0B">+' + retireTotal() + '</strong>')}<small class="muted">Career: 1 per mastery, 1 per 15 levels, 1 per 3 achievements and 2 per Expert rank (×challenge, + heir bond). Estate: unspent skill points, parts and money are sold off for legacy points.</small></div>
+    <div class="card" style="display:grid;gap:6px">${row('Your life title', esc(lifeTitle()))}${row('Your career', '+' + gain)}${(() => { const e = estateParts(); return row('Estate (leftovers)', '+' + (e.lp + e.parts + e.money) + ' · ' + s.lp + ' skill points, ' + fmt(s.parts) + ' parts, ' + money$(s.money)); })()}${s.summitLegacy ? row('Summits climbed', '+' + s.summitLegacy) : ''}${row('Total legacy points', '<strong style="color:#9A5B0B">+' + retireTotal() + '</strong>')}<small class="muted">Career: half a point per mastery, per Expert rank, per 15 levels and per 3 achievements (×challenge, + heir bond). Estate: unspent skill points, parts and money are sold off for legacy points.</small></div>
     <div class="sechead"><h2>Your kid inherits</h2></div><div class="card" style="display:grid;gap:6px">
      ${row('Family money', money$(Math.floor(Math.max(0, s.money) * inheritPct())) + ' (' + Math.round(inheritPct() * 100) + '% of your money)')}
      ${row('Family fame (automatic)', '+' + fame + '% XP and money')}
@@ -4112,7 +4200,7 @@ function renderSheet() {
      ${row('The family home', inh.home ? homeNames[inh.home] + ' with all furniture' : 'none yet')}
      ${row('The family pets', inh.pets ? inh.pets + (inh.pets === 1 ? ' companion' : ' companions') + ', ranks kept' : 'none yet')}
      ${row('Your neighborhood', inh.nBiz ? inh.nBiz + ' building' + (inh.nBiz === 1 ? '' : 's') + ', lots and town skills, exactly as they are' : 'your lots and town skills')}
-     ${(() => { const hr = s.challenge === 'lonewolf' ? null : (readyKid() || heirOf()); return row('Your heir', hr ? esc(hr.name) + ': +' + hr.bond * 2 + ' legacy points and a ' + FAMILIES[hr.fam].name + ' degree from day one' : 'no kids yet, so a surprise kid takes over'); })()}
+     ${(() => { const hr = s.challenge === 'lonewolf' ? null : (readyKid() || heirOf()); return row('Your heir', hr ? esc(hr.name) + ': +' + heirPts(hr) + ' legacy points' + (hr.bond < BOND_MAX ? ' (' + (heirPts({ bond: BOND_MAX })) + ' at a full 10/10 bond)' : '') + ' and a ' + FAMILIES[hr.fam].name + ' degree from day one' : 'no kids yet, so a surprise kid takes over'); })()}
      ${row('Family trade (a free degree)', inh.trade ? 'your kid starts with a ' + inh.trade + ' degree' : 'master careers in a family first')}
      ${row('Bedtime stories', '+' + inh.lp + ' starting skill points')}
      ${row('Also kept', 'achievements, heirlooms, fun facts, look')}</div>
@@ -4246,9 +4334,12 @@ const ACT = {
   life: a => { if (({ pets: 'pets', business: 'business', training: 'training' })[a] && !lifeOpen(a)) return; if (a === 'gear' || a === 'look') { youView = a === 'gear' ? 'gear' : 'look'; setScreen('you'); return; } lifeView = a; $('scr-life').scrollTop = 0; delete sig.life; setTimeout(maybeTip, 0); },
   famSheet: a => openSheet('family', +a),
   summits: () => openSheet('summits'),
+  eraSheet: a => openSheet('era', +a),
+  eraWhy: a => notice(careers[+a][0] + ': ' + eraNeed(+a) + '.'),
   summitGo: a => { if (startSummit(a)) { hp = stats().h; resetBattle(); closeSheet(); setScreen('battle'); const S = curSummit(); notice(`${S[2]} ${S[1]} ${ROMAN[s.summit.tier]} · 3 phases in a row`); renderAll(); } },
   famPath: a => { const F = FAMILIES[+a]; s.goalCareer = F.baseI; goalCache.key = ''; showPath = true; closeSheet(); setScreen('grid'); },
   famWork: a => { const i = +a; if (!qualifies(careers[i])) { notice(famNeeds(i) || 'Not open yet'); return; } if (s.career === i) { closeSheet(); return; } closeSheet(); ACT.work(String(i)); },
+  lifeLocked: a => { const T = LIFE_TABS.find(x => x[0] === a); if (T) notice(T[2] + ' opens later: ' + T[4](s).toLowerCase() + '.'); },
   youTab: a => { youView = a; $('scr-you').scrollTop = 0; setTimeout(maybeTip, 0); },
   help: () => { const k = tipKey(); if (tipKeyShown === k) hideTip(); else showTip(TIPS[k] ? k : screen); },
   tipClose: () => hideTip(),
@@ -4301,8 +4392,9 @@ const ACT = {
   craftRare: a => { const c = craftCost(2); if (s.parts >= c.parts && s.money >= c.money) { s.parts -= c.parts; s.money -= c.money; const it = makeItem(pickBase(2, a), s.level, 2); addItem(it, true); notice('Crafted ' + items[it.b][0] + '!'); } },
   craftSet: a => { const [si, sl] = a.split(':'), c = craftCost(2); if (s.parts >= c.parts && s.money >= c.money) { s.parts -= c.parts; s.money -= c.money; const b = items.findIndex(x => x[7] === +si && x[5] === sl); const it = makeItem(b, s.level, 2); addItem(it, true); notice('Crafted ' + items[b][0] + '!'); } },
   craftLegend: () => { const c = craftCost(3); if (s.parts >= c.parts && s.money >= c.money) { s.parts -= c.parts; s.money -= c.money; const it = makeItem(pickBase(3), s.level, 3); addItem(it, true); notice('Crafted a Legendary ' + items[it.b][0] + '!'); } },
-  petbuy: a => { if (!lifeOpen('pets')) return; const i = +a, l = s.pets[i] || 0, c = pets[i][1] * (l + 1); if (l < 5 && owned(pets[i][2]) && s.money >= c) { s.money -= c; s.pets[i] = l + 1; if (s.activePet === null) s.activePet = i; } },
+  petbuy: a => { if (!lifeOpen('pets')) return; const i = +a, l = s.pets[i] || 0, c = pets[i][1] * (l + 1); if (l < 5 && owned(pets[i][2]) && (pets[i][8] || 1) <= genNow() && s.money >= c) { s.money -= c; s.pets[i] = l + 1; if (s.activePet === null) s.activePet = i; } },
   petsel: a => { const i = +a; if (s.pets[i]) s.activePet = s.activePet === i ? null : i; },
+  quick: a => { const T = LIFE_TABS.find(x => x[0] === a); if (!T) return; if (!T[3]()) { ACT.lifeLocked(a); return; } setScreen('life'); lifeView = a; $('scr-life').scrollTop = 0; delete sig.life; renderAll(); setTimeout(maybeTip, 0); },
   goTown: () => { if (!lifeOpen('business')) return; setScreen('life'); lifeView = 'business'; delete sig.life; renderAll(); },
   bld: a => openSheet('bld', +a), bldNew: () => openSheet('bldNew'),
   build: a => { if (townBuild(+a)) { sfx('build'); notice(bldName(+a) + ' built!'); openSheet('bld', +a); } },
@@ -4384,7 +4476,7 @@ resetBattle(); log('Life begins. Try your best!');
 applyText();
 if (!s.rocky) { s.rocky = []; if (s.tut === -1 && s.level > 5) for (const n of ROCKY_NOTES) { try { if (n[1]()) s.rocky.push(n[0]); } catch { } } }
 setScreen('battle'); renderAll(); save();
-if (s.seenNew !== 26 && s.tut === -1) { let tries = 0; const wn = () => { if (s.seenNew === 26) return; if (!$('sheet').open && trophyQueue.length === 0) openSheet('whatsnew'); else if (tries++ < 20) setTimeout(wn, 3000); }; setTimeout(wn, 1500); } else s.seenNew = 26;
+if (s.seenNew !== 28 && s.tut === -1) { let tries = 0; const wn = () => { if (s.seenNew === 28) return; if (!$('sheet').open && trophyQueue.length === 0) openSheet('whatsnew'); else if (tries++ < 20) setTimeout(wn, 3000); }; setTimeout(wn, 1500); } else s.seenNew = 28;
 setInterval(tick, 1000);
 cloudInit();
 setInterval(() => { save(); if (!document.hidden) renderScreens(); }, 5000);
